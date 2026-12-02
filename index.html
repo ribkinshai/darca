@@ -615,7 +615,7 @@
   .ex-list .tip-topics ul{display:block;padding-right:18px;margin:4px 0 0}
   .ex-list .tip-topics li{background:none;border:0;border-radius:0;overflow:visible;list-style:disc}
   /* כותרת תחתונה: שתי עמודות אחרי הסרת הניווט */
-  @media (min-width:961px){.f-grid{grid-template-columns:1.3fr 1fr}}
+  .f-grid{grid-template-columns:1fr!important}
   @media (max-width:960px){.f-grid{grid-template-columns:1fr;gap:26px} footer .copy{padding-inline:70px;justify-content:space-between} footer{padding-bottom:12px}}
   /* כפתור חזרה למעלה – בטלפון ובטאבלט */
   .to-top{position:fixed;right:14px;bottom:14px;z-index:69;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;display:none;place-items:center;
@@ -670,6 +670,13 @@
   .ex-legend .lg-exam{background:#fff;box-shadow:0 0 0 1px var(--line)}
   .ex-legend .lg-event{background:#fde7dc;border-inline-start-style:dashed}
   @media (max-width:700px){ .ex-pill.event{background:var(--g);opacity:.75} }
+  /* בקרוב בבית הספר */
+  .up-card{border-top:5px solid var(--g)}
+  .up-date{display:flex;align-items:baseline;gap:6px;margin-bottom:6px;color:var(--g)}
+  .up-date b{font-size:2rem;line-height:1;font-weight:800}
+  .up-date span{font-weight:700}
+  .up-card h3{font-size:1.1rem}
+  .up-all{margin-top:22px}
 </style>
 </head>
 <body>
@@ -693,7 +700,6 @@
           <li><a href="#vision">חזון בית הספר</a></li>
           <li><a href="#staff">צוות בית הספר</a></li>
           <li><a href="#spark">מקום לכל ניצוץ</a></li>
-          <li><a href="#takanon">תקנון בית הספר</a></li>
           <li><a href="#schedule">לוח שיעורים</a></li>
         </ul>
       </li>
@@ -732,13 +738,7 @@
           <li><a href="#exams-hs">לוח מבחנים ואירועים</a></li>
         </ul>
       </li>
-      <li class="has-sub"><a href="#arts-sciences">אמנויות ומדעים</a>
-        <ul class="sub">
-          <li><a href="#arts">אמנויות ויצירה</a></li>
-          <li><a href="#sciences">מדעים ולוגיקה</a></li>
-          <li><a href="#journey">המסע השש-שנתי</a></li>
-        </ul>
-      </li>
+      <li><a href="#arts-sciences">אמנויות ומדעים</a></li>
       <li><a href="#news-page">חדשות ועדכונים</a></li>
       <li class="has-sub"><a href="#parents-info">להורים</a>
         <ul class="sub">
@@ -863,15 +863,11 @@
   </section>
 
   <!-- ===== להורים ===== -->
-  <section id="parents">
+  <section id="upcoming">
     <div class="container">
-      <div class="sec-head"><h2>להורים</h2><p>כל המידע והטפסים במקום אחד.</p></div>
-      <div class="cards">
-        <a class="card" href="#parents-council"><div class="icon">👥</div><h3>הנהגת הורים</h3><p>הכירו את נציגי ההורים ודרכי ההתקשרות.</p><span class="more">למעבר</span></a>
-        <a class="card" href="#payments"><div class="icon">₪</div><h3>תשלומי הורים</h3><p>פירוט התשלומים לשנת הלימודים ואופן התשלום.</p><span class="more">למעבר</span></a>
-        <a class="card" href="#takanon"><div class="icon">📘</div><h3>תקנון בית הספר</h3><p>חוברת התקנון, אורחות החיים ומעטפת הקליטה לשנת תשפ"ז.</p><span class="more">למעבר</span></a>
-        <a class="card" href="#forms"><div class="icon">📄</div><h3>מידע וטפסים</h3><p>אישורים, טפסים להורדה ולוח חופשות.</p><span class="more">למעבר</span></a>
-      </div>
+      <div class="sec-head"><h2>בקרוב בבית הספר</h2><p>מבחנים, טיולים, טקסים ואירועים קרובים.</p></div>
+      <div class="cards up-cards" id="upCards"><p class="ex-empty">טוען…</p></div>
+      <a class="btn btn-ghost up-all" href="#exams">ללוח המבחנים והאירועים המלא</a>
     </div>
   </section>
 
@@ -916,16 +912,6 @@
     <div>
       <div class="f-brand"><img src="logo.png" alt=""><div><b style="color:#fff;font-size:1.1rem">דרכא לאמנויות ולמדעים</b><br>טירת כרמל</div></div>
       <p>בית ספר שש-שנתי ברשת דרכא. רואים את האדם, מעצבים דרך, יוצרים משמעות.</p>
-    </div>
-    <div>
-      <h4>קישורים מהירים</h4>
-      <div class="quick">
-        <a href="https://web.mashov.info/" target="_blank" rel="noopener">משו"ב</a>
-        <a href="https://darca.org.il/" target="_blank" rel="noopener">רשת דרכא</a>
-        <a href="https://edu.gov.il/" target="_blank" rel="noopener">משרד החינוך</a>
-        <a href="https://www.instagram.com/darca.art.sciensce?cplk=MWZzcDE2bDU1ZHczYQ%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener">אינסטגרם</a>
-        <a href="https://www.facebook.com/share/1Fn1AuiCTk/?mibextid=wwXIfr" target="_blank" rel="noopener">פייסבוק</a>
-      </div>
     </div>
   </div>
   <div class="container copy">
@@ -1109,7 +1095,7 @@
     'vision':{p:'about-us',title:'חזון בית הספר',intro:'רואים את האדם. מעצבים דרך. יוצרים משמעות.',todo:'להשלמה: נוסח החזון המלא.'},
     'staff':{p:'about-us',title:'צוות בית הספר',todo:'להשלמה: בעלי התפקידים והצוות החינוכי.'},
     'spark':{p:'about-us',title:'מקום לכל ניצוץ',special:'spark',desc:'חינוך חברתי ומעורבות'},
-    'takanon':{p:'about-us',title:'תקנון בית הספר',special:'takanon',desc:'חוברת התקנון לשנת תשפ"ז'},
+    'takanon':{p:'parents-info',title:'תקנון בית הספר',special:'takanon',desc:'חוברת התקנון לשנת תשפ"ז'},
     'schedule':{p:'about-us',title:'לוח שיעורים',todo:'להשלמה: מערכת השעות וזמני הצלצולים.'},
 
     'middle-school':{title:'חטיבת הנעורים',kind:'index',links:['principal'],tag:"שכבות ז'–ט'",intro:'קליטה רכה מבית הספר היסודי, הקניית מיומנויות ניהול עצמי, פיתוח עצמאות בלמידה וביסוס תחושת מסוגלות.'},
@@ -1126,7 +1112,7 @@
     'arts-sciences':{title:'אמנויות ומדעים',kind:'index',intro:'המקום שבו מדע, טכנולוגיה, אמנות ויצירה נפגשים, כדי לעצב אזרחי עתיד בעלי אופקים רחבים.'},
     'arts':{p:'arts-sciences',title:'אמנויות ויצירה',kind:'index',links:['art-dance','art-music','art-theater','art-film','art-media','art-visual'],intro:'מרחב ליצירה, לביטוי אישי ולפיתוח קול אמנותי.'},
     'sciences':{p:'arts-sciences',title:'מדעים ולוגיקה',kind:'index',links:['sci-physics','sci-cs','sci-biology','sci-environment'],intro:'למידה מבוססת חקר, ניסוי ופתרון בעיות.'},
-    'journey':{p:'arts-sciences',title:'המסע הפדגוגי השש-שנתי',kind:'index',intro:'רצף אחד של תרבות ופדגוגיה, מכיתה ז\' ועד י"ב. כל שלב בונה על הקודם לו.'},
+    'journey':{title:'המסע הפדגוגי השש-שנתי',href:'grades'},
 
     'news-page':{title:'חדשות ועדכונים',todo:'להשלמה: חדשות, אירועים ועדכונים מבית הספר.'},
 
@@ -1146,13 +1132,14 @@
 
   const home=document.getElementById('home'), sub=document.getElementById('subpage');
   const kids=id=>{ const n=NODES[id]; if(n.order) return n.order.filter(k=>NODES[k]); const own=Object.keys(NODES).filter(k=>NODES[k].p===id); return own.concat((n.links||[]).filter(k=>!own.includes(k))); };
+  const hrefOf=k=>NODES[k].href||k;
   function chain(id){ const out=[]; let n=NODES[id]; while(n&&n.p){ out.unshift(n.p); n=NODES[n.p]; } return out; }
   function head(id){
     const n=NODES[id];
-    const crumbs=['<a href="#top">דף הבית</a>'].concat(chain(id).map(k=>`<a href="#${k}">${NODES[k].title}</a>`)).concat([n.title]).join(' › ');
+    const crumbs=['<a href="#top">דף הבית</a>'].concat(chain(id).map(k=>`<a href="#${hrefOf(k)}">${NODES[k].title}</a>`)).concat([n.title]).join(' › ');
     return `<div class="sp-head"><div class="container"><div class="crumbs">${crumbs}</div><h1>${n.title}</h1>${n.tag?`<span class="chip">${n.tag}</span>`:''}</div></div>`;
   }
-  const backTo=id=>{ const pid=NODES[id].p; return pid?`<a class="btn btn-ghost back" href="#${pid}">חזרה ל${NODES[pid].title}</a>`:`<a class="btn btn-ghost back" href="#top">חזרה לדף הבית</a>`; };
+  const backTo=id=>{ const pid=NODES[id].p; return pid?`<a class="btn btn-ghost back" href="#${hrefOf(pid)}">חזרה ל${NODES[pid].title}</a>`:`<a class="btn btn-ghost back" href="#top">חזרה לדף הבית</a>`; };
   function siblings(id){
     const pid=NODES[id].p; if(!pid) return '';
     const sib=kids(pid); if(sib.length<2) return '';
@@ -1241,7 +1228,7 @@
       return `<figure class="tk-page"><img src="p${n}.jpg" loading="${i<2?'eager':'lazy'}" width="1105" height="1430" alt="תקנון בית הספר – עמוד ${i+1} מתוך ${N}"></figure>`}).join('');
     sub.innerHTML=`
       <div class="sp-head"><div class="container">
-        <div class="crumbs"><a href="#top">דף הבית</a> › <a href="#about-us">אודותינו</a> › תקנון בית הספר</div>
+        <div class="crumbs"><a href="#top">דף הבית</a> › <a href="#parents-info">להורים</a> › תקנון בית הספר</div>
         <h1>תקנון בית הספר</h1><span class="chip">חוברת תקנון, אורחות חיים ומעטפת קליטה · תשפ"ז</span>
       </div></div>
       <div class="container tk-wrap">
@@ -1369,6 +1356,20 @@
     window.__exPlace=place;
   }
 
+
+  // ===== "בקרוב בבית הספר" בעמוד הבית: 4 הפריטים הקרובים מהלוח =====
+  function drawUpcoming(){
+    const box=document.getElementById('upCards'); if(!box||!EXAMS) return;
+    const today=ymd(new Date());
+    const items=(EXAMS.exams||[]).filter(e=>e.date&&lastDay(e)>=today).sort((a,b)=>(a.date+(a.start||'')).localeCompare(b.date+(b.start||''))).slice(0,4);
+    if(!items.length){ box.innerHTML='<p class="ex-empty">אין כרגע מבחנים או אירועים קרובים.</p>'; return; }
+    box.innerHTML=items.map(e=>{const d=pd(e.date), l=pd(lastDay(e)), t=TY(e);
+      return `<a class="card up-card" href="#exams" style="--g:${GCOL[e.grade]||'#9e1243'}">
+        <div class="up-date"><b>${d.getDate()}${l>d?'–'+l.getDate():''}</b><span>${HE_MONTHS[d.getMonth()]}</span></div>
+        <h3>${t.i} ${esc(e.subject)}</h3>
+        <p>${t.l} · ${gName(e.grade)}${e.start?' · '+e.start:''}</p>
+        <span class="more">למעבר</span></a>`}).join('');
+  }
   // ===== טעינת נתונים מהקבצים שמתעדכנים מדף הניהול =====
   const fresh=f=>fetch(f+'?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
   function rerender(){ const id=location.hash.slice(1); if(NODES[id]&&!sub.hidden) route(true); }
@@ -1378,7 +1379,7 @@
       if(!n.todo) delete n.todo; if(n.items&&!n.items.length) delete n.items; });
     rerender();
   }).catch(()=>{});
-  fresh('exams.json').then(d=>{EXAMS=d;}).catch(()=>{EXAMS=window.__EXAMS_FALLBACK||{exams:[],settings:{blocked:[]}};}).finally(()=>{ if(/^#exams/.test(location.hash)) drawExams(); });
+  fresh('exams.json').then(d=>{EXAMS=d;}).catch(()=>{EXAMS=window.__EXAMS_FALLBACK||{exams:[],settings:{blocked:[]}};}).finally(()=>{ if(/^#exams/.test(location.hash)) drawExams(); drawUpcoming(); });
 
 
   // ===== דבר ההנהלה =====
@@ -1423,7 +1424,8 @@
     sub.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.jump).scrollIntoView({behavior:'smooth',block:'start'})}));
   }
   function route(keep){
-    const id=location.hash.slice(1), n=NODES[id];
+    let id=location.hash.slice(1); if(NODES[id]&&NODES[id].href){ history.replaceState(null,'','#'+NODES[id].href); id=NODES[id].href; }
+    const n=NODES[id];
     if(n){
       if(n.special!=='contact') restoreContact();
       const sp=n.special;
