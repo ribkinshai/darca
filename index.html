@@ -552,7 +552,7 @@
   .copy-end{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   .copy-start{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap}
   .credit{font-size:.74rem;letter-spacing:.06em;color:#b3aaad}
-  /* ===== לוח מבחנים ===== */
+  /* ===== לוח מבחנים ואירועים ===== */
   .ex-wrap{padding:36px 0 70px}
   .ex-wrap .lead{font-size:1.05rem;color:var(--gray);margin:0 0 18px}
   .ex-grades{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
@@ -598,7 +598,7 @@
   .ex-list summary::-webkit-details-marker{display:none}
   .ex-list summary::after{content:"▾";margin-inline-start:auto;color:var(--pink);transition:transform .2s}
   .ex-list details[open] summary::after{transform:rotate(180deg)}
-  .ld{color:var(--gray);min-width:90px}.lg{color:var(--gray);font-size:.9rem}.lt{direction:ltr;color:var(--orange-dark);font-weight:700}
+  .ex-ld{color:var(--gray);min-width:90px}.lg{color:var(--gray);font-size:.9rem}.lt{direction:ltr;color:var(--orange-dark);font-weight:700}
   .ex-detail{border-top:1px solid var(--line)}
   .ex-detail .tip-head{display:none}
   .ex-empty{color:var(--gray);text-align:center;padding:20px}
@@ -661,6 +661,15 @@
     .ld-name{margin:0}
     .ld-values{grid-template-columns:1fr}
   }
+  .ex-kinds{display:flex;flex-wrap:wrap;gap:8px;margin:-10px 0 20px}
+  .ex-kinds button{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:5px 14px;font-size:.92rem}
+  .ex-kinds button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .ex-pill.event{background:color-mix(in srgb,var(--g) 12%,#fff);border-inline-start-style:dashed}
+  .ex-legend{display:flex;gap:18px;justify-content:flex-start;margin-top:12px;font-size:.85rem;color:var(--gray)}
+  .ex-legend i{display:inline-block;width:16px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;border-inline-start:3px solid var(--pink)}
+  .ex-legend .lg-exam{background:#fff;box-shadow:0 0 0 1px var(--line)}
+  .ex-legend .lg-event{background:#fde7dc;border-inline-start-style:dashed}
+  @media (max-width:700px){ .ex-pill.event{background:var(--g);opacity:.75} }
 </style>
 </head>
 <body>
@@ -693,7 +702,7 @@
           <li><a href="#grade-7">שכבת ז'</a></li>
           <li><a href="#grade-8">שכבת ח'</a></li>
           <li><a href="#grade-9">שכבת ט'</a></li>
-          <li><a href="#exams-ms">לוח מבחנים</a></li>
+          <li><a href="#exams-ms">לוח מבחנים ואירועים</a></li>
           <li class="has-sub2"><a href="#subjects">מקצועות הלימוד</a>
             <ul class="sub2">
               <!-- מקצועות חטיבת הנעורים יתווספו כאן -->
@@ -720,7 +729,7 @@
             </ul>
           </li>
           <li><a href="#bagrut">בגרויות</a></li>
-          <li><a href="#exams-hs">לוח מבחנים</a></li>
+          <li><a href="#exams-hs">לוח מבחנים ואירועים</a></li>
         </ul>
       </li>
       <li class="has-sub"><a href="#arts-sciences">אמנויות ומדעים</a>
@@ -734,7 +743,7 @@
       <li class="has-sub"><a href="#parents-info">להורים</a>
         <ul class="sub">
           <li><a href="#takanon">תקנון בית הספר</a></li>
-          <li><a href="#exams">לוח מבחנים</a></li>
+          <li><a href="#exams">לוח מבחנים ואירועים</a></li>
           <li><a href="#parents-council">הנהגת הורים</a></li>
           <li><a href="#payments">תשלומי הורים</a></li>
           <li><a href="#forms">מידע וטפסים</a></li>
@@ -934,7 +943,7 @@
 <aside class="ql-drawer" id="qlDrawer" role="dialog" aria-label="קישורים מהירים" aria-hidden="true">
   <div class="ql-head"><h2>קישורים מהירים</h2><button class="ql-close" type="button" aria-label="סגירה">×</button></div>
   <ul class="ql-list">
-    <li><a href="#exams" class="ql-int"><span class="ql-ic">🗓️</span><span><b>לוח מבחנים</b><small>מבחנים לפי שכבה, שעות ונושאים</small></span></a></li>
+    <li><a href="#exams" class="ql-int"><span class="ql-ic">🗓️</span><span><b>לוח מבחנים ואירועים</b><small>מבחנים, טיולים, טקסים ואירועים</small></span></a></li>
     <li><a href="https://web.mashov.info/" target="_blank" rel="noopener"><span class="ql-ic">📒</span><span><b>משו"ב</b><small>ציונים, נוכחות ומערכת שעות</small></span></a></li>
     <li><a href="https://classroom.google.com/" target="_blank" rel="noopener"><span class="ql-ic">🎓</span><span><b>Google Classroom</b><small>כיתות ומשימות</small></span></a></li>
     <li><a href="https://teams.microsoft.com/" target="_blank" rel="noopener"><span class="ql-ic">💬</span><span><b>Microsoft Teams</b><small>שיעורים ועבודה מרחוק</small></span></a></li>
@@ -1126,9 +1135,9 @@
     'payments':{p:'parents-info',title:'תשלומי הורים',todo:'להשלמה: פירוט התשלומים וקישור למערכת התשלום.'},
     'forms':{p:'parents-info',title:'מידע וטפסים',todo:'להשלמה: אישורים, טפסים להורדה ולוח חופשות.'},
 
-    'exams':{p:'parents-info',title:'לוח מבחנים',special:'exams',desc:'מועדי המבחנים לכל שכבה, עם שעות ונושאים'},
-    'exams-ms':{p:'middle-school',title:'לוח מבחנים',special:'exams',grade:'ז',desc:"מועדי המבחנים בשכבות ז'–ט'"},
-    'exams-hs':{p:'high-school',title:'לוח מבחנים',special:'exams',grade:'י',desc:'מועדי המבחנים בשכבות י\'–י"ב'},
+    'exams':{p:'parents-info',title:'לוח מבחנים ואירועים',special:'exams',desc:'מבחנים, טיולים, טקסים ואירועים לכל שכבה'},
+    'exams-ms':{p:'middle-school',title:'לוח מבחנים ואירועים',special:'exams',grade:'ז',desc:"מבחנים ואירועים בשכבות ז'–ט'"},
+    'exams-hs':{p:'high-school',title:'לוח מבחנים ואירועים',special:'exams',grade:'י',desc:'מבחנים ואירועים בשכבות י\'–י"ב'},
     'contact':{title:'צרו קשר',special:'contact'},
     'accessibility':{title:'הצהרת נגישות',special:'statement'}
   };
@@ -1251,11 +1260,15 @@
     document.title='תקנון בית הספר | דרכא לאמנויות ולמדעים טירת כרמל';
   }
 
-  // ===== לוח מבחנים (הנתונים מגיעים מהקובץ exams.json, שמתעדכן מדף הניהול) =====
+  // ===== לוח מבחנים ואירועים (הנתונים מגיעים מהקובץ exams.json, שמתעדכן מדף הניהול) =====
   let EXAMS=null;
   const GRADES=["ז","ח","ט","י","יא","יב"];
-  const GCOL={"ז":"#e8961a","ח":"#ec6a2c","ט":"#e5677f","י":"#c2245a","יא":"#9e1243","יב":"#7a4d9e"};
-  const gName=g=>`שכבה ${g}'`.replace("יא'","י\"א").replace("יב'","י\"ב");
+  const GCOL={"ז":"#e8961a","ח":"#ec6a2c","ט":"#e5677f","י":"#c2245a","יא":"#9e1243","יב":"#7a4d9e","all":"#5d5e61"};
+  const TYPES={exam:{l:'מבחן',i:'📝',k:'exam'},quiz:{l:'בוחן',i:'✏️',k:'exam'},bagrut:{l:'בחינת בגרות',i:'🎓',k:'exam'},project:{l:'הגשת עבודה',i:'📂',k:'exam'},
+    trip:{l:'טיול',i:'🥾',k:'event'},annual:{l:'טיול שנתי',i:'🏕️',k:'event'},ceremony:{l:'טקס',i:'🎗️',k:'event'},show:{l:'הופעה / תערוכה',i:'🎭',k:'event'},
+    special:{l:'יום שיא',i:'⭐',k:'event'},parents:{l:'אסיפת הורים',i:'👪',k:'event'},event:{l:'אירוע',i:'🎉',k:'event'}};
+  const TY=e=>TYPES[e.type]||TYPES.exam;
+  const gName=g=>g==='all'?'כל בית הספר':`שכבה ${g}'`.replace("יא'","י\"א").replace("יב'","י\"ב");
   const HE_MONTHS=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
   const HE_DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
   const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1263,16 +1276,19 @@
   const durTxt=m=>{m=+m||0;const h=Math.floor(m/60),r=m%60;return h&&r?`${h===1?'שעה':h+' שעות'} ו-${r} דקות`:h?(h===1?'שעה':h===2?'שעתיים':h+' שעות'):`${r} דקות`};
   const endTime=(t,m)=>{if(!t)return'';const [h,mi]=t.split(':').map(Number);const x=h*60+mi+(+m||0);return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
   const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  let exState={grade:'all',month:null};
-  try{ const g=localStorage.getItem('darca-exam-grade'); if(g) exState.grade=g; }catch(e){}
+  const lastDay=e=>e.endDate&&e.endDate>e.date?e.endDate:e.date;
+  const fmtDay=ds=>{const d=pd(ds);return `${HE_DAYS[d.getDay()]}, ${d.getDate()} ב${HE_MONTHS[d.getMonth()]}`};
+  let exState={grade:'all',kind:'all',month:null};
   function blockedLabel(ds){ const b=(EXAMS&&EXAMS.settings&&EXAMS.settings.blocked)||[]; const f=b.find(x=>ds>=x.from&&ds<=(x.to||x.from)); return f?f.label||'אין לימודים':''; }
   function examTip(e){
-    const d=pd(e.date);
-    return `<div class="tip-head" style="--g:${GCOL[e.grade]||'#9e1243'}"><b>${esc(e.subject)}</b><span>${gName(e.grade)}</span></div>
-      <div class="tip-row">📅 יום ${HE_DAYS[d.getDay()]}, ${d.getDate()} ב${HE_MONTHS[d.getMonth()]}</div>
-      ${e.start?`<div class="tip-row">🕗 ${e.start}–${endTime(e.start,e.duration)}</div>`:''}
-      ${e.duration?`<div class="tip-row">⏱️ משך המבחן: ${durTxt(e.duration)}</div>`:''}
-      ${(e.topics&&e.topics.length)?`<div class="tip-topics"><b>נושאי המבחן</b><ul>${e.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
+    const t=TY(e), multi=lastDay(e)!==e.date;
+    const time=t.k==='exam'?(e.start?`${e.start}–${endTime(e.start,e.duration)}`:''):(e.start?(e.end?`${e.start}–${e.end}`:`החל מ-${e.start}`):'');
+    return `<div class="tip-head" style="--g:${GCOL[e.grade]||'#9e1243'}"><b>${t.i} ${esc(e.subject)}</b><span>${t.l} · ${gName(e.grade)}</span></div>
+      <div class="tip-row">📅 ${multi?`${fmtDay(e.date)} – ${fmtDay(lastDay(e))}`:'יום '+fmtDay(e.date)}</div>
+      ${time?`<div class="tip-row">🕗 ${time}</div>`:''}
+      ${t.k==='exam'&&e.duration?`<div class="tip-row">⏱️ משך: ${durTxt(e.duration)}</div>`:''}
+      ${e.location?`<div class="tip-row">📍 ${esc(e.location)}</div>`:''}
+      ${(e.topics&&e.topics.length)?`<div class="tip-topics"><b>${t.k==='exam'?'נושאי המבחן':'פרטים'}</b><ul>${e.topics.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
       ${e.notes?`<div class="tip-note">${esc(e.notes)}</div>`:''}`;
   }
   function renderExams(id){
@@ -1280,47 +1296,55 @@
     exState.month=null;
     if(n.grade) exState.grade=n.grade; else { let g='all'; try{ g=localStorage.getItem('darca-exam-grade')||'all'; }catch(e){} exState.grade=g; }
     sub.innerHTML=head(id)+`<div class="container ex-wrap">
-      <p class="lead">בחרו שכבה, והעבירו את העכבר על מבחן (או הקישו עליו בטלפון) כדי לראות את שעת המבחן, הנושאים ומשך המבחן.</p>
+      <p class="lead">בחרו שכבה, והעבירו את העכבר על פריט בלוח (או הקישו עליו בטלפון) כדי לראות את כל הפרטים.</p>
       <div class="ex-grades" role="group" aria-label="סינון לפי שכבה">
         <button type="button" data-g="all">כל השכבות</button>
         ${GRADES.map(g=>`<button type="button" data-g="${g}" style="--g:${GCOL[g]}">${gName(g)}</button>`).join('')}
+      </div>
+      <div class="ex-kinds" role="group" aria-label="סינון לפי סוג">
+        <button type="button" data-k="all">הכול</button><button type="button" data-k="exam">📝 מבחנים</button><button type="button" data-k="event">🎉 אירועים וטיולים</button>
       </div>
       <div class="ex-cal" id="exCal"></div>
       <div class="ex-list" id="exList"></div>
       <div class="ex-tip" id="exTip" role="tooltip" hidden></div>
     </div>`;
     sub.querySelectorAll('.ex-grades button').forEach(b=>b.addEventListener('click',()=>{exState.grade=b.dataset.g;exState.month=null;if(!n.grade){try{localStorage.setItem('darca-exam-grade',b.dataset.g)}catch(e){}};drawExams()}));
+    sub.querySelectorAll('.ex-kinds button').forEach(b=>b.addEventListener('click',()=>{exState.kind=b.dataset.k;exState.month=null;drawExams()}));
     drawExams();
   }
   function drawExams(){
     const cal=document.getElementById('exCal'), list=document.getElementById('exList'); if(!cal) return;
     sub.querySelectorAll('.ex-grades button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===exState.grade));
-    if(!EXAMS){ cal.innerHTML='<p class="ex-empty">טוען את לוח המבחנים…</p>'; list.innerHTML=''; return; }
-    const all=(EXAMS.exams||[]).filter(e=>e.date&&(exState.grade==='all'||e.grade===exState.grade)).sort((a,b)=>(a.date+(a.start||'')).localeCompare(b.date+(b.start||'')));
+    sub.querySelectorAll('.ex-kinds button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===exState.kind));
+    if(!EXAMS){ cal.innerHTML='<p class="ex-empty">טוען את הלוח…</p>'; list.innerHTML=''; return; }
+    const all=(EXAMS.exams||[]).filter(e=>e.date&&(exState.grade==='all'||e.grade===exState.grade||e.grade==='all')&&(exState.kind==='all'||TY(e).k===exState.kind))
+      .sort((a,b)=>(a.date+(a.start||'')).localeCompare(b.date+(b.start||'')));
     const today=ymd(new Date());
-    if(!exState.month){ const nx=all.find(e=>e.date>=today); const d=nx?pd(nx.date):new Date(); exState.month=new Date(d.getFullYear(),d.getMonth(),1); }
+    if(!exState.month){ const nx=all.find(e=>lastDay(e)>=today); const d=nx?pd(nx.date<today?today:nx.date):new Date(); exState.month=new Date(d.getFullYear(),d.getMonth(),1); }
     const m0=exState.month, y=m0.getFullYear(), mo=m0.getMonth();
     const first=new Date(y,mo,1), days=new Date(y,mo+1,0).getDate(), lead=first.getDay();
-    const byDate={}; all.forEach(e=>(byDate[e.date]=byDate[e.date]||[]).push(e));
+    const byDate={}; all.forEach(e=>{ for(let d=pd(e.date);ymd(d)<=lastDay(e);d.setDate(d.getDate()+1)) (byDate[ymd(d)]=byDate[ymd(d)]||[]).push(e); });
     let cells='';
     for(let i=0;i<lead;i++) cells+='<div class="ex-day out"></div>';
     for(let d=1;d<=days;d++){
       const dt=new Date(y,mo,d), ds=ymd(dt), wk=dt.getDay()>=5, bl=blockedLabel(ds), ex=byDate[ds]||[];
       cells+=`<div class="ex-day${wk?' wkend':''}${bl?' blocked':''}${ds===today?' today':''}${ex.length?' has':''}">
         <span class="dnum">${d}</span>${bl&&!wk?`<span class="bl">${esc(bl)}</span>`:''}
-        ${ex.map(e=>`<button type="button" class="ex-pill" data-id="${esc(e.id)}" style="--g:${GCOL[e.grade]||'#9e1243'}"><i>${esc(e.grade)}</i><span>${esc(e.subject)}</span></button>`).join('')}
+        ${ex.map(e=>`<button type="button" class="ex-pill ${TY(e).k}" data-id="${esc(e.id)}" style="--g:${GCOL[e.grade]||'#9e1243'}"><i>${e.grade==='all'?'הכל':esc(e.grade)}</i><span>${TY(e).k==='event'?TY(e).i+' ':''}${esc(e.subject)}</span></button>`).join('')}
       </div>`;
     }
-    const monthEx=all.filter(e=>e.date.startsWith(`${y}-${String(mo+1).padStart(2,'0')}`));
+    const mk=`${y}-${String(mo+1).padStart(2,'0')}`;
+    const monthEx=all.filter(e=>e.date.slice(0,7)<=mk&&lastDay(e).slice(0,7)>=mk);
     cal.innerHTML=`<div class="ex-nav">
         <button type="button" class="ex-prev" aria-label="החודש הקודם">▸</button>
         <h2>${HE_MONTHS[mo]} ${y}</h2>
         <button type="button" class="ex-next" aria-label="החודש הבא">◂</button>
       </div>
-      <div class="ex-grid">${HE_DAYS.map(d=>`<div class="ex-dow">${d}</div>`).join('')}${cells}</div>`;
-    list.innerHTML=`<h3>המבחנים ב${HE_MONTHS[mo]}${exState.grade==='all'?'':' – '+gName(exState.grade)}</h3>`+
-      (monthEx.length?`<ul>${monthEx.map(e=>{const d=pd(e.date);return `<li style="--g:${GCOL[e.grade]}"><details><summary><span class="ld">${HE_DAYS[d.getDay()]} ${d.getDate()}.${d.getMonth()+1}</span><b>${esc(e.subject)}</b><span class="lg">${gName(e.grade)}</span>${e.start?`<span class="lt">${e.start}</span>`:''}</summary><div class="ex-detail">${examTip(e)}</div></details></li>`}).join('')}</ul>`
-      :`<p class="ex-empty">${(EXAMS.exams||[]).length?'אין מבחנים בחודש הזה.':'לוח המבחנים עדיין לא פורסם.'}</p>`);
+      <div class="ex-grid">${HE_DAYS.map(d=>`<div class="ex-dow">${d}</div>`).join('')}${cells}</div>
+      <div class="ex-legend"><span><i class="lg-exam"></i>מבחן</span><span><i class="lg-event"></i>אירוע / טיול</span></div>`;
+    list.innerHTML=`<h3>ב${HE_MONTHS[mo]}${exState.grade==='all'?'':' – '+gName(exState.grade)}</h3>`+
+      (monthEx.length?`<ul>${monthEx.map(e=>{const d=pd(e.date),l=pd(lastDay(e));return `<li style="--g:${GCOL[e.grade]}"><details><summary><span class="ex-ld">${HE_DAYS[d.getDay()]} ${d.getDate()}.${d.getMonth()+1}${l>d?`–${l.getDate()}.${l.getMonth()+1}`:''}</span><b>${TY(e).i} ${esc(e.subject)}</b><span class="lg">${TY(e).l} · ${gName(e.grade)}</span>${e.start?`<span class="lt">${e.start}</span>`:''}</summary><div class="ex-detail">${examTip(e)}</div></details></li>`}).join('')}</ul>`
+      :`<p class="ex-empty">${(EXAMS.exams||[]).length?'אין פריטים בחודש הזה.':'הלוח עדיין לא פורסם.'}</p>`);
     cal.querySelector('.ex-prev').onclick=()=>{exState.month=new Date(y,mo-1,1);drawExams()};
     cal.querySelector('.ex-next').onclick=()=>{exState.month=new Date(y,mo+1,1);drawExams()};
     const tip=document.getElementById('exTip'), byId={}; all.forEach(e=>byId[e.id]=e);
@@ -1329,17 +1353,14 @@
       let left=r.left+r.width/2-tw/2; left=Math.max(10,Math.min(left,innerWidth-tw-10));
       let top=r.bottom+8; if(top+th>innerHeight-10) top=Math.max(10,r.top-th-8);
       tip.style.left=left+'px'; tip.style.top=top+'px'; };
-    const show=btn=>{const e=byId[btn.dataset.id]; if(!e) return; cur=btn; tip.innerHTML=examTip(e); tip.hidden=false; place(); tip.dataset.for=e.id; return;
-      const r=btn.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight;
-      let left=r.left+r.width/2-tw/2; left=Math.max(10,Math.min(left,innerWidth-tw-10));
-      let top=r.bottom+8; if(top+th>innerHeight-10) top=Math.max(10,r.top-th-8);
-      tip.style.left=left+'px'; tip.style.top=top+'px'; tip.dataset.for=e.id; };
+    const show=btn=>{const e=byId[btn.dataset.id]; if(!e) return; cur=btn; tip.innerHTML=examTip(e); tip.hidden=false; place(); tip.dataset.for=e.id+'|'+btn.closest('.ex-day').querySelector('.dnum').textContent;};
     const hide=()=>{tip.hidden=true;tip.dataset.for='';cur=null};
     cal.querySelectorAll('.ex-pill').forEach(b=>{
+      const key=()=>b.dataset.id+'|'+b.closest('.ex-day').querySelector('.dnum').textContent;
       b.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') show(b); });
       b.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') hide(); });
       b.addEventListener('focus',()=>{ if(!b.matches(':hover')) show(b); }); b.addEventListener('blur',hide);
-      b.addEventListener('click',ev=>{ev.stopPropagation(); if(ev.pointerType==='mouse'||(ev.detail&&matchMedia('(hover:hover)').matches)) return show(b); tip.dataset.for===b.dataset.id&&!tip.hidden?hide():show(b)});
+      b.addEventListener('click',ev=>{ev.stopPropagation(); if(ev.pointerType==='mouse'||(ev.detail&&matchMedia('(hover:hover)').matches)) return show(b); tip.dataset.for===key()&&!tip.hidden?hide():show(b)});
     });
     if(!window.__exTipBound){ window.__exTipBound=true;
       document.addEventListener('click',()=>{const t=document.getElementById('exTip'); if(t) t.hidden=true;});

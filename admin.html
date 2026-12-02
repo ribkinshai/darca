@@ -93,14 +93,14 @@
 
   <div id="app" hidden>
     <div class="tabs" role="tablist">
-      <button type="button" role="tab" aria-selected="true" data-tab="exams">לוח מבחנים</button>
+      <button type="button" role="tab" aria-selected="true" data-tab="exams">לוח מבחנים ואירועים</button>
       <button type="button" role="tab" aria-selected="false" data-tab="content">תכני האתר</button>
     </div>
 
     <!-- ===== לוח מבחנים ===== -->
     <div id="tab-exams">
       <section class="box">
-        <h2>ימים ללא מבחנים</h2>
+        <h2>ימים ללא לימודים</h2>
         <p class="muted">חגים, חופשות, טיולים וימי שיא. בימים האלה המערכת לא תשבץ מבחנים. בדקו את התאריכים מול לוח החופשות הרשמי של משרד החינוך.</p>
         <label class="row" style="font-weight:500;margin:8px 0 12px"><input type="checkbox" id="friday" style="width:auto"> יום שישי הוא יום לימודים (אפשר לשבץ בו מבחנים)</label>
         <div id="blockedList"></div>
@@ -109,14 +109,16 @@
 
       <section class="box">
         <div class="row" style="justify-content:space-between;margin-bottom:10px">
-          <h2 style="margin:0">המבחנים</h2>
+          <h2 style="margin:0">מבחנים ואירועים</h2>
           <div class="row">
-            <button class="btn alt sm" type="button" id="addExam">+ מבחן חדש</button>
+            <button class="btn alt sm" type="button" id="addExam">+ מבחן</button>
+            <button class="btn alt sm" type="button" id="addEvent">+ אירוע / טיול</button>
             <button class="btn sm" type="button" id="autoBtn">✨ שיבוץ אוטומטי</button>
           </div>
         </div>
-        <p class="muted">רוצים שהמערכת תבחר תאריך? השאירו את שדה התאריך ריק, מלאו "לשבץ בין" ו"עד", ולחצו "שיבוץ אוטומטי". המערכת שומרת על מבחן אחד ביום לכל שכבה, מדלגת על ימים חסומים ומפזרת את המבחנים כמה שאפשר.</p>
-        <div class="filter" id="gradeFilter" style="margin:10px 0 14px"></div>
+        <p class="muted">שיבוץ אוטומטי עובד על מבחנים: השאירו את התאריך ריק, מלאו "לשבץ בין" ו"עד", ולחצו "שיבוץ אוטומטי". המערכת שומרת על מבחן אחד ביום לכל שכבה, מדלגת על ימים חסומים ועל ימי טיול או יום שיא של אותה שכבה, ומפזרת את המבחנים כמה שאפשר. לאירועים ולטיולים קובעים תאריך ידנית.</p>
+        <div class="filter" id="gradeFilter" style="margin:10px 0 8px"></div>
+        <div class="filter" id="kindFilter" style="margin:0 0 14px"></div>
         <div id="examList"></div>
         <div id="autoMsg"></div>
       </section>
@@ -151,8 +153,16 @@
 (function(){
   const NODES=[{"id": "about-us", "title": "אודותינו", "parent": "", "intro": "הכירו את בית ספר דרכא לאמנויות ולמדעים בטירת כרמל: החזון, ההנהלה, הצוות וכללי בית הספר.", "items": [], "todo": "", "kind": "index"}, {"id": "about-school", "title": "אודות בית הספר", "parent": "אודותינו", "intro": "בית ספר דרכא לאמנויות ולמדעים בטירת כרמל הוא בית ספר שש-שנתי ברשת דרכא, מכיתה ז' ועד י\"ב, שמחבר בין עולם היצירה לעולם החקר המדעי.", "items": [], "todo": "להשלמה: היסטוריה, נתונים ותמונות של בית הספר.", "kind": "page"}, {"id": "vision", "title": "חזון בית הספר", "parent": "אודותינו", "intro": "רואים את האדם. מעצבים דרך. יוצרים משמעות.", "items": [], "todo": "להשלמה: נוסח החזון המלא.", "kind": "page"}, {"id": "staff", "title": "צוות בית הספר", "parent": "אודותינו", "intro": "", "items": [], "todo": "להשלמה: בעלי התפקידים והצוות החינוכי.", "kind": "page"}, {"id": "schedule", "title": "לוח שיעורים", "parent": "אודותינו", "intro": "", "items": [], "todo": "להשלמה: מערכת השעות וזמני הצלצולים.", "kind": "page"}, {"id": "middle-school", "title": "חטיבת הנעורים", "parent": "", "intro": "קליטה רכה מבית הספר היסודי, הקניית מיומנויות ניהול עצמי, פיתוח עצמאות בלמידה וביסוס תחושת מסוגלות.", "items": [], "todo": "", "kind": "index"}, {"id": "grade-7", "title": "שכבת ז'", "parent": "חטיבת הנעורים", "intro": "", "items": [], "todo": "להשלמה: מידע על שכבת ז', רכזת השכבה ופעילויות.", "kind": "page"}, {"id": "grade-8", "title": "שכבת ח'", "parent": "חטיבת הנעורים", "intro": "", "items": [], "todo": "להשלמה: מידע על שכבת ח', רכזת השכבה ופעילויות.", "kind": "page"}, {"id": "grade-9", "title": "שכבת ט'", "parent": "חטיבת הנעורים", "intro": "", "items": [], "todo": "להשלמה: מידע על שכבת ט', רכז השכבה ופעילויות.", "kind": "page"}, {"id": "subjects", "title": "מקצועות הלימוד", "parent": "חטיבת הנעורים", "intro": "", "items": [], "todo": "להשלמה: רשימת מקצועות הלימוד בחטיבת הנעורים. כל מקצוע יקבל עמוד משלו.", "kind": "index"}, {"id": "high-school", "title": "חטיבה עליונה", "parent": "", "intro": "התמקצעות במגמות הלימוד, פיתוח תפקודי לומד בוגר, לקיחת אחריות אישית והיערכות לבחינות הבגרות.", "items": [], "todo": "", "kind": "index"}, {"id": "grade-10", "title": "שכבת י'", "parent": "חטיבה עליונה", "intro": "", "items": [], "todo": "להשלמה: מידע על שכבת י', רכז השכבה ופעילויות.", "kind": "page"}, {"id": "majors", "title": "מגמות הלימוד", "parent": "חטיבה עליונה", "intro": "עשר מגמות באמנויות ובמדעים. בחרו מגמה כדי לקרוא עליה.", "items": [], "todo": "", "kind": "index"}, {"id": "bagrut", "title": "בגרויות", "parent": "חטיבה עליונה", "intro": "", "items": [], "todo": "להשלמה: מידע על בחינות הבגרות, לוח מבחנים ונהלים.", "kind": "page"}, {"id": "arts-sciences", "title": "אמנויות ומדעים", "parent": "", "intro": "המקום שבו מדע, טכנולוגיה, אמנות ויצירה נפגשים, כדי לעצב אזרחי עתיד בעלי אופקים רחבים.", "items": [], "todo": "", "kind": "index"}, {"id": "arts", "title": "אמנויות ויצירה", "parent": "אמנויות ומדעים", "intro": "מרחב ליצירה, לביטוי אישי ולפיתוח קול אמנותי.", "items": [], "todo": "", "kind": "index"}, {"id": "sciences", "title": "מדעים ולוגיקה", "parent": "אמנויות ומדעים", "intro": "למידה מבוססת חקר, ניסוי ופתרון בעיות.", "items": [], "todo": "", "kind": "index"}, {"id": "journey", "title": "המסע הפדגוגי השש-שנתי", "parent": "אמנויות ומדעים", "intro": "רצף אחד של תרבות ופדגוגיה, מכיתה ז' ועד י\"ב. כל שלב בונה על הקודם לו.", "items": [], "todo": "", "kind": "index"}, {"id": "news-page", "title": "חדשות ועדכונים", "parent": "", "intro": "", "items": [], "todo": "להשלמה: חדשות, אירועים ועדכונים מבית הספר.", "kind": "page"}, {"id": "parents-info", "title": "להורים", "parent": "", "intro": "כל המידע והטפסים במקום אחד.", "items": [], "todo": "", "kind": "index"}, {"id": "parents-council", "title": "הנהגת הורים", "parent": "להורים", "intro": "", "items": [], "todo": "להשלמה: נציגי ההורים ודרכי ההתקשרות.", "kind": "page"}, {"id": "payments", "title": "תשלומי הורים", "parent": "להורים", "intro": "", "items": [], "todo": "להשלמה: פירוט התשלומים וקישור למערכת התשלום.", "kind": "page"}, {"id": "forms", "title": "מידע וטפסים", "parent": "להורים", "intro": "", "items": [], "todo": "להשלמה: אישורים, טפסים להורדה ולוח חופשות.", "kind": "page"}, {"id": "stage-exposure", "title": "חשיפה", "parent": "המסע הפדגוגי השש-שנתי", "intro": "השלב הראשון במסע: פתיחת דלתות לעולמות ידע מגוונים. התלמידים מכירים את תחומי האמנויות והמדעים של בית הספר, ובונים בסיס רחב לקראת ההמשך.", "items": ["היכרות עם מגוון עולמות ידע, באמנויות ובמדעים", "תוכניות גשרים שמלוות את המעבר לבית הספר", "חיזוק אוריינות טכנולוגית"], "todo": "להשלמה: פירוט התוכניות בשכבות ז׳–ח׳, מחנכים ותמונות.", "kind": "page"}, {"id": "stage-experience", "title": "התנסות", "parent": "המסע הפדגוגי השש-שנתי", "intro": "התלמידים לא רק שומעים על התחומים, הם מתנסים בהם. ברצועות הבחירה בימי שני כל תלמיד בוחר מה לחוות, ולומד דרך עשייה.", "items": ["רצועות בחירה בימי שני", "למידה פעילה ומבוססת התנסות", "פיתוח סקרנות וחיזוק קול התלמיד"], "todo": "להשלמה: רשימת שיעורי הבחירה הנוכחיים.", "kind": "page"}, {"id": "stage-choice", "title": "בחירה", "parent": "המסע הפדגוגי השש-שנתי", "intro": "שנה של גיבוש זהות. התלמידים מבררים מה מעניין אותם ובמה הם טובים, ומתכוננים לבחירת מגמה לקראת המעבר לתיכון.", "items": ["גיבוש זהות אישית ותחושת מסוגלות", "בירור תחומי עניין", "ליווי והכוונה לקראת המעבר לתיכון ובחירת מגמה"], "todo": "להשלמה: תהליך בחירת המגמות ולוח זמנים.", "kind": "page"}, {"id": "stage-specialization", "title": "התמחות", "parent": "המסע הפדגוגי השש-שנתי", "intro": "בחטיבה העליונה התלמידים נכנסים למגמות ולמסלולים אקדמיים, ומעמיקים בתחום שבחרו עד הבגרות.", "items": ["לימוד במגמות אמנות ומדעים", "מסלולים אקדמיים", "מעורבות חברתית ומנהיגות"], "todo": "להשלמה: רשימת המגמות, היקף יחידות הלימוד ומידע על בגרויות.", "kind": "page"}, {"id": "art-dance", "title": "מחול", "parent": "מגמות הלימוד", "intro": "מגמת המחול משלבת טכניקה, יצירה וביטוי אישי דרך התנועה.", "items": ["שיעורי טכניקה", "יצירה וכוריאוגרפיה", "הופעות ומופעים"], "todo": "להשלמה: תיאור המגמה, צוות ותמונות.", "kind": "page"}, {"id": "art-music", "title": "מוזיקה", "parent": "מגמות הלימוד", "intro": "לימודי המוזיקה בבית הספר, בשיתוף הקונסרבטוריון, הם מנוף לביטוי יצירתי משותף.", "items": ["נגינה והרכבים", "תיאוריה ויצירה", "הופעות ומופעים"], "todo": "להשלמה: תיאור המגמה, הרכבים ותמונות.", "kind": "page"}, {"id": "art-theater", "title": "תיאטרון", "parent": "מגמות הלימוד", "intro": "במגמת התיאטרון התלמידים מתנסים במשחק, בבימוי וביצירה בימתית.", "items": ["משחק", "בימוי ויצירה", "הפקות"], "todo": "להשלמה: תיאור המגמה, הפקות ותמונות.", "kind": "page"}, {"id": "art-film", "title": "קולנוע", "parent": "מגמות הלימוד", "intro": "במגמת הקולנוע התלמידים לומדים לספר סיפור דרך המצלמה, מהתסריט ועד העריכה.", "items": ["תסריטאות", "צילום ובימוי", "עריכה והפקה"], "todo": "להשלמה: תיאור המגמה וסרטי תלמידים.", "kind": "page"}, {"id": "art-media", "title": "תקשורת", "parent": "מגמות הלימוד", "intro": "מגמת התקשורת מפתחת חשיבה ביקורתית על מדיה ומלמדת ליצור תוכן.", "items": ["עיתונות ותוכן", "מדיה דיגיטלית", "חשיבה ביקורתית"], "todo": "להשלמה: תיאור המגמה ותוצרים.", "kind": "page"}, {"id": "art-visual", "title": "אמנות", "parent": "מגמות הלימוד", "intro": "מגמת האמנות היא מרחב ליצירה חזותית, לחקירה ולפיתוח שפה אמנותית אישית.", "items": ["רישום וציור", "יצירה בחומרים", "תערוכות"], "todo": "להשלמה: תיאור המגמה ועבודות תלמידים.", "kind": "page"}, {"id": "sci-physics", "title": "פיזיקה", "parent": "מגמות הלימוד", "intro": "מגמת הפיזיקה מלמדת להבין את חוקי הטבע דרך חקר, ניסוי וחשיבה כמותית.", "items": ["מכניקה וחשמל", "ניסויים במעבדה", "פתרון בעיות"], "todo": "להשלמה: תיאור המגמה וצוות.", "kind": "page"}, {"id": "sci-cs", "title": "מדעי המחשב", "parent": "מגמות הלימוד", "intro": "מגמת מדעי המחשב מפתחת חשיבה אלגוריתמית ויכולת לבנות פתרונות בתוכנה.", "items": ["תכנות", "אלגוריתמים", "פרויקטים"], "todo": "להשלמה: תיאור המגמה ופרויקטים.", "kind": "page"}, {"id": "sci-biology", "title": "ביולוגיה", "parent": "מגמות הלימוד", "intro": "מגמת הביולוגיה חוקרת את עולם החי, מהתא ועד המערכת האקולוגית.", "items": ["ביולוגיה של התא ושל האדם", "מעבדה וחקר", "סיורים ועבודת שדה"], "todo": "להשלמה: תיאור המגמה וצוות.", "kind": "page"}, {"id": "sci-environment", "title": "אדם וסביבה", "parent": "מגמות הלימוד", "intro": "מגמת אדם וסביבה עוסקת בקשר בין האדם לסביבה שבה הוא חי, ובאחריות שלנו כלפיה.", "items": ["סביבה וקיימות", "חקר שטח", "מעורבות בקהילה"], "todo": "להשלמה: תיאור המגמה ופרויקטים.", "kind": "page"}];
   const GRADES=["ז","ח","ט","י","יא","יב"];
-  const GCOL={"ז":"#e8961a","ח":"#ec6a2c","ט":"#e5677f","י":"#c2245a","יא":"#9e1243","יב":"#7a4d9e"};
-  const gName=g=>g.length>1?`${g[0]}"${g[1]}`:`${g}'`;
+  const GCOL={"ז":"#e8961a","ח":"#ec6a2c","ט":"#e5677f","י":"#c2245a","יא":"#9e1243","יב":"#7a4d9e","all":"#5d5e61"};
+  const gName=g=>g==='all'?'כל בית הספר':g.length>1?`${g[0]}"${g[1]}`:`${g}'`;
+  const TYPES={exam:{l:'מבחן',i:'📝',k:'exam'},quiz:{l:'בוחן',i:'✏️',k:'exam'},bagrut:{l:'בחינת בגרות',i:'🎓',k:'exam'},project:{l:'הגשת עבודה',i:'📂',k:'exam'},
+    trip:{l:'טיול',i:'🥾',k:'event'},annual:{l:'טיול שנתי',i:'🏕️',k:'event'},ceremony:{l:'טקס',i:'🎗️',k:'event'},show:{l:'הופעה / תערוכה',i:'🎭',k:'event'},
+    special:{l:'יום שיא',i:'⭐',k:'event'},parents:{l:'אסיפת הורים',i:'👪',k:'event'},event:{l:'אירוע',i:'🎉',k:'event'}};
+  const T=e=>TYPES[e.type]||TYPES.exam; const isExam=e=>T(e).k==='exam';
+  const lastDay=e=>e.endDate&&e.endDate>e.date?e.endDate:e.date;
+  const covers=(e,ds)=>e.date&&ds>=e.date&&ds<=lastDay(e);
+  const BLOCKS_DAY={trip:1,annual:1,special:1}; const fullDay=e=>!!BLOCKS_DAY[e.type];
+  const sameGrade=(a,b)=>a.grade===b.grade||a.grade==='all'||b.grade==='all';
   const $=id=>document.getElementById(id);
   const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -218,7 +228,7 @@
     document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
     $('tab-exams').hidden=b.dataset.tab!=='exams'; $('tab-content').hidden=b.dataset.tab!=='content';
   });
-  const markDirty=k=>{dirty[k]=true;const parts=[];if(dirty.exams)parts.push('לוח המבחנים');if(dirty.content)parts.push('תכני האתר');$('dirtyMsg').textContent=parts.length?'יש שינויים שלא פורסמו: '+parts.join(' ו'):'אין שינויים שלא פורסמו.'};
+  const markDirty=k=>{dirty[k]=true;const parts=[];if(dirty.exams)parts.push('לוח המבחנים והאירועים');if(dirty.content)parts.push('תכני האתר');$('dirtyMsg').textContent=parts.length?'יש שינויים שלא פורסמו: '+parts.join(' ו'):'אין שינויים שלא פורסמו.'};
   addEventListener('beforeunload',e=>{if(dirty.exams||dirty.content){e.preventDefault();e.returnValue=''}});
 
   // ---------- exams ----------
@@ -226,7 +236,7 @@
   const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
   const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
   const uid=()=>'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  let gFilter='all', autoIds=new Set();
+  let gFilter='all', kFilter='all', autoIds=new Set();
   function blockedReason(ds){
     const d=pd(ds), wd=d.getDay();
     if(wd===6) return 'שבת';
@@ -236,9 +246,17 @@
   }
   function conflicts(e){
     const out=[]; if(!e.date) return out;
-    const r=blockedReason(e.date); if(r) out.push(`התאריך חסום (${r}).`);
-    const same=EX.exams.filter(x=>x!==e&&x.grade===e.grade&&x.date===e.date);
-    if(same.length) out.push(`יש באותו יום עוד מבחן ל${gName(e.grade)}: ${same.map(x=>esc(x.subject||'ללא שם')).join(', ')}.`);
+    if(e.endDate&&e.endDate<e.date) out.push('תאריך הסיום מוקדם מתאריך ההתחלה.');
+    if(isExam(e)){
+      const r=blockedReason(e.date); if(r) out.push(`התאריך חסום (${r}).`);
+      const same=EX.exams.filter(x=>x!==e&&isExam(x)&&x.date===e.date&&sameGrade(x,e));
+      if(same.length) out.push(`יש באותו יום עוד מבחן ל${gName(e.grade)}: ${same.map(x=>esc(x.subject||'ללא שם')).join(', ')}.`);
+      const ev=EX.exams.filter(x=>x!==e&&fullDay(x)&&covers(x,e.date)&&sameGrade(x,e));
+      if(ev.length) out.push(`באותו יום יש ל${gName(e.grade)}: ${ev.map(x=>T(x).l+' – '+esc(x.subject||'ללא שם')).join(', ')}.`);
+    }else if(fullDay(e)){
+      const ex=EX.exams.filter(x=>x!==e&&isExam(x)&&x.date&&covers(e,x.date)&&sameGrade(x,e));
+      if(ex.length) out.push(`בימים האלה יש מבחנים: ${ex.map(x=>esc(x.subject||'ללא שם')+' ('+gName(x.grade)+')').join(', ')}.`);
+    }
     return out;
   }
   function renderBlocked(){
@@ -257,30 +275,43 @@
   function renderFilter(){
     $('gradeFilter').innerHTML=['all',...GRADES].map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===gFilter}">${g==='all'?'כל השכבות':gName(g)}</button>`).join('');
     $('gradeFilter').querySelectorAll('button').forEach(b=>b.onclick=()=>{gFilter=b.dataset.g;renderFilter();renderExams()});
+    $('kindFilter').innerHTML=[['all','הכול'],['exam','📝 מבחנים'],['event','🎉 אירועים וטיולים'],['past','🕘 עברו']].map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===kFilter}">${l}</button>`).join('');
+    $('kindFilter').querySelectorAll('button').forEach(b=>b.onclick=()=>{kFilter=b.dataset.k;renderFilter();renderExams()});
   }
   function renderExams(){
-    const list=EX.exams.map((e,i)=>({e,i})).filter(x=>gFilter==='all'||x.e.grade===gFilter)
+    const today=ymd(new Date());
+    const list=EX.exams.map((e,i)=>({e,i})).filter(({e})=>(gFilter==='all'||e.grade===gFilter||e.grade==='all')
+        &&(kFilter==='all'||(kFilter==='past'?(e.date&&lastDay(e)<today):(T(e).k===kFilter&&!(e.date&&lastDay(e)<today)))))
+      .filter(({e})=>kFilter==='past'||kFilter!=='all'||!(e.date&&lastDay(e)<today))
       .sort((a,b)=>((a.e.date||'9999')+(a.e.start||'')).localeCompare((b.e.date||'9999')+(b.e.start||'')));
-    $('examList').innerHTML=list.length?list.map(({e,i})=>{const c=conflicts(e);return `<div class="exam${c.length?' conflict':''}" data-i="${i}" style="--g:${GCOL[e.grade]}">
-      <div class="exam-top"><b>${esc(e.subject)||'מבחן חדש'} · ${gName(e.grade)}</b>
+    const past=EX.exams.filter(e=>e.date&&lastDay(e)<today).length;
+    const typeOpts=k=>Object.entries(TYPES).filter(([,v])=>v.k===k).map(([key,v])=>key);
+    $('examList').innerHTML=(list.length?list.map(({e,i})=>{const c=conflicts(e), ex=isExam(e);return `<div class="exam${c.length?' conflict':''}" data-i="${i}" style="--g:${GCOL[e.grade]}">
+      <div class="exam-top"><b>${T(e).i} ${esc(e.subject)||(ex?'מבחן חדש':'אירוע חדש')} · ${gName(e.grade)}</b>
         <div class="row"><button class="btn alt sm" type="button" data-dup>שכפול</button><button class="btn danger sm" type="button" data-del>מחיקה</button></div></div>
       <div class="grid g4">
-        <div><label>שכבה</label><select data-k="grade">${GRADES.map(g=>`<option value="${g}"${g===e.grade?' selected':''}>${gName(g)}</option>`).join('')}</select></div>
-        <div><label>מקצוע</label><input data-k="subject" value="${esc(e.subject)}"></div>
-        <div><label>תאריך</label><input type="date" data-k="date" value="${esc(e.date)}"></div>
+        <div><label>סוג</label><select data-k="type">${[['exam','מבחנים'],['event','אירועים']].map(([k,l])=>`<optgroup label="${l}">${typeOpts(k).map(key=>`<option value="${key}"${(e.type||'exam')===key?' selected':''}>${TYPES[key].i} ${TYPES[key].l}</option>`).join('')}</optgroup>`).join('')}</select></div>
+        <div><label>שכבה</label><select data-k="grade">${[...GRADES,'all'].map(g=>`<option value="${g}"${g===e.grade?' selected':''}>${gName(g)}</option>`).join('')}</select></div>
+        <div><label>${ex?'מקצוע':'שם האירוע'}</label><input data-k="subject" value="${esc(e.subject)}"></div>
+        <div><label>${ex?'תאריך':'תאריך התחלה'}</label><input type="date" data-k="date" value="${esc(e.date)}"></div>
+        ${ex?`
         <div><label>שעת התחלה</label><input type="time" data-k="start" value="${esc(e.start)}"></div>
         <div><label>משך (דקות)</label><input type="number" min="5" step="5" data-k="duration" value="${esc(e.duration)}"></div>
         <div><label>לשבץ בין (אם אין תאריך)</label><input type="date" data-k="winFrom" value="${esc(e.winFrom)}"></div>
-        <div><label>עד</label><input type="date" data-k="winTo" value="${esc(e.winTo)}"></div>
-        <div></div>
+        <div><label>עד</label><input type="date" data-k="winTo" value="${esc(e.winTo)}"></div>`:`
+        <div><label>תאריך סיום (לאירוע של כמה ימים)</label><input type="date" data-k="endDate" value="${esc(e.endDate)}"></div>
+        <div><label>שעת התחלה</label><input type="time" data-k="start" value="${esc(e.start)}"></div>
+        <div><label>שעת סיום</label><input type="time" data-k="end" value="${esc(e.end)}"></div>
+        <div><label>מקום</label><input data-k="location" value="${esc(e.location)}" placeholder="למשל: אולם בית הספר"></div>`}
       </div>
       <div class="grid g2" style="margin-top:10px">
-        <div><label>נושאי המבחן (כל שורה היא נושא)</label><textarea data-k="topics">${esc((e.topics||[]).join('\n'))}</textarea></div>
+        <div><label>${ex?'נושאי המבחן':'פרטים (מה להביא, לוח זמנים…)'} – כל שורה היא נקודה</label><textarea data-k="topics">${esc((e.topics||[]).join('\n'))}</textarea></div>
         <div><label>הערות להורים ולתלמידים</label><textarea data-k="notes">${esc(e.notes)}</textarea></div>
       </div>
       ${c.map(t=>`<div class="warn">⚠ ${t}</div>`).join('')}
       ${autoIds.has(e.id)?'<div class="auto">✓ שובץ אוטומטית. אפשר לשנות את התאריך ידנית.</div>':''}
-    </div>`}).join(''):'<p class="muted">אין מבחנים. לחצו "+ מבחן חדש".</p>';
+    </div>`}).join(''):'<p class="muted">אין פריטים להצגה.</p>')
+      +(kFilter!=='past'&&past?`<p class="muted">פריטים שתאריכם עבר (${past}) מוסתרים כאן – הם נשארים באתר. אפשר לראות אותם בסינון "עברו".</p>`:'');
     $('examList').querySelectorAll('.exam').forEach(card=>{
       const e=EX.exams[+card.dataset.i];
       card.querySelectorAll('[data-k]').forEach(inp=>inp.onchange=()=>{
@@ -288,27 +319,35 @@
         if(k==='topics') v=v.split('\n').map(x=>x.trim()).filter(Boolean);
         if(k==='duration') v=v?+v:'';
         e[k]=v; if(k==='date') autoIds.delete(e.id);
-        markDirty('exams'); if(['grade','date','subject'].includes(k)) setTimeout(renderExams,0);
+        if(k==='type'&&!isExam(e)){ delete e.winFrom; delete e.winTo; }
+        markDirty('exams'); if(['grade','date','subject','type','endDate'].includes(k)) setTimeout(renderExams,0);
       });
       card.querySelector('[data-del]').onclick=()=>{ if(confirmDel(e)){EX.exams.splice(EX.exams.indexOf(e),1);markDirty('exams');renderExams()} };
-      card.querySelector('[data-dup]').onclick=()=>{const c=JSON.parse(JSON.stringify(e));c.id=uid();c.date='';EX.exams.push(c);markDirty('exams');renderExams()};
+      card.querySelector('[data-dup]').onclick=()=>{const c=JSON.parse(JSON.stringify(e));c.id=uid();c.date='';delete c.endDate;EX.exams.push(c);markDirty('exams');renderExams()};
     });
   }
-  const confirmDel=e=>window.confirm(`למחוק את המבחן "${e.subject||'ללא שם'}"?`);
-  $('addExam').onclick=()=>{const t=new Date();EX.exams.push({id:uid(),grade:gFilter==='all'?'ז':gFilter,subject:'',date:'',start:'08:30',duration:90,topics:[],notes:'',winFrom:ymd(t),winTo:ymd(addDays(t,28))});markDirty('exams');renderExams();
-    const cards=$('examList').querySelectorAll('.exam');const last=[...cards].find(c=>!c.querySelector('[data-k="date"]').value);if(last){last.scrollIntoView({behavior:'smooth',block:'center'});last.querySelector('[data-k="subject"]').focus()}};
+  const confirmDel=e=>window.confirm(`למחוק את ה${T(e).l} "${e.subject||'ללא שם'}"?`);
+  function addItem(type){ const t=new Date(), ex=TYPES[type].k==='exam';
+    const it={id:uid(),type,grade:gFilter==='all'?(ex?'ז':'all'):gFilter,subject:'',date:'',start:ex?'08:30':'',topics:[],notes:''};
+    if(ex) Object.assign(it,{duration:90,winFrom:ymd(t),winTo:ymd(addDays(t,28))}); else Object.assign(it,{endDate:'',end:'',location:''});
+    EX.exams.push(it); kFilter='all'; renderFilter(); markDirty('exams'); renderExams();
+    const card=[...$('examList').querySelectorAll('.exam')].find(c=>EX.exams[+c.dataset.i]===it);
+    if(card){card.scrollIntoView({behavior:'smooth',block:'center'});card.querySelector('[data-k="subject"]').focus()} }
+  $('addExam').onclick=()=>addItem('exam');
+  $('addEvent').onclick=()=>addItem('event');
 
   // שיבוץ אוטומטי: מבחן אחד ביום לשכבה, בלי ימים חסומים, ופיזור מקסימלי
   function autoSchedule(){
-    const todo=EX.exams.filter(e=>!e.date).sort((a,b)=>(a.winTo||'9999').localeCompare(b.winTo||'9999'));
-    if(!todo.length){msg('autoMsg','info','אין מבחנים בלי תאריך. כדי לשבץ אוטומטית, השאירו את שדה התאריך ריק.');return}
+    const todo=EX.exams.filter(e=>!e.date&&isExam(e)).sort((a,b)=>(a.winTo||'9999').localeCompare(b.winTo||'9999'));
+    if(!todo.length){msg('autoMsg','info','אין מבחנים בלי תאריך. כדי לשבץ אוטומטית, השאירו את שדה התאריך של המבחן ריק.');return}
     const today=ymd(new Date()); let ok=0; const fail=[];
     for(const e of todo){
       const from=e.winFrom||today, to=e.winTo||ymd(addDays(pd(from),28));
-      const taken=EX.exams.filter(x=>x!==e&&x.grade===e.grade&&x.date).map(x=>x.date);
+      const taken=EX.exams.filter(x=>x!==e&&isExam(x)&&sameGrade(x,e)&&x.date).map(x=>x.date);
+      const evs=EX.exams.filter(x=>x!==e&&fullDay(x)&&sameGrade(x,e)&&x.date);
       let best=null,bestScore=-Infinity;
       for(let d=pd(from);ymd(d)<=to;d=addDays(d,1)){
-        const ds=ymd(d); if(blockedReason(ds)||taken.includes(ds)) continue;
+        const ds=ymd(d); if(blockedReason(ds)||taken.includes(ds)||evs.some(x=>covers(x,ds))) continue;
         const gap=taken.length?Math.min(...taken.map(t=>Math.abs((pd(t)-d)/864e5))):999;
         const wk=ymd(addDays(d,-d.getDay())), weekLoad=taken.filter(t=>ymd(addDays(pd(t),-pd(t).getDay()))===wk).length;
         const score=Math.min(gap,14)*10-weekLoad*25;
@@ -350,8 +389,8 @@
     if(bad.length&&!window.confirm(`יש ${bad.length} מבחנים עם התנגשות (מסומנים באדום). לפרסם בכל זאת?`)) return;
     $('pubBtn').disabled=true; $('dirtyMsg').textContent='מפרסם…';
     try{
-      if(dirty.exams){ const out=JSON.parse(JSON.stringify(EX)); out.exams.forEach(e=>{if(e.date){delete e.winFrom;delete e.winTo}}); out.exams.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
-        await save('exams.json',out,'עדכון לוח מבחנים'); dirty.exams=false; autoIds.clear(); renderExams(); }
+      if(dirty.exams){ const out=JSON.parse(JSON.stringify(EX)); out.exams.forEach(e=>{if(e.date){delete e.winFrom;delete e.winTo} Object.keys(e).forEach(k=>{if(e[k]===''||(Array.isArray(e[k])&&!e[k].length))delete e[k]}); if(!e.type) e.type='exam';}); out.exams.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
+        await save('exams.json',out,'עדכון לוח מבחנים ואירועים'); dirty.exams=false; autoIds.clear(); renderExams(); }
       if(dirty.content){ await save('content.json',CT,'עדכון תכני האתר'); dirty.content=false; }
       $('dirtyMsg').innerHTML='<b style="color:var(--ok)">✓ פורסם!</b> השינויים יופיעו באתר תוך דקה עד כמה דקות.';
     }catch(e){ $('dirtyMsg').innerHTML=`<b style="color:var(--bad)">${e instanceof TypeError?'אין חיבור ל-GitHub כרגע. בדקו את החיבור לאינטרנט או חוסם פרסומות, ונסו שוב. השינויים לא נמחקו.':errText(e)}</b>`; }
