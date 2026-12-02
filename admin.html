@@ -163,7 +163,7 @@
   const b64e=str=>{const by=new TextEncoder().encode(str);let s='';for(let i=0;i<by.length;i+=0x8000)s+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000));return btoa(s)};
   const b64d=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
   async function gh(path,opt={}){
-    const r=await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`,Object.assign({},opt,{headers:Object.assign({'Accept':'application/vnd.github+json','Authorization':'Bearer '+cfg.token,'X-GitHub-Api-Version':'2022-11-28'},opt.headers||{})}));
+    const r=await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}`+(path?'/'+path:''),Object.assign({cache:'no-store'},opt,{headers:Object.assign({'Accept':'application/vnd.github+json','Authorization':'token '+cfg.token},opt.headers||{})}));
     const d=await r.json().catch(()=>({}));
     if(!r.ok){const e=new Error(d.message||('HTTP '+r.status));e.status=r.status;throw e}
     return d;
