@@ -552,6 +552,68 @@
   .copy-end{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   .copy-start{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap}
   .credit{font-size:.74rem;letter-spacing:.06em;color:#b3aaad}
+  /* ===== לוח מבחנים ===== */
+  .ex-wrap{padding:36px 0 70px}
+  .ex-wrap .lead{font-size:1.05rem;color:var(--gray);margin:0 0 18px}
+  .ex-grades{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .ex-grades button{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:7px 16px;font-weight:500;transition:.2s}
+  .ex-grades button[data-g]:not([data-g="all"])::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--g);margin-inline-end:7px}
+  .ex-grades button[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff}
+  .ex-cal{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 10px 30px rgba(122,13,51,.06)}
+  .ex-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .ex-nav h2{margin:0;color:var(--wine);font-size:1.4rem}
+  .ex-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--blush);color:var(--wine);font-size:1.5rem;line-height:1;cursor:pointer}
+  .ex-nav button:hover{background:var(--peach)}
+  .ex-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .ex-dow{text-align:center;font-weight:700;color:var(--gray);font-size:.9rem;padding:4px 0}
+  .ex-day{min-height:96px;border-radius:12px;background:var(--blush);padding:6px;display:flex;flex-direction:column;gap:4px;position:relative}
+  .ex-day.out{background:transparent}
+  .ex-day.wkend{background:#f6f2ef;opacity:.7}
+  .ex-day.blocked:not(.wkend){background:repeating-linear-gradient(135deg,#fbefe6,#fbefe6 6px,#f7e4d6 6px,#f7e4d6 12px)}
+  .ex-day.today{outline:2px solid var(--pink);outline-offset:-2px}
+  .dnum{font-weight:700;font-size:.9rem;color:var(--gray)}
+  .ex-day.today .dnum{color:var(--pink)}
+  .bl{font-size:.72rem;color:var(--orange-dark);line-height:1.2}
+  .ex-pill{font:inherit;display:flex;align-items:center;gap:6px;width:100%;border:0;cursor:pointer;text-align:right;
+    background:#fff;border-inline-start:4px solid var(--g);border-radius:8px;padding:4px 6px;font-size:.82rem;font-weight:500;color:var(--ink);
+    box-shadow:0 2px 6px rgba(122,13,51,.08);transition:transform .15s,box-shadow .15s}
+  .ex-pill:hover,.ex-pill:focus-visible{transform:translateY(-1px);box-shadow:0 6px 14px rgba(122,13,51,.15)}
+  .ex-pill i{font-style:normal;flex:none;min-width:22px;height:20px;border-radius:6px;display:grid;place-items:center;background:var(--g);color:#fff;font-size:.74rem;font-weight:700;padding:0 4px}
+  .ex-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ex-tip{position:fixed;z-index:90;width:min(320px,92vw);background:#fff;border-radius:14px;box-shadow:0 18px 44px rgba(43,20,30,.22);border:1px solid var(--line);overflow:hidden;pointer-events:none}
+  .tip-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:var(--g);color:#fff}
+  .tip-head b{font-size:1.08rem}
+  .tip-head span{font-size:.85rem;opacity:.95}
+  .tip-row{padding:6px 14px 0;color:var(--ink);font-size:.95rem}
+  .tip-topics{padding:8px 14px 0}
+  .tip-topics b{font-size:.9rem;color:var(--wine)}
+  .tip-topics ul{margin:4px 0 0;padding-right:18px;color:var(--gray);font-size:.92rem}
+  .tip-note{margin:8px 14px 0;padding:8px 10px;background:var(--blush);border-radius:8px;font-size:.88rem;color:var(--gray)}
+  .ex-tip > :last-child,.ex-detail > :last-child{margin-bottom:12px}
+  .ex-list{margin-top:26px}
+  .ex-list h3{color:var(--wine);margin:0 0 10px}
+  .ex-list ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ex-list li{background:#fff;border:1px solid var(--line);border-inline-start:5px solid var(--g);border-radius:12px;overflow:hidden}
+  .ex-list summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px 14px;cursor:pointer;list-style:none}
+  .ex-list summary::-webkit-details-marker{display:none}
+  .ex-list summary::after{content:"▾";margin-inline-start:auto;color:var(--pink);transition:transform .2s}
+  .ex-list details[open] summary::after{transform:rotate(180deg)}
+  .ld{color:var(--gray);min-width:90px}.lg{color:var(--gray);font-size:.9rem}.lt{direction:ltr;color:var(--orange-dark);font-weight:700}
+  .ex-detail{border-top:1px solid var(--line)}
+  .ex-detail .tip-head{display:none}
+  .ex-empty{color:var(--gray);text-align:center;padding:20px}
+  @media (max-width:700px){
+    .ex-cal{padding:10px}
+    .ex-grid{gap:3px}
+    .ex-dow{font-size:0;padding:2px 0}.ex-dow::first-letter{font-size:.8rem}
+    .ex-day{min-height:58px;padding:4px 3px;border-radius:8px}
+    .bl{display:none}
+    .ex-pill{padding:2px;justify-content:center;border-inline-start-width:0;background:var(--g);box-shadow:none}
+    .ex-pill span{display:none}
+    .ex-pill i{background:transparent;min-width:0;height:16px;font-size:.7rem}
+  }
+  .ex-list .tip-topics ul{display:block;padding-right:18px;margin:4px 0 0}
+  .ex-list .tip-topics li{background:none;border:0;border-radius:0;overflow:visible;list-style:disc}
 </style>
 </head>
 <body>
@@ -624,6 +686,7 @@
         <ul class="sub">
           <li><a href="#parents-council">הנהגת הורים</a></li>
           <li><a href="#payments">תשלומי הורים</a></li>
+          <li><a href="#exams">לוח מבחנים</a></li>
           <li><a href="#forms">מידע וטפסים</a></li>
           <li><a href="#takanon">תקנון בית הספר</a></li>
         </ul>
@@ -833,6 +896,7 @@
 <aside class="ql-drawer" id="qlDrawer" role="dialog" aria-label="קישורים מהירים" aria-hidden="true">
   <div class="ql-head"><h2>קישורים מהירים</h2><button class="ql-close" type="button" aria-label="סגירה">×</button></div>
   <ul class="ql-list">
+    <li><a href="#exams" class="ql-int"><span class="ql-ic">🗓️</span><span><b>לוח מבחנים</b><small>מבחנים לפי שכבה, שעות ונושאים</small></span></a></li>
     <li><a href="https://web.mashov.info/" target="_blank" rel="noopener"><span class="ql-ic">📒</span><span><b>משו"ב</b><small>ציונים, נוכחות ומערכת שעות</small></span></a></li>
     <li><a href="https://classroom.google.com/" target="_blank" rel="noopener"><span class="ql-ic">🎓</span><span><b>Google Classroom</b><small>כיתות ומשימות</small></span></a></li>
     <li><a href="https://teams.microsoft.com/" target="_blank" rel="noopener"><span class="ql-ic">💬</span><span><b>Microsoft Teams</b><small>שיעורים ועבודה מרחוק</small></span></a></li>
@@ -1022,6 +1086,7 @@
     'payments':{p:'parents-info',title:'תשלומי הורים',todo:'להשלמה: פירוט התשלומים וקישור למערכת התשלום.'},
     'forms':{p:'parents-info',title:'מידע וטפסים',todo:'להשלמה: אישורים, טפסים להורדה ולוח חופשות.'},
 
+    'exams':{p:'parents-info',title:'לוח מבחנים',special:'exams',desc:'מועדי המבחנים לכל שכבה, עם שעות ונושאים'},
     'contact':{title:'צרו קשר',special:'contact'},
     'accessibility':{title:'הצהרת נגישות',special:'statement'}
   };
@@ -1143,14 +1208,120 @@
       </div>`;
     document.title='תקנון בית הספר | דרכא לאמנויות ולמדעים טירת כרמל';
   }
-  function route(){
+
+  // ===== לוח מבחנים (הנתונים מגיעים מהקובץ exams.json, שמתעדכן מדף הניהול) =====
+  let EXAMS=null;
+  const GRADES=["ז","ח","ט","י","יא","יב"];
+  const GCOL={"ז":"#e8961a","ח":"#ec6a2c","ט":"#e5677f","י":"#c2245a","יא":"#9e1243","יב":"#7a4d9e"};
+  const gName=g=>`שכבה ${g}'`.replace("יא'","י\"א").replace("יב'","י\"ב");
+  const HE_MONTHS=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+  const HE_DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+  const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+  const durTxt=m=>{m=+m||0;const h=Math.floor(m/60),r=m%60;return h&&r?`${h===1?'שעה':h+' שעות'} ו-${r} דקות`:h?(h===1?'שעה':h===2?'שעתיים':h+' שעות'):`${r} דקות`};
+  const endTime=(t,m)=>{if(!t)return'';const [h,mi]=t.split(':').map(Number);const x=h*60+mi+(+m||0);return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+  const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let exState={grade:'all',month:null};
+  try{ const g=localStorage.getItem('darca-exam-grade'); if(g) exState.grade=g; }catch(e){}
+  function blockedLabel(ds){ const b=(EXAMS&&EXAMS.settings&&EXAMS.settings.blocked)||[]; const f=b.find(x=>ds>=x.from&&ds<=(x.to||x.from)); return f?f.label||'אין לימודים':''; }
+  function examTip(e){
+    const d=pd(e.date);
+    return `<div class="tip-head" style="--g:${GCOL[e.grade]||'#9e1243'}"><b>${esc(e.subject)}</b><span>${gName(e.grade)}</span></div>
+      <div class="tip-row">📅 יום ${HE_DAYS[d.getDay()]}, ${d.getDate()} ב${HE_MONTHS[d.getMonth()]}</div>
+      ${e.start?`<div class="tip-row">🕗 ${e.start}–${endTime(e.start,e.duration)}</div>`:''}
+      ${e.duration?`<div class="tip-row">⏱️ משך המבחן: ${durTxt(e.duration)}</div>`:''}
+      ${(e.topics&&e.topics.length)?`<div class="tip-topics"><b>נושאי המבחן</b><ul>${e.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
+      ${e.notes?`<div class="tip-note">${esc(e.notes)}</div>`:''}`;
+  }
+  function renderExams(){
+    sub.innerHTML=head('exams')+`<div class="container ex-wrap">
+      <p class="lead">בחרו שכבה, והעבירו את העכבר על מבחן (או הקישו עליו בטלפון) כדי לראות את שעת המבחן, הנושאים ומשך המבחן.</p>
+      <div class="ex-grades" role="group" aria-label="סינון לפי שכבה">
+        <button type="button" data-g="all">כל השכבות</button>
+        ${GRADES.map(g=>`<button type="button" data-g="${g}" style="--g:${GCOL[g]}">${gName(g)}</button>`).join('')}
+      </div>
+      <div class="ex-cal" id="exCal"></div>
+      <div class="ex-list" id="exList"></div>
+      <div class="ex-tip" id="exTip" role="tooltip" hidden></div>
+    </div>`;
+    sub.querySelectorAll('.ex-grades button').forEach(b=>b.addEventListener('click',()=>{exState.grade=b.dataset.g;try{localStorage.setItem('darca-exam-grade',b.dataset.g)}catch(e){};drawExams()}));
+    drawExams();
+  }
+  function drawExams(){
+    const cal=document.getElementById('exCal'), list=document.getElementById('exList'); if(!cal) return;
+    sub.querySelectorAll('.ex-grades button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===exState.grade));
+    if(!EXAMS){ cal.innerHTML='<p class="ex-empty">טוען את לוח המבחנים…</p>'; list.innerHTML=''; return; }
+    const all=(EXAMS.exams||[]).filter(e=>e.date&&(exState.grade==='all'||e.grade===exState.grade)).sort((a,b)=>(a.date+(a.start||'')).localeCompare(b.date+(b.start||'')));
+    const today=ymd(new Date());
+    if(!exState.month){ const nx=all.find(e=>e.date>=today); const d=nx?pd(nx.date):new Date(); exState.month=new Date(d.getFullYear(),d.getMonth(),1); }
+    const m0=exState.month, y=m0.getFullYear(), mo=m0.getMonth();
+    const first=new Date(y,mo,1), days=new Date(y,mo+1,0).getDate(), lead=first.getDay();
+    const byDate={}; all.forEach(e=>(byDate[e.date]=byDate[e.date]||[]).push(e));
+    let cells='';
+    for(let i=0;i<lead;i++) cells+='<div class="ex-day out"></div>';
+    for(let d=1;d<=days;d++){
+      const dt=new Date(y,mo,d), ds=ymd(dt), wk=dt.getDay()>=5, bl=blockedLabel(ds), ex=byDate[ds]||[];
+      cells+=`<div class="ex-day${wk?' wkend':''}${bl?' blocked':''}${ds===today?' today':''}${ex.length?' has':''}">
+        <span class="dnum">${d}</span>${bl&&!wk?`<span class="bl">${esc(bl)}</span>`:''}
+        ${ex.map(e=>`<button type="button" class="ex-pill" data-id="${esc(e.id)}" style="--g:${GCOL[e.grade]||'#9e1243'}"><i>${esc(e.grade)}</i><span>${esc(e.subject)}</span></button>`).join('')}
+      </div>`;
+    }
+    const monthEx=all.filter(e=>e.date.startsWith(`${y}-${String(mo+1).padStart(2,'0')}`));
+    cal.innerHTML=`<div class="ex-nav">
+        <button type="button" class="ex-prev" aria-label="החודש הקודם">▸</button>
+        <h2>${HE_MONTHS[mo]} ${y}</h2>
+        <button type="button" class="ex-next" aria-label="החודש הבא">◂</button>
+      </div>
+      <div class="ex-grid">${HE_DAYS.map(d=>`<div class="ex-dow">${d}</div>`).join('')}${cells}</div>`;
+    list.innerHTML=`<h3>המבחנים ב${HE_MONTHS[mo]}${exState.grade==='all'?'':' – '+gName(exState.grade)}</h3>`+
+      (monthEx.length?`<ul>${monthEx.map(e=>{const d=pd(e.date);return `<li style="--g:${GCOL[e.grade]}"><details><summary><span class="ld">${HE_DAYS[d.getDay()]} ${d.getDate()}.${d.getMonth()+1}</span><b>${esc(e.subject)}</b><span class="lg">${gName(e.grade)}</span>${e.start?`<span class="lt">${e.start}</span>`:''}</summary><div class="ex-detail">${examTip(e)}</div></details></li>`}).join('')}</ul>`
+      :`<p class="ex-empty">${(EXAMS.exams||[]).length?'אין מבחנים בחודש הזה.':'לוח המבחנים עדיין לא פורסם.'}</p>`);
+    cal.querySelector('.ex-prev').onclick=()=>{exState.month=new Date(y,mo-1,1);drawExams()};
+    cal.querySelector('.ex-next').onclick=()=>{exState.month=new Date(y,mo+1,1);drawExams()};
+    const tip=document.getElementById('exTip'), byId={}; all.forEach(e=>byId[e.id]=e);
+    let cur=null;
+    const place=()=>{ if(!cur||tip.hidden) return; const r=cur.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight;
+      let left=r.left+r.width/2-tw/2; left=Math.max(10,Math.min(left,innerWidth-tw-10));
+      let top=r.bottom+8; if(top+th>innerHeight-10) top=Math.max(10,r.top-th-8);
+      tip.style.left=left+'px'; tip.style.top=top+'px'; };
+    const show=btn=>{const e=byId[btn.dataset.id]; if(!e) return; cur=btn; tip.innerHTML=examTip(e); tip.hidden=false; place(); tip.dataset.for=e.id; return;
+      const r=btn.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight;
+      let left=r.left+r.width/2-tw/2; left=Math.max(10,Math.min(left,innerWidth-tw-10));
+      let top=r.bottom+8; if(top+th>innerHeight-10) top=Math.max(10,r.top-th-8);
+      tip.style.left=left+'px'; tip.style.top=top+'px'; tip.dataset.for=e.id; };
+    const hide=()=>{tip.hidden=true;tip.dataset.for='';cur=null};
+    cal.querySelectorAll('.ex-pill').forEach(b=>{
+      b.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') show(b); });
+      b.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') hide(); });
+      b.addEventListener('focus',()=>{ if(!b.matches(':hover')) show(b); }); b.addEventListener('blur',hide);
+      b.addEventListener('click',ev=>{ev.stopPropagation(); if(ev.pointerType==='mouse'||(ev.detail&&matchMedia('(hover:hover)').matches)) return show(b); tip.dataset.for===b.dataset.id&&!tip.hidden?hide():show(b)});
+    });
+    if(!window.__exTipBound){ window.__exTipBound=true;
+      document.addEventListener('click',()=>{const t=document.getElementById('exTip'); if(t) t.hidden=true;});
+      addEventListener('scroll',()=>{ const t=document.getElementById('exTip'); if(t&&!t.hidden&&window.__exPlace) window.__exPlace(); },{passive:true});
+      addEventListener('resize',()=>{ const t=document.getElementById('exTip'); if(t) t.hidden=true; }); }
+    window.__exPlace=place;
+  }
+
+  // ===== טעינת נתונים מהקבצים שמתעדכנים מדף הניהול =====
+  const fresh=f=>fetch(f+'?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+  function rerender(){ const id=location.hash.slice(1); if(NODES[id]&&!sub.hidden) route(true); }
+  fresh('content.json').then(c=>{
+    Object.entries((c&&c.pages)||{}).forEach(([id,v])=>{ const n=NODES[id]; if(!n) return;
+      ['title','intro','items','todo','tag','desc'].forEach(k=>{ if(k in v) n[k]=v[k]; });
+      if(!n.todo) delete n.todo; if(n.items&&!n.items.length) delete n.items; });
+    rerender();
+  }).catch(()=>{});
+  fresh('exams.json').then(d=>{EXAMS=d;}).catch(()=>{EXAMS=window.__EXAMS_FALLBACK||{exams:[],settings:{blocked:[]}};}).finally(()=>{ if(location.hash==='#exams') drawExams(); });
+
+  function route(keep){
     const id=location.hash.slice(1), n=NODES[id];
     if(n){
       if(n.special!=='contact') restoreContact();
       const sp=n.special;
-      sp==='statement'?renderStatement():sp==='spark'?renderSpark():sp==='takanon'?renderTakanon():sp==='contact'?renderContact():n.kind==='index'?renderIndex(id):renderPage(id);
+      sp==='statement'?renderStatement():sp==='spark'?renderSpark():sp==='takanon'?renderTakanon():sp==='contact'?renderContact():sp==='exams'?renderExams():n.kind==='index'?renderIndex(id):renderPage(id);
       if(sp!=='spark'&&sp!=='takanon'&&sp!=='statement') document.title=n.title+' | דרכא לאמנויות ולמדעים טירת כרמל';
-      home.hidden=true; sub.hidden=false; window.scrollTo(0,0);
+      home.hidden=true; sub.hidden=false; if(!keep) window.scrollTo(0,0);
     }else{
       restoreContact();
       const wasSub=!sub.hidden;
@@ -1158,7 +1329,7 @@
       if(wasSub){ const t=id&&document.getElementById(id); t?t.scrollIntoView():window.scrollTo(0,0); }
     }
   }
-  window.addEventListener('hashchange',route); route();
+  window.addEventListener('hashchange',()=>route()); route();
 
 
   // ===== אנימציות גלילה =====

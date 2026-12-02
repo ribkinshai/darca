@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<!-- m.s.r · דף ניהול לאתר דרכא -->
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ניהול האתר | דרכא לאמנויות ולמדעים</title>
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--wine:#9e1243;--wine-dark:#7a0d33;--pink:#ec6a2c;--amber:#f6a623;--peach:#ffe9d6;--blush:#fff7ee;--ink:#2b2b2e;--gray:#5d5e61;--line:#ece6e8;--ok:#1f8a4c;--bad:#c62828}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Heebo,Arial,sans-serif;color:var(--ink);background:var(--blush);line-height:1.6}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:14px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+  header h1{margin:0;font-size:1.25rem;color:var(--wine)}
+  header a{color:var(--wine);font-weight:500}
+  main{width:min(1100px,94%);margin:24px auto 80px}
+  .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 8px 24px rgba(122,13,51,.05)}
+  .box h2{margin:0 0 12px;color:var(--wine);font-size:1.2rem}
+  label{display:block;font-weight:500;font-size:.9rem;margin-bottom:3px}
+  input,select,textarea{width:100%;font:inherit;padding:9px 11px;border:1px solid #dcd3d6;border-radius:10px;background:#fff}
+  textarea{min-height:76px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px #ffe4c4}
+  .grid{display:grid;gap:12px}
+  .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+  .btn{font:inherit;font-weight:700;border:0;border-radius:99px;padding:10px 20px;cursor:pointer;background:var(--wine);color:#fff}
+  .btn.alt{background:#fff;color:var(--wine);border:1.5px solid var(--wine)}
+  .btn.pub{background:linear-gradient(135deg,var(--wine),var(--pink));font-size:1.05rem;padding:12px 26px}
+  .btn.sm{padding:6px 12px;font-size:.85rem}
+  .btn.danger{background:#fff;color:var(--bad);border:1.5px solid #f0c4c4}
+  .btn:disabled{opacity:.55;cursor:wait}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .muted{color:var(--gray);font-size:.9rem}
+  .msg{padding:10px 14px;border-radius:10px;margin-top:12px;font-weight:500}
+  .msg.ok{background:#e8f6ee;color:var(--ok)}.msg.bad{background:#fdecec;color:var(--bad)}.msg.info{background:var(--peach);color:#7a3a10}
+  .tabs{display:flex;gap:8px;margin-bottom:16px}
+  .tabs button{font:inherit;font-weight:700;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:9px 20px;cursor:pointer;color:var(--ink)}
+  .tabs button[aria-selected="true"]{background:var(--wine);border-color:var(--wine);color:#fff}
+  .exam{border:1px solid var(--line);border-inline-start:5px solid var(--g,#ccc);border-radius:14px;padding:14px;margin-bottom:12px;background:#fff}
+  .exam.conflict{border-color:#f0b4b4;background:#fff8f8}
+  .exam .warn{color:var(--bad);font-size:.88rem;font-weight:500;margin-top:8px}
+  .exam .auto{color:var(--ok);font-size:.88rem;font-weight:500;margin-top:8px}
+  .exam-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+  .exam-top b{font-size:1.05rem}
+  .blk{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:8px;align-items:end;margin-bottom:8px}
+  @media (max-width:760px){.blk{grid-template-columns:1fr 1fr}}
+  .stick{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 4%;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 -8px 24px rgba(0,0,0,.05)}
+  details.help summary{cursor:pointer;font-weight:700;color:var(--wine)}
+  details.help ol{margin:8px 0 0;padding-right:20px}
+  .filter{display:flex;gap:6px;flex-wrap:wrap}
+  .filter button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;cursor:pointer}
+  .filter button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>ניהול האתר · דרכא לאמנויות ולמדעים</h1>
+  <a href="./" target="_blank" rel="noopener">לאתר ↗</a>
+</header>
+<main>
+
+  <!-- ===== חיבור ל-GitHub ===== -->
+  <section class="box" id="connectBox">
+    <h2>חיבור</h2>
+    <p class="muted">השינויים נשמרים ישירות במאגר האתר ב-GitHub. הקוד נשמר רק בדפדפן הזה, ואף אחד אחר לא רואה אותו.</p>
+    <div class="grid g4">
+      <div><label for="owner">שם משתמש ב-GitHub</label><input id="owner" dir="ltr"></div>
+      <div><label for="repo">שם המאגר</label><input id="repo" dir="ltr"></div>
+      <div><label for="branch">ענף</label><input id="branch" dir="ltr"></div>
+      <div><label for="token">קוד גישה (Token)</label><input id="token" type="password" dir="ltr" autocomplete="off"></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="connectBtn" type="button">התחברות</button>
+      <button class="btn alt sm" id="forgetBtn" type="button">ניתוק ומחיקת הקוד מהדפדפן</button>
+    </div>
+    <div id="connectMsg"></div>
+    <details class="help" style="margin-top:14px">
+      <summary>איך יוצרים קוד גישה? (פעם אחת)</summary>
+      <ol>
+        <li>נכנסים ל-GitHub, ולוחצים על התמונה שלכם ← <b>Settings</b>.</li>
+        <li>בתפריט הצד, למטה: <b>Developer settings</b> ← <b>Personal access tokens</b> ← <b>Fine-grained tokens</b> ← <b>Generate new token</b>.</li>
+        <li>נותנים שם (למשל "ניהול אתר דרכא") ובוחרים תוקף, למשל שנה.</li>
+        <li>תחת <b>Repository access</b> בוחרים <b>Only select repositories</b> ובוחרים את המאגר של האתר.</li>
+        <li>תחת <b>Permissions</b> ← <b>Repository permissions</b> ← <b>Contents</b>: בוחרים <b>Read and write</b>.</li>
+        <li>לוחצים <b>Generate token</b>, מעתיקים את הקוד ומדביקים אותו כאן.</li>
+      </ol>
+      <p class="muted">הקוד מאפשר לשנות רק את המאגר של האתר. לא שולחים אותו לאף אחד. אם הוא דלף, מוחקים אותו ב-GitHub ויוצרים חדש.</p>
+    </details>
+  </section>
+
+  <div id="app" hidden>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="exams">לוח מבחנים</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="content">תכני האתר</button>
+    </div>
+
+    <!-- ===== לוח מבחנים ===== -->
+    <div id="tab-exams">
+      <section class="box">
+        <h2>ימים ללא מבחנים</h2>
+        <p class="muted">חגים, חופשות, טיולים וימי שיא. בימים האלה המערכת לא תשבץ מבחנים. בדקו את התאריכים מול לוח החופשות הרשמי של משרד החינוך.</p>
+        <label class="row" style="font-weight:500;margin:8px 0 12px"><input type="checkbox" id="friday" style="width:auto"> יום שישי הוא יום לימודים (אפשר לשבץ בו מבחנים)</label>
+        <div id="blockedList"></div>
+        <button class="btn alt sm" type="button" id="addBlocked">+ הוספת ימים חסומים</button>
+      </section>
+
+      <section class="box">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <h2 style="margin:0">המבחנים</h2>
+          <div class="row">
+            <button class="btn alt sm" type="button" id="addExam">+ מבחן חדש</button>
+            <button class="btn sm" type="button" id="autoBtn">✨ שיבוץ אוטומטי</button>
+          </div>
+        </div>
+        <p class="muted">רוצים שהמערכת תבחר תאריך? השאירו את שדה התאריך ריק, מלאו "לשבץ בין" ו"עד", ולחצו "שיבוץ אוטומטי". המערכת שומרת על מבחן אחד ביום לכל שכבה, מדלגת על ימים חסומים ומפזרת את המבחנים כמה שאפשר.</p>
+        <div class="filter" id="gradeFilter" style="margin:10px 0 14px"></div>
+        <div id="examList"></div>
+        <div id="autoMsg"></div>
+      </section>
+    </div>
+
+    <!-- ===== תכני האתר ===== -->
+    <div id="tab-content" hidden>
+      <section class="box">
+        <h2>עריכת עמוד</h2>
+        <label for="pageSel">בחרו עמוד</label>
+        <select id="pageSel"></select>
+        <div class="grid" style="margin-top:14px">
+          <div><label for="pIntro">פסקת הפתיחה</label><textarea id="pIntro" style="min-height:110px"></textarea></div>
+          <div><label for="pItems">רשימת נקודות (כל שורה היא נקודה; אפשר להשאיר ריק)</label><textarea id="pItems" style="min-height:110px"></textarea></div>
+          <div><label for="pTodo">הערת "להשלמה" (המסגרת הצהובה; מוחקים את הטקסט כדי להסתיר אותה)</label><textarea id="pTodo" style="min-height:60px"></textarea></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn alt sm" type="button" id="resetPage">החזרת העמוד לטקסט המקורי</button>
+          <span class="muted" id="pageState"></span>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="stick" id="pubBar" hidden>
+  <span class="muted" id="dirtyMsg">אין שינויים שלא פורסמו.</span>
+  <button class="btn pub" type="button" id="pubBtn">פרסום לאתר</button>
+</div>
+
+<script>
+(function(){
+  const NODES=[{"id": "about-us", "title": "אודותינו", "parent": "", "intro": "הכירו את בית ספר דרכא לאמנויות ולמדעים בטירת כרמל: החזון, ההנהלה, הצוות וכללי בית הספר.", "items": [], "todo": "", "kind": "index"}, {"id": "about-school", "title": "אודות בית הספר", "parent": "אודותינו", "intro": "בית ספר דרכא לאמנויות ולמדעים בטירת כרמל הוא בית ספר שש-שנתי ברשת דרכא, מכיתה ז' ועד י\"ב, שמחבר בין עולם היצירה לעולם החקר המדעי.", "items": [], "todo": "להשלמה: היסטוריה, נתונים ותמונות של בית הספר.", "kind": "page"}, {"id": "principal", "title": "דבר ההנהלה", "parent": "אודותינו", "intro": "", "items": [], "todo": "להשלמה: דבר מנהל בית הספר ומנהלת חטיבת הנעורים.", "kind": "page"}, {"id": "vision", "title": "חזון בית הספר", "parent": "אודותינו", "intro": "רואים את האדם. מעצבים דרך. יוצרים משמעות.", "items": [], "todo": "להשלמה: נוסח החזון המלא.", "kind": "page"}, {"id": "staff", "title": "צוות בית הספר", "parent": "אודותינו", "intro": "", "items": [], "todo": "להשלמה: בעלי התפקידים והצוות החינוכי.", "kind": "page"}, {"id": "schedule", "title": "לוח שיעורים", "parent": "אודותינו", "intro": "", "items": [], "todo": "להשלמה: מערכת השעות וזמני הצלצולים.", "kind": "page"}, {"id": "middle-school", "title": "חטיבת הנעורים", "parent": "", "intro": "קליטה רכה מבית הספר היסודי, הקניית מיומנויות ניהול עצמי, פיתוח עצמאות בלמידה וביסוס תחושת מסוגלות.", "items": [], "todo": "", "kind": "index"}, {"id": "grade-7", "title": "שכבת ז'", "parent": "חטיבת הנעורים", "intro": "", "items": [], "todo": "להשלמה: מידע על שכבת ז', רכזת השכבה ופעילויות.", "kind": "page"}, {"id": "grade-8", "title": "שכבת ח'", "parent": "חטיבת הנעורים", "intro": "", "items": [], "todo": "להשלמה: מידע על שכבת ח', רכזת השכבה ופעילויות.", "kind": "page"}, {"id": "grade-9", "title": "שכבת ט'", "parent": "חטיבת הנעורים", "intro": "", "items": [], "todo": "להשלמה: מידע על שכבת ט', רכז השכבה ופעילויות.", "kind": "page"}, {"id": "subjects", "title": "מקצועות הלימוד", "parent": "חטיבת הנעורים", "intro": "", "items": [], "todo": "להשלמה: רשימת מקצועות הלימוד בחטיבת הנעורים. כל מקצוע יקבל עמוד משלו.", "kind": "index"}, {"id": "high-school", "title": "חטיבה עליונה", "parent": "", "intro": "התמקצעות במגמות הלימוד, פיתוח תפקודי לומד בוגר, לקיחת אחריות אישית והיערכות לבחינות הבגרות.", "items": [], "todo": "", "kind": "index"}, {"id": "grade-10", "title": "שכבת י'", "parent": "חטיבה עליונה", "intro": "", "items": [], "todo": "להשלמה: מידע על שכבת י', רכז השכבה ופעילויות.", "kind": "page"}, {"id": "majors", "title": "מגמות הלימוד", "parent": "חטיבה עליונה", "intro": "עשר מגמות באמנויות ובמדעים. בחרו מגמה כדי לקרוא עליה.", "items": [], "todo": "", "kind": "index"}, {"id": "bagrut", "title": "בגרויות", "parent": "חטיבה עליונה", "intro": "", "items": [], "todo": "להשלמה: מידע על בחינות הבגרות, לוח מבחנים ונהלים.", "kind": "page"}, {"id": "arts-sciences", "title": "אמנויות ומדעים", "parent": "", "intro": "המקום שבו מדע, טכנולוגיה, אמנות ויצירה נפגשים, כדי לעצב אזרחי עתיד בעלי אופקים רחבים.", "items": [], "todo": "", "kind": "index"}, {"id": "arts", "title": "אמנויות ויצירה", "parent": "אמנויות ומדעים", "intro": "מרחב ליצירה, לביטוי אישי ולפיתוח קול אמנותי.", "items": [], "todo": "", "kind": "index"}, {"id": "sciences", "title": "מדעים ולוגיקה", "parent": "אמנויות ומדעים", "intro": "למידה מבוססת חקר, ניסוי ופתרון בעיות.", "items": [], "todo": "", "kind": "index"}, {"id": "journey", "title": "המסע הפדגוגי השש-שנתי", "parent": "אמנויות ומדעים", "intro": "רצף אחד של תרבות ופדגוגיה, מכיתה ז' ועד י\"ב. כל שלב בונה על הקודם לו.", "items": [], "todo": "", "kind": "index"}, {"id": "news-page", "title": "חדשות ועדכונים", "parent": "", "intro": "", "items": [], "todo": "להשלמה: חדשות, אירועים ועדכונים מבית הספר.", "kind": "page"}, {"id": "parents-info", "title": "להורים", "parent": "", "intro": "כל המידע והטפסים במקום אחד.", "items": [], "todo": "", "kind": "index"}, {"id": "parents-council", "title": "הנהגת הורים", "parent": "להורים", "intro": "", "items": [], "todo": "להשלמה: נציגי ההורים ודרכי ההתקשרות.", "kind": "page"}, {"id": "payments", "title": "תשלומי הורים", "parent": "להורים", "intro": "", "items": [], "todo": "להשלמה: פירוט התשלומים וקישור למערכת התשלום.", "kind": "page"}, {"id": "forms", "title": "מידע וטפסים", "parent": "להורים", "intro": "", "items": [], "todo": "להשלמה: אישורים, טפסים להורדה ולוח חופשות.", "kind": "page"}, {"id": "stage-exposure", "title": "חשיפה", "parent": "המסע הפדגוגי השש-שנתי", "intro": "השלב הראשון במסע: פתיחת דלתות לעולמות ידע מגוונים. התלמידים מכירים את תחומי האמנויות והמדעים של בית הספר, ובונים בסיס רחב לקראת ההמשך.", "items": ["היכרות עם מגוון עולמות ידע, באמנויות ובמדעים", "תוכניות גשרים שמלוות את המעבר לבית הספר", "חיזוק אוריינות טכנולוגית"], "todo": "להשלמה: פירוט התוכניות בשכבות ז׳–ח׳, מחנכים ותמונות.", "kind": "page"}, {"id": "stage-experience", "title": "התנסות", "parent": "המסע הפדגוגי השש-שנתי", "intro": "התלמידים לא רק שומעים על התחומים, הם מתנסים בהם. ברצועות הבחירה בימי שני כל תלמיד בוחר מה לחוות, ולומד דרך עשייה.", "items": ["רצועות בחירה בימי שני", "למידה פעילה ומבוססת התנסות", "פיתוח סקרנות וחיזוק קול התלמיד"], "todo": "להשלמה: רשימת שיעורי הבחירה הנוכחיים.", "kind": "page"}, {"id": "stage-choice", "title": "בחירה", "parent": "המסע הפדגוגי השש-שנתי", "intro": "שנה של גיבוש זהות. התלמידים מבררים מה מעניין אותם ובמה הם טובים, ומתכוננים לבחירת מגמה לקראת המעבר לתיכון.", "items": ["גיבוש זהות אישית ותחושת מסוגלות", "בירור תחומי עניין", "ליווי והכוונה לקראת המעבר לתיכון ובחירת מגמה"], "todo": "להשלמה: תהליך בחירת המגמות ולוח זמנים.", "kind": "page"}, {"id": "stage-specialization", "title": "התמחות", "parent": "המסע הפדגוגי השש-שנתי", "intro": "בחטיבה העליונה התלמידים נכנסים למגמות ולמסלולים אקדמיים, ומעמיקים בתחום שבחרו עד הבגרות.", "items": ["לימוד במגמות אמנות ומדעים", "מסלולים אקדמיים", "מעורבות חברתית ומנהיגות"], "todo": "להשלמה: רשימת המגמות, היקף יחידות הלימוד ומידע על בגרויות.", "kind": "page"}, {"id": "art-dance", "title": "מחול", "parent": "מגמות הלימוד", "intro": "מגמת המחול משלבת טכניקה, יצירה וביטוי אישי דרך התנועה.", "items": ["שיעורי טכניקה", "יצירה וכוריאוגרפיה", "הופעות ומופעים"], "todo": "להשלמה: תיאור המגמה, צוות ותמונות.", "kind": "page"}, {"id": "art-music", "title": "מוזיקה", "parent": "מגמות הלימוד", "intro": "לימודי המוזיקה בבית הספר, בשיתוף הקונסרבטוריון, הם מנוף לביטוי יצירתי משותף.", "items": ["נגינה והרכבים", "תיאוריה ויצירה", "הופעות ומופעים"], "todo": "להשלמה: תיאור המגמה, הרכבים ותמונות.", "kind": "page"}, {"id": "art-theater", "title": "תיאטרון", "parent": "מגמות הלימוד", "intro": "במגמת התיאטרון התלמידים מתנסים במשחק, בבימוי וביצירה בימתית.", "items": ["משחק", "בימוי ויצירה", "הפקות"], "todo": "להשלמה: תיאור המגמה, הפקות ותמונות.", "kind": "page"}, {"id": "art-film", "title": "קולנוע", "parent": "מגמות הלימוד", "intro": "במגמת הקולנוע התלמידים לומדים לספר סיפור דרך המצלמה, מהתסריט ועד העריכה.", "items": ["תסריטאות", "צילום ובימוי", "עריכה והפקה"], "todo": "להשלמה: תיאור המגמה וסרטי תלמידים.", "kind": "page"}, {"id": "art-media", "title": "תקשורת", "parent": "מגמות הלימוד", "intro": "מגמת התקשורת מפתחת חשיבה ביקורתית על מדיה ומלמדת ליצור תוכן.", "items": ["עיתונות ותוכן", "מדיה דיגיטלית", "חשיבה ביקורתית"], "todo": "להשלמה: תיאור המגמה ותוצרים.", "kind": "page"}, {"id": "art-visual", "title": "אמנות", "parent": "מגמות הלימוד", "intro": "מגמת האמנות היא מרחב ליצירה חזותית, לחקירה ולפיתוח שפה אמנותית אישית.", "items": ["רישום וציור", "יצירה בחומרים", "תערוכות"], "todo": "להשלמה: תיאור המגמה ועבודות תלמידים.", "kind": "page"}, {"id": "sci-physics", "title": "פיזיקה", "parent": "מגמות הלימוד", "intro": "מגמת הפיזיקה מלמדת להבין את חוקי הטבע דרך חקר, ניסוי וחשיבה כמותית.", "items": ["מכניקה וחשמל", "ניסויים במעבדה", "פתרון בעיות"], "todo": "להשלמה: תיאור המגמה וצוות.", "kind": "page"}, {"id": "sci-cs", "title": "מדעי המחשב", "parent": "מגמות הלימוד", "intro": "מגמת מדעי המחשב מפתחת חשיבה אלגוריתמית ויכולת לבנות פתרונות בתוכנה.", "items": ["תכנות", "אלגוריתמים", "פרויקטים"], "todo": "להשלמה: תיאור המגמה ופרויקטים.", "kind": "page"}, {"id": "sci-biology", "title": "ביולוגיה", "parent": "מגמות הלימוד", "intro": "מגמת הביולוגיה חוקרת את עולם החי, מהתא ועד המערכת האקולוגית.", "items": ["ביולוגיה של התא ושל האדם", "מעבדה וחקר", "סיורים ועבודת שדה"], "todo": "להשלמה: תיאור המגמה וצוות.", "kind": "page"}, {"id": "sci-environment", "title": "אדם וסביבה", "parent": "מגמות הלימוד", "intro": "מגמת אדם וסביבה עוסקת בקשר בין האדם לסביבה שבה הוא חי, ובאחריות שלנו כלפיה.", "items": ["סביבה וקיימות", "חקר שטח", "מעורבות בקהילה"], "todo": "להשלמה: תיאור המגמה ופרויקטים.", "kind": "page"}];
+  const GRADES=["ז","ח","ט","י","יא","יב"];
+  const GCOL={"ז":"#e8961a","ח":"#ec6a2c","ט":"#e5677f","י":"#c2245a","יא":"#9e1243","יב":"#7a4d9e"};
+  const gName=g=>g.length>1?`${g[0]}"${g[1]}`:`${g}'`;
+  const $=id=>document.getElementById(id);
+  const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+  // ---------- GitHub ----------
+  const cfg={owner:store.get('ga-owner')||'ribkinshai',repo:store.get('ga-repo')||'darca',branch:store.get('ga-branch')||'main',token:store.get('ga-token')||''};
+  ['owner','repo','branch','token'].forEach(k=>$(k).value=cfg[k]);
+  const b64e=str=>{const by=new TextEncoder().encode(str);let s='';for(let i=0;i<by.length;i+=0x8000)s+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000));return btoa(s)};
+  const b64d=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+  async function gh(path,opt={}){
+    const r=await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`,Object.assign({},opt,{headers:Object.assign({'Accept':'application/vnd.github+json','Authorization':'Bearer '+cfg.token,'X-GitHub-Api-Version':'2022-11-28'},opt.headers||{})}));
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok){const e=new Error(d.message||('HTTP '+r.status));e.status=r.status;throw e}
+    return d;
+  }
+  const files={}; // path -> {sha, data}
+  async function load(path,fallback){
+    try{const d=await gh(`contents/${path}?ref=${encodeURIComponent(cfg.branch)}`);files[path]={sha:d.sha,data:JSON.parse(b64d(d.content))};}
+    catch(e){ if(e.status===404) files[path]={sha:null,data:fallback}; else throw e; }
+    return files[path].data;
+  }
+  async function save(path,data,msg){
+    const body={message:msg,content:b64e(JSON.stringify(data,null,2)+'\n'),branch:cfg.branch};
+    if(files[path]&&files[path].sha) body.sha=files[path].sha;
+    const d=await gh(`contents/${path}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    files[path]={sha:d.content.sha,data:JSON.parse(JSON.stringify(data))};
+  }
+  const msg=(el,type,text)=>{$(el).innerHTML=text?`<div class="msg ${type}">${text}</div>`:''};
+  const errText=e=>e.status===401?'הקוד לא תקין או שפג תוקפו.':e.status===403?'לקוד אין הרשאה לשנות את המאגר. ודאו שנתתם הרשאת Contents: Read and write.':e.status===404?'המאגר לא נמצא. בדקו את שם המשתמש ואת שם המאגר, ושהקוד מורשה למאגר הזה.':e.status===409||e.status===422?'הקובץ השתנה בינתיים במקום אחר. רעננו את הדף ונסו שוב.':'שגיאה: '+esc(e.message);
+
+  let EX=null, CT=null, dirty={exams:false,content:false};
+  async function connect(){
+    ['owner','repo','branch','token'].forEach(k=>cfg[k]=$(k).value.trim());
+    if(!cfg.token){msg('connectMsg','bad','צריך להדביק קוד גישה.');return}
+    $('connectBtn').disabled=true; msg('connectMsg','info','מתחבר…');
+    try{
+      const repo=await gh('');
+      if(repo.permissions&&!repo.permissions.push) throw Object.assign(new Error('no push'),{status:403});
+      EX=await load('exams.json',{settings:{fridayIsSchoolDay:false,blocked:[]},exams:[]});
+      EX.settings=EX.settings||{blocked:[]}; EX.settings.blocked=EX.settings.blocked||[]; EX.exams=EX.exams||[];
+      CT=await load('content.json',{pages:{}}); CT.pages=CT.pages||{};
+      ['owner','repo','branch','token'].forEach(k=>store.set('ga-'+k,cfg[k]));
+      msg('connectMsg','ok',`מחובר למאגר <b dir="ltr">${esc(cfg.owner)}/${esc(cfg.repo)}</b>.`);
+      $('app').hidden=false; $('pubBar').hidden=false; renderAll();
+    }catch(e){ msg('connectMsg','bad',errText(e)); }
+    $('connectBtn').disabled=false;
+  }
+  $('connectBtn').onclick=connect;
+  $('forgetBtn').onclick=()=>{['owner','repo','branch','token'].forEach(k=>store.del('ga-'+k));$('token').value='';$('app').hidden=true;$('pubBar').hidden=true;msg('connectMsg','info','הקוד נמחק מהדפדפן הזה.')};
+  if(cfg.token) connect();
+
+  // ---------- tabs ----------
+  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+    $('tab-exams').hidden=b.dataset.tab!=='exams'; $('tab-content').hidden=b.dataset.tab!=='content';
+  });
+  const markDirty=k=>{dirty[k]=true;const parts=[];if(dirty.exams)parts.push('לוח המבחנים');if(dirty.content)parts.push('תכני האתר');$('dirtyMsg').textContent=parts.length?'יש שינויים שלא פורסמו: '+parts.join(' ו'):'אין שינויים שלא פורסמו.'};
+  addEventListener('beforeunload',e=>{if(dirty.exams||dirty.content){e.preventDefault();e.returnValue=''}});
+
+  // ---------- exams ----------
+  const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+  const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+  const uid=()=>'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  let gFilter='all', autoIds=new Set();
+  function blockedReason(ds){
+    const d=pd(ds), wd=d.getDay();
+    if(wd===6) return 'שבת';
+    if(wd===5&&!EX.settings.fridayIsSchoolDay) return 'יום שישי';
+    const b=EX.settings.blocked.find(x=>x.from&&ds>=x.from&&ds<=(x.to||x.from));
+    return b?(b.label||'יום חסום'):'';
+  }
+  function conflicts(e){
+    const out=[]; if(!e.date) return out;
+    const r=blockedReason(e.date); if(r) out.push(`התאריך חסום (${r}).`);
+    const same=EX.exams.filter(x=>x!==e&&x.grade===e.grade&&x.date===e.date);
+    if(same.length) out.push(`יש באותו יום עוד מבחן ל${gName(e.grade)}: ${same.map(x=>esc(x.subject||'ללא שם')).join(', ')}.`);
+    return out;
+  }
+  function renderBlocked(){
+    $('friday').checked=!!EX.settings.fridayIsSchoolDay;
+    $('blockedList').innerHTML=EX.settings.blocked.map((b,i)=>`<div class="blk" data-i="${i}">
+      <div><label>מתאריך</label><input type="date" data-k="from" value="${esc(b.from)}"></div>
+      <div><label>עד תאריך</label><input type="date" data-k="to" value="${esc(b.to||b.from)}"></div>
+      <div><label>סיבה</label><input data-k="label" value="${esc(b.label)}" placeholder="למשל: חופשת חנוכה"></div>
+      <button class="btn danger sm" type="button" data-del="${i}">מחיקה</button></div>`).join('')||'<p class="muted">אין ימים חסומים.</p>';
+    $('blockedList').querySelectorAll('input').forEach(inp=>inp.onchange=()=>{const i=+inp.closest('.blk').dataset.i;EX.settings.blocked[i][inp.dataset.k]=inp.value;markDirty('exams');setTimeout(renderExams,0)});
+    $('blockedList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{EX.settings.blocked.splice(+b.dataset.del,1);markDirty('exams');renderBlocked();renderExams()});
+  }
+  $('friday').onchange=()=>{EX.settings.fridayIsSchoolDay=$('friday').checked;markDirty('exams');renderExams()};
+  $('addBlocked').onclick=()=>{const t=ymd(new Date());EX.settings.blocked.push({from:t,to:t,label:''});markDirty('exams');renderBlocked()};
+
+  function renderFilter(){
+    $('gradeFilter').innerHTML=['all',...GRADES].map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===gFilter}">${g==='all'?'כל השכבות':gName(g)}</button>`).join('');
+    $('gradeFilter').querySelectorAll('button').forEach(b=>b.onclick=()=>{gFilter=b.dataset.g;renderFilter();renderExams()});
+  }
+  function renderExams(){
+    const list=EX.exams.map((e,i)=>({e,i})).filter(x=>gFilter==='all'||x.e.grade===gFilter)
+      .sort((a,b)=>((a.e.date||'9999')+(a.e.start||'')).localeCompare((b.e.date||'9999')+(b.e.start||'')));
+    $('examList').innerHTML=list.length?list.map(({e,i})=>{const c=conflicts(e);return `<div class="exam${c.length?' conflict':''}" data-i="${i}" style="--g:${GCOL[e.grade]}">
+      <div class="exam-top"><b>${esc(e.subject)||'מבחן חדש'} · ${gName(e.grade)}</b>
+        <div class="row"><button class="btn alt sm" type="button" data-dup>שכפול</button><button class="btn danger sm" type="button" data-del>מחיקה</button></div></div>
+      <div class="grid g4">
+        <div><label>שכבה</label><select data-k="grade">${GRADES.map(g=>`<option value="${g}"${g===e.grade?' selected':''}>${gName(g)}</option>`).join('')}</select></div>
+        <div><label>מקצוע</label><input data-k="subject" value="${esc(e.subject)}"></div>
+        <div><label>תאריך</label><input type="date" data-k="date" value="${esc(e.date)}"></div>
+        <div><label>שעת התחלה</label><input type="time" data-k="start" value="${esc(e.start)}"></div>
+        <div><label>משך (דקות)</label><input type="number" min="5" step="5" data-k="duration" value="${esc(e.duration)}"></div>
+        <div><label>לשבץ בין (אם אין תאריך)</label><input type="date" data-k="winFrom" value="${esc(e.winFrom)}"></div>
+        <div><label>עד</label><input type="date" data-k="winTo" value="${esc(e.winTo)}"></div>
+        <div></div>
+      </div>
+      <div class="grid g2" style="margin-top:10px">
+        <div><label>נושאי המבחן (כל שורה היא נושא)</label><textarea data-k="topics">${esc((e.topics||[]).join('\n'))}</textarea></div>
+        <div><label>הערות להורים ולתלמידים</label><textarea data-k="notes">${esc(e.notes)}</textarea></div>
+      </div>
+      ${c.map(t=>`<div class="warn">⚠ ${t}</div>`).join('')}
+      ${autoIds.has(e.id)?'<div class="auto">✓ שובץ אוטומטית. אפשר לשנות את התאריך ידנית.</div>':''}
+    </div>`}).join(''):'<p class="muted">אין מבחנים. לחצו "+ מבחן חדש".</p>';
+    $('examList').querySelectorAll('.exam').forEach(card=>{
+      const e=EX.exams[+card.dataset.i];
+      card.querySelectorAll('[data-k]').forEach(inp=>inp.onchange=()=>{
+        const k=inp.dataset.k; let v=inp.value;
+        if(k==='topics') v=v.split('\n').map(x=>x.trim()).filter(Boolean);
+        if(k==='duration') v=v?+v:'';
+        e[k]=v; if(k==='date') autoIds.delete(e.id);
+        markDirty('exams'); if(['grade','date','subject'].includes(k)) setTimeout(renderExams,0);
+      });
+      card.querySelector('[data-del]').onclick=()=>{ if(confirmDel(e)){EX.exams.splice(EX.exams.indexOf(e),1);markDirty('exams');renderExams()} };
+      card.querySelector('[data-dup]').onclick=()=>{const c=JSON.parse(JSON.stringify(e));c.id=uid();c.date='';EX.exams.push(c);markDirty('exams');renderExams()};
+    });
+  }
+  const confirmDel=e=>window.confirm(`למחוק את המבחן "${e.subject||'ללא שם'}"?`);
+  $('addExam').onclick=()=>{const t=new Date();EX.exams.push({id:uid(),grade:gFilter==='all'?'ז':gFilter,subject:'',date:'',start:'08:30',duration:90,topics:[],notes:'',winFrom:ymd(t),winTo:ymd(addDays(t,28))});markDirty('exams');renderExams();
+    const cards=$('examList').querySelectorAll('.exam');const last=[...cards].find(c=>!c.querySelector('[data-k="date"]').value);if(last){last.scrollIntoView({behavior:'smooth',block:'center'});last.querySelector('[data-k="subject"]').focus()}};
+
+  // שיבוץ אוטומטי: מבחן אחד ביום לשכבה, בלי ימים חסומים, ופיזור מקסימלי
+  function autoSchedule(){
+    const todo=EX.exams.filter(e=>!e.date).sort((a,b)=>(a.winTo||'9999').localeCompare(b.winTo||'9999'));
+    if(!todo.length){msg('autoMsg','info','אין מבחנים בלי תאריך. כדי לשבץ אוטומטית, השאירו את שדה התאריך ריק.');return}
+    const today=ymd(new Date()); let ok=0; const fail=[];
+    for(const e of todo){
+      const from=e.winFrom||today, to=e.winTo||ymd(addDays(pd(from),28));
+      const taken=EX.exams.filter(x=>x!==e&&x.grade===e.grade&&x.date).map(x=>x.date);
+      let best=null,bestScore=-Infinity;
+      for(let d=pd(from);ymd(d)<=to;d=addDays(d,1)){
+        const ds=ymd(d); if(blockedReason(ds)||taken.includes(ds)) continue;
+        const gap=taken.length?Math.min(...taken.map(t=>Math.abs((pd(t)-d)/864e5))):999;
+        const wk=ymd(addDays(d,-d.getDay())), weekLoad=taken.filter(t=>ymd(addDays(pd(t),-pd(t).getDay()))===wk).length;
+        const score=Math.min(gap,14)*10-weekLoad*25;
+        if(score>bestScore){best=ds;bestScore=score}
+      }
+      if(best){e.date=best;autoIds.add(e.id);ok++}else fail.push(`${e.subject||'ללא שם'} (${gName(e.grade)})`);
+    }
+    if(ok) markDirty('exams');
+    renderExams();
+    msg('autoMsg',fail.length?'bad':'ok',(ok?`שובצו ${ok} מבחנים. `:'')+(fail.length?`לא נמצא תאריך פנוי עבור: ${fail.map(esc).join(', ')}. הרחיבו את טווח התאריכים או שחררו ימים חסומים.`:'בדקו את התאריכים ולחצו "פרסום לאתר".'));
+  }
+  $('autoBtn').onclick=autoSchedule;
+
+  // ---------- content ----------
+  let curPage=null;
+  function renderContent(){
+    $('pageSel').innerHTML=NODES.map(n=>`<option value="${n.id}">${n.parent?esc(n.parent)+' › ':''}${esc(n.title)}${CT.pages[n.id]?' ✎':''}</option>`).join('');
+    if(curPage) $('pageSel').value=curPage; else curPage=$('pageSel').value;
+    fillPage();
+  }
+  function cur(){const def=NODES.find(n=>n.id===curPage);const o=CT.pages[curPage]||{};return {def,intro:'intro' in o?o.intro:def.intro,items:'items' in o?o.items:def.items,todo:'todo' in o?o.todo:def.todo}}
+  function fillPage(){const c=cur();$('pIntro').value=c.intro||'';$('pItems').value=(c.items||[]).join('\n');$('pTodo').value=c.todo||'';
+    $('pageState').textContent=CT.pages[curPage]?'לעמוד הזה יש שינויים מהטקסט המקורי.':'העמוד מציג את הטקסט המקורי.'}
+  $('pageSel').onchange=()=>{curPage=$('pageSel').value;fillPage()};
+  ['pIntro','pItems','pTodo'].forEach(id=>$(id).oninput=()=>{
+    CT.pages[curPage]={intro:$('pIntro').value.trim(),items:$('pItems').value.split('\n').map(x=>x.trim()).filter(Boolean),todo:$('pTodo').value.trim()};
+    markDirty('content'); $('pageState').textContent='לעמוד הזה יש שינויים מהטקסט המקורי.';
+  });
+  $('pageSel').addEventListener('focus',()=>{const v=$('pageSel').value;renderContentOptions();$('pageSel').value=v});
+  function renderContentOptions(){[...$('pageSel').options].forEach(o=>{const n=NODES.find(x=>x.id===o.value);o.textContent=(n.parent?n.parent+' › ':'')+n.title+(CT.pages[n.id]?' ✎':'')})}
+  $('resetPage').onclick=()=>{delete CT.pages[curPage];markDirty('content');fillPage()};
+
+  function renderAll(){renderBlocked();renderFilter();renderExams();renderContent()}
+
+  // ---------- publish ----------
+  $('pubBtn').onclick=async()=>{
+    if(!dirty.exams&&!dirty.content){$('dirtyMsg').textContent='אין מה לפרסם – לא בוצעו שינויים.';return}
+    const bad=EX.exams.filter(e=>conflicts(e).length);
+    if(bad.length&&!window.confirm(`יש ${bad.length} מבחנים עם התנגשות (מסומנים באדום). לפרסם בכל זאת?`)) return;
+    $('pubBtn').disabled=true; $('dirtyMsg').textContent='מפרסם…';
+    try{
+      if(dirty.exams){ const out=JSON.parse(JSON.stringify(EX)); out.exams.forEach(e=>{if(e.date){delete e.winFrom;delete e.winTo}}); out.exams.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
+        await save('exams.json',out,'עדכון לוח מבחנים'); dirty.exams=false; autoIds.clear(); renderExams(); }
+      if(dirty.content){ await save('content.json',CT,'עדכון תכני האתר'); dirty.content=false; }
+      $('dirtyMsg').innerHTML='<b style="color:var(--ok)">✓ פורסם!</b> השינויים יופיעו באתר תוך דקה עד כמה דקות.';
+    }catch(e){ $('dirtyMsg').innerHTML=`<b style="color:var(--bad)">${errText(e)}</b>`; }
+    $('pubBtn').disabled=false;
+  };
+})();
+</script>
+</body>
+</html>
