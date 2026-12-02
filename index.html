@@ -695,12 +695,9 @@
     <ul class="menu" id="menu">
       <li class="has-sub"><a href="#about-us">אודותינו</a>
         <ul class="sub">
-          <li><a href="#about-school">אודות בית הספר</a></li>
+          <li><a href="#about-school">אודות וחזון</a></li>
           <li><a href="#principal">דבר ההנהלה</a></li>
-          <li><a href="#vision">חזון בית הספר</a></li>
           <li><a href="#staff">צוות בית הספר</a></li>
-          <li><a href="#spark">מקום לכל ניצוץ</a></li>
-          <li><a href="#schedule">לוח שיעורים</a></li>
         </ul>
       </li>
       <li class="has-sub"><a href="#middle-school">חטיבת הנעורים</a>
@@ -739,14 +736,21 @@
         </ul>
       </li>
       <li><a href="#arts-sciences">אמנויות ומדעים</a></li>
-      <li><a href="#news-page">חדשות ועדכונים</a></li>
       <li class="has-sub"><a href="#parents-info">להורים</a>
         <ul class="sub">
           <li><a href="#takanon">תקנון בית הספר</a></li>
           <li><a href="#exams">לוח מבחנים ואירועים</a></li>
+          <li><a href="#schedule">לוח שיעורים</a></li>
           <li><a href="#parents-council">הנהגת הורים</a></li>
           <li><a href="#payments">תשלומי הורים</a></li>
           <li><a href="#forms">מידע וטפסים</a></li>
+        </ul>
+      </li>
+      <li class="has-sub"><a href="#school-life">חיי בית הספר</a>
+        <ul class="sub">
+          <li><a href="#social">מעורבות חברתית</a></li>
+          <li><a href="#spark">מקום לכל ניצוץ</a></li>
+          <li><a href="#news-page">חדשות ועדכונים</a></li>
         </ul>
       </li>
       <li><a href="#contact">צרו קשר</a></li>
@@ -1090,13 +1094,13 @@
   const T='התוכן לעמוד זה יתווסף בקרוב.';
   const NODES={
     'about-us':{title:'אודותינו',kind:'index',intro:'הכירו את בית ספר דרכא לאמנויות ולמדעים בטירת כרמל: החזון, ההנהלה, הצוות וכללי בית הספר.'},
-    'about-school':{p:'about-us',title:'אודות בית הספר',intro:'בית ספר דרכא לאמנויות ולמדעים בטירת כרמל הוא בית ספר שש-שנתי ברשת דרכא, מכיתה ז\' ועד י"ב, שמחבר בין עולם היצירה לעולם החקר המדעי.',todo:'להשלמה: היסטוריה, נתונים ותמונות של בית הספר.'},
+    'about-school':{p:'about-us',title:'אודות וחזון',items:['החזון שלנו: רואים את האדם. מעצבים דרך. יוצרים משמעות.'],intro:'בית ספר דרכא לאמנויות ולמדעים בטירת כרמל הוא בית ספר שש-שנתי ברשת דרכא, מכיתה ז\' ועד י"ב, שמחבר בין עולם היצירה לעולם החקר המדעי.',todo:'להשלמה: היסטוריה, נתונים ותמונות של בית הספר, ונוסח החזון המלא.'},
     'principal':{p:'about-us',title:'דבר ההנהלה',special:'principal',desc:'דבר מנהל בית הספר ודבר מנהלת חטיבת הנעורים'},
-    'vision':{p:'about-us',title:'חזון בית הספר',intro:'רואים את האדם. מעצבים דרך. יוצרים משמעות.',todo:'להשלמה: נוסח החזון המלא.'},
+    'vision':{title:'אודות וחזון',href:'about-school'},
     'staff':{p:'about-us',title:'צוות בית הספר',todo:'להשלמה: בעלי התפקידים והצוות החינוכי.'},
-    'spark':{p:'about-us',title:'מקום לכל ניצוץ',special:'spark',desc:'חינוך חברתי ומעורבות'},
+    'spark':{p:'school-life',title:'מקום לכל ניצוץ',special:'spark',desc:'חינוך חברתי ומעורבות'},
     'takanon':{p:'parents-info',title:'תקנון בית הספר',special:'takanon',desc:'חוברת התקנון לשנת תשפ"ז'},
-    'schedule':{p:'about-us',title:'לוח שיעורים',todo:'להשלמה: מערכת השעות וזמני הצלצולים.'},
+    'schedule':{p:'parents-info',title:'לוח שיעורים',todo:'להשלמה: מערכת השעות וזמני הצלצולים.'},
 
     'middle-school':{title:'חטיבת הנעורים',kind:'index',links:['principal'],tag:"שכבות ז'–ט'",intro:'קליטה רכה מבית הספר היסודי, הקניית מיומנויות ניהול עצמי, פיתוח עצמאות בלמידה וביסוס תחושת מסוגלות.'},
     'grade-7':{p:'middle-school',title:"שכבת ז'",todo:"להשלמה: מידע על שכבת ז', רכזת השכבה ופעילויות."},
@@ -1114,9 +1118,11 @@
     'sciences':{p:'arts-sciences',title:'מדעים ולוגיקה',kind:'index',links:['sci-physics','sci-cs','sci-biology','sci-environment'],intro:'למידה מבוססת חקר, ניסוי ופתרון בעיות.'},
     'journey':{title:'המסע הפדגוגי השש-שנתי',href:'grades'},
 
-    'news-page':{title:'חדשות ועדכונים',todo:'להשלמה: חדשות, אירועים ועדכונים מבית הספר.'},
+    'school-life':{title:'חיי בית הספר',kind:'index',order:['social','spark','news-page'],intro:'מעורבות חברתית, מנהיגות, פעילויות ואירועים – כל מה שקורה בבית הספר מעבר לכיתה.'},
+    'social':{p:'school-life',title:'מעורבות חברתית',todo:'להשלמה: תוכנית המעורבות החברתית של בית הספר.'},
+    'news-page':{p:'school-life',title:'חדשות ועדכונים',todo:'להשלמה: חדשות, אירועים ועדכונים מבית הספר.'},
 
-    'parents-info':{title:'להורים',kind:'index',order:['takanon','exams','parents-council','payments','forms'],intro:'כל המידע והטפסים במקום אחד.'},
+    'parents-info':{title:'להורים',kind:'index',order:['takanon','exams','schedule','parents-council','payments','forms'],intro:'כל המידע והטפסים במקום אחד.'},
     'parents-council':{p:'parents-info',title:'הנהגת הורים',todo:'להשלמה: נציגי ההורים ודרכי ההתקשרות.'},
     'payments':{p:'parents-info',title:'תשלומי הורים',todo:'להשלמה: פירוט התשלומים וקישור למערכת התשלום.'},
     'forms':{p:'parents-info',title:'מידע וטפסים',todo:'להשלמה: אישורים, טפסים להורדה ולוח חופשות.'},
@@ -1208,7 +1214,7 @@
   function renderSpark(){
     sub.innerHTML=`
       <div class="sp-head"><div class="container">
-        <div class="crumbs"><a href="#top">דף הבית</a> › <a href="#about-us">אודותינו</a> › מקום לכל ניצוץ</div>
+        <div class="crumbs"><a href="#top">דף הבית</a> › <a href="#school-life">חיי בית הספר</a> › מקום לכל ניצוץ</div>
         <h1>מקום לכל ניצוץ</h1><span class="chip">חינוך חברתי ומעורבות</span>
       </div></div>
       <div class="container" style="padding:46px 0 70px">
@@ -1217,7 +1223,7 @@
         <div class="card"><div class="icon">🎵</div><h3>ערוץ יצירתי</h3><p>הקונסרבטוריון כמנוף לביטוי יצירתי משותף.</p></div>
         <div class="card"><div class="icon">🗳</div><h3>קול אזרחי</h3><p>מועצת תלמידים שמעצימה את התלמידים לעצב את סביבתם היומיומית.</p></div>
         <div class="card"><div class="icon">🧭</div><h3>מנהיגות שטח</h3><p>מש"צים (מדריכי של"ח צעירים): בניית חוסן ואחריות סביבתית.</p></div></div>
-        <a class="btn btn-ghost back" href="#about-us">חזרה לאודותינו</a>
+        <a class="btn btn-ghost back" href="#school-life">חזרה לחיי בית הספר</a>
       </div>`;
     document.title='מקום לכל ניצוץ | דרכא לאמנויות ולמדעים טירת כרמל';
   }
