@@ -185,7 +185,8 @@
 
   let EX=null, CT=null, dirty={exams:false,content:false};
   async function connect(){
-    ['owner','repo','branch','token'].forEach(k=>cfg[k]=$(k).value.trim());
+    ['owner','repo','branch','token'].forEach(k=>cfg[k]=$(k).value.replace(/[^\x21-\x7E]/g,''));
+    ['owner','repo','branch','token'].forEach(k=>$(k).value=cfg[k]);
     if(!cfg.token){msg('connectMsg','bad','צריך להדביק קוד גישה.');return}
     $('connectBtn').disabled=true; msg('connectMsg','info','מתחבר…');
     try{
@@ -197,7 +198,15 @@
       ['owner','repo','branch','token'].forEach(k=>store.set('ga-'+k,cfg[k]));
       msg('connectMsg','ok',`מחובר למאגר <b dir="ltr">${esc(cfg.owner)}/${esc(cfg.repo)}</b>.`);
       $('app').hidden=false; $('pubBar').hidden=false; renderAll();
-    }catch(e){ msg('connectMsg','bad',errText(e)); }
+    }catch(e){
+      if(e instanceof TypeError){
+        let open=false; try{ const r=await fetch('https://api.github.com/zen'); open=r.ok||r.status===403; }catch(_){}
+        msg('connectMsg','bad', location.protocol==='file:'
+          ? 'הדף נפתח כקובץ מהמחשב. צריך לפתוח אותו מהאתר עצמו: <b dir="ltr">https://'+esc(cfg.owner)+'.github.io/'+esc(cfg.repo)+'/admin.html</b>'
+          : open ? 'החיבור ל-GitHub עובד, אבל הבקשה עם הקוד נחסמה. בדקו שהעתקתם את הקוד במלואו (מתחיל ב-<b dir="ltr">github_pat_</b>), ונסו שוב.'
+          : 'הדפדפן לא מצליח להגיע ל-GitHub (<span dir="ltr">api.github.com</span>). בדרך כלל זה חוסם פרסומות או תוסף פרטיות, אנטי-וירוס, או רשת שמסננת אתרים (למשל רשת של בית ספר או עבודה). נסו לכבות את החוסם לאתר הזה, או להתחבר מרשת אחרת, למשל מהבית או מהטלפון.');
+      } else msg('connectMsg','bad',errText(e));
+    }
     $('connectBtn').disabled=false;
   }
   $('connectBtn').onclick=connect;
@@ -345,7 +354,7 @@
         await save('exams.json',out,'עדכון לוח מבחנים'); dirty.exams=false; autoIds.clear(); renderExams(); }
       if(dirty.content){ await save('content.json',CT,'עדכון תכני האתר'); dirty.content=false; }
       $('dirtyMsg').innerHTML='<b style="color:var(--ok)">✓ פורסם!</b> השינויים יופיעו באתר תוך דקה עד כמה דקות.';
-    }catch(e){ $('dirtyMsg').innerHTML=`<b style="color:var(--bad)">${errText(e)}</b>`; }
+    }catch(e){ $('dirtyMsg').innerHTML=`<b style="color:var(--bad)">${e instanceof TypeError?'אין חיבור ל-GitHub כרגע. בדקו את החיבור לאינטרנט או חוסם פרסומות, ונסו שוב. השינויים לא נמחקו.':errText(e)}</b>`; }
     $('pubBtn').disabled=false;
   };
 })();
