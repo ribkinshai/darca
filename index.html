@@ -656,6 +656,7 @@
           <li><a href="#grade-7">שכבת ז'</a></li>
           <li><a href="#grade-8">שכבת ח'</a></li>
           <li><a href="#grade-9">שכבת ט'</a></li>
+          <li><a href="#exams-ms">לוח מבחנים</a></li>
           <li class="has-sub2"><a href="#subjects">מקצועות הלימוד</a>
             <ul class="sub2">
               <!-- מקצועות חטיבת הנעורים יתווספו כאן -->
@@ -682,6 +683,7 @@
             </ul>
           </li>
           <li><a href="#bagrut">בגרויות</a></li>
+          <li><a href="#exams-hs">לוח מבחנים</a></li>
         </ul>
       </li>
       <li class="has-sub"><a href="#arts-sciences">אמנויות ומדעים</a>
@@ -694,11 +696,11 @@
       <li><a href="#news-page">חדשות ועדכונים</a></li>
       <li class="has-sub"><a href="#parents-info">להורים</a>
         <ul class="sub">
+          <li><a href="#takanon">תקנון בית הספר</a></li>
+          <li><a href="#exams">לוח מבחנים</a></li>
           <li><a href="#parents-council">הנהגת הורים</a></li>
           <li><a href="#payments">תשלומי הורים</a></li>
-          <li><a href="#exams">לוח מבחנים</a></li>
           <li><a href="#forms">מידע וטפסים</a></li>
-          <li><a href="#takanon">תקנון בית הספר</a></li>
         </ul>
       </li>
       <li><a href="#contact">צרו קשר</a></li>
@@ -1082,12 +1084,14 @@
 
     'news-page':{title:'חדשות ועדכונים',todo:'להשלמה: חדשות, אירועים ועדכונים מבית הספר.'},
 
-    'parents-info':{title:'להורים',kind:'index',links:['takanon'],intro:'כל המידע והטפסים במקום אחד.'},
+    'parents-info':{title:'להורים',kind:'index',order:['takanon','exams','parents-council','payments','forms'],intro:'כל המידע והטפסים במקום אחד.'},
     'parents-council':{p:'parents-info',title:'הנהגת הורים',todo:'להשלמה: נציגי ההורים ודרכי ההתקשרות.'},
     'payments':{p:'parents-info',title:'תשלומי הורים',todo:'להשלמה: פירוט התשלומים וקישור למערכת התשלום.'},
     'forms':{p:'parents-info',title:'מידע וטפסים',todo:'להשלמה: אישורים, טפסים להורדה ולוח חופשות.'},
 
     'exams':{p:'parents-info',title:'לוח מבחנים',special:'exams',desc:'מועדי המבחנים לכל שכבה, עם שעות ונושאים'},
+    'exams-ms':{p:'middle-school',title:'לוח מבחנים',special:'exams',grade:'ז',desc:"מועדי המבחנים בשכבות ז'–ט'"},
+    'exams-hs':{p:'high-school',title:'לוח מבחנים',special:'exams',grade:'י',desc:'מועדי המבחנים בשכבות י\'–י"ב'},
     'contact':{title:'צרו קשר',special:'contact'},
     'accessibility':{title:'הצהרת נגישות',special:'statement'}
   };
@@ -1095,7 +1099,7 @@
   Object.entries(PAGES).forEach(([k,v])=>{ NODES[k]=Object.assign({},v,{p:v.g==='journey'?'journey':'majors'}); });
 
   const home=document.getElementById('home'), sub=document.getElementById('subpage');
-  const kids=id=>{ const n=NODES[id]; const own=Object.keys(NODES).filter(k=>NODES[k].p===id); return own.concat((n.links||[]).filter(k=>!own.includes(k))); };
+  const kids=id=>{ const n=NODES[id]; if(n.order) return n.order.filter(k=>NODES[k]); const own=Object.keys(NODES).filter(k=>NODES[k].p===id); return own.concat((n.links||[]).filter(k=>!own.includes(k))); };
   function chain(id){ const out=[]; let n=NODES[id]; while(n&&n.p){ out.unshift(n.p); n=NODES[n.p]; } return out; }
   function head(id){
     const n=NODES[id];
@@ -1234,8 +1238,11 @@
       ${(e.topics&&e.topics.length)?`<div class="tip-topics"><b>נושאי המבחן</b><ul>${e.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
       ${e.notes?`<div class="tip-note">${esc(e.notes)}</div>`:''}`;
   }
-  function renderExams(){
-    sub.innerHTML=head('exams')+`<div class="container ex-wrap">
+  function renderExams(id){
+    id=id||'exams'; const n=NODES[id];
+    exState.month=null;
+    if(n.grade) exState.grade=n.grade; else { let g='all'; try{ g=localStorage.getItem('darca-exam-grade')||'all'; }catch(e){} exState.grade=g; }
+    sub.innerHTML=head(id)+`<div class="container ex-wrap">
       <p class="lead">בחרו שכבה, והעבירו את העכבר על מבחן (או הקישו עליו בטלפון) כדי לראות את שעת המבחן, הנושאים ומשך המבחן.</p>
       <div class="ex-grades" role="group" aria-label="סינון לפי שכבה">
         <button type="button" data-g="all">כל השכבות</button>
@@ -1245,7 +1252,7 @@
       <div class="ex-list" id="exList"></div>
       <div class="ex-tip" id="exTip" role="tooltip" hidden></div>
     </div>`;
-    sub.querySelectorAll('.ex-grades button').forEach(b=>b.addEventListener('click',()=>{exState.grade=b.dataset.g;try{localStorage.setItem('darca-exam-grade',b.dataset.g)}catch(e){};drawExams()}));
+    sub.querySelectorAll('.ex-grades button').forEach(b=>b.addEventListener('click',()=>{exState.grade=b.dataset.g;exState.month=null;if(!n.grade){try{localStorage.setItem('darca-exam-grade',b.dataset.g)}catch(e){}};drawExams()}));
     drawExams();
   }
   function drawExams(){
@@ -1313,14 +1320,14 @@
       if(!n.todo) delete n.todo; if(n.items&&!n.items.length) delete n.items; });
     rerender();
   }).catch(()=>{});
-  fresh('exams.json').then(d=>{EXAMS=d;}).catch(()=>{EXAMS=window.__EXAMS_FALLBACK||{exams:[],settings:{blocked:[]}};}).finally(()=>{ if(location.hash==='#exams') drawExams(); });
+  fresh('exams.json').then(d=>{EXAMS=d;}).catch(()=>{EXAMS=window.__EXAMS_FALLBACK||{exams:[],settings:{blocked:[]}};}).finally(()=>{ if(/^#exams/.test(location.hash)) drawExams(); });
 
   function route(keep){
     const id=location.hash.slice(1), n=NODES[id];
     if(n){
       if(n.special!=='contact') restoreContact();
       const sp=n.special;
-      sp==='statement'?renderStatement():sp==='spark'?renderSpark():sp==='takanon'?renderTakanon():sp==='contact'?renderContact():sp==='exams'?renderExams():n.kind==='index'?renderIndex(id):renderPage(id);
+      sp==='statement'?renderStatement():sp==='spark'?renderSpark():sp==='takanon'?renderTakanon():sp==='contact'?renderContact():sp==='exams'?renderExams(id):n.kind==='index'?renderIndex(id):renderPage(id);
       if(sp!=='spark'&&sp!=='takanon'&&sp!=='statement') document.title=n.title+' | דרכא לאמנויות ולמדעים טירת כרמל';
       home.hidden=true; sub.hidden=false; if(!keep) window.scrollTo(0,0);
     }else{
