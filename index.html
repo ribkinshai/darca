@@ -624,6 +624,43 @@
   @media (max-width:960px){ .to-top{display:grid} body.show-top .to-top{opacity:1;transform:none;pointer-events:auto} }
   /* בטלפון/טאבלט: כפתור התפריט הראשי בצד ימין */
   @media (max-width:1300px){ .nav .burger{order:-1;margin-inline-end:4px} .nav .brand-wrap{margin-inline-end:auto} .nav .head-social{margin-inline-start:0;margin-inline-end:0} }
+  /* ===== דבר ההנהלה ===== */
+  .ld-wrap{padding:34px 0 70px;max-width:1040px}
+  .ld-jump{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+  .ld-jump a{padding:8px 18px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--wine);text-decoration:none;font-weight:500}
+  .ld-jump a:hover{background:var(--peach)}
+  .ld{display:grid;grid-template-columns:280px 1fr;gap:44px;align-items:start;padding:34px 0;scroll-margin-top:100px}
+  .ld + .ld{border-top:1px solid var(--line)}
+  .ld-side{position:sticky;top:110px;text-align:center}
+  .ld-photo{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/5;position:relative;box-shadow:0 22px 46px rgba(122,13,51,.16)}
+  .ld-photo::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:var(--sunset)}
+  .ld-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .ld-name{margin-top:14px}
+  .ld-name b{display:block;font-size:1.25rem;color:var(--wine)}
+  .ld-name span{color:var(--gray)}
+  .ld-text h2{margin:0 0 14px;color:var(--wine);font-size:clamp(1.6rem,3vw,2.1rem)}
+  .ld-text p{color:#3d3d40;font-size:1.06rem;line-height:1.85;margin:0 0 14px}
+  .ld-hello{font-weight:700;color:var(--ink)!important}
+  .ld-quote{margin:0 0 22px;padding:18px 22px;border-right:5px solid var(--pink);background:linear-gradient(135deg,#fff3e3,#ffe9d6);border-radius:14px;font-size:1.3rem;font-weight:700;color:var(--wine)}
+  .ld-quote cite{display:block;font-style:normal;font-size:.95rem;font-weight:500;color:var(--orange-dark);margin-top:6px}
+  .ld-sub{color:var(--wine);font-size:1.1rem;margin:22px 0 12px}
+  .ld-values{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+  .ld-values div{background:var(--blush);border-radius:14px;padding:14px 16px;border-top:4px solid var(--coral)}
+  .ld-values div:nth-child(2){border-top-color:var(--amber)}.ld-values div:nth-child(3){border-top-color:var(--wine)}.ld-values div:nth-child(4){border-top-color:#e5677f}
+  .ld-values b{display:block;color:var(--wine);margin-bottom:4px}
+  .ld-values span{color:var(--gray);font-size:.96rem;line-height:1.65}
+  .ld-bless{margin-top:20px!important}
+  .ld-sign{margin-top:18px!important;color:var(--gray)!important}
+  .ld-sign b{color:var(--wine);font-size:1.15rem}
+  @media (max-width:800px){
+    .ld{grid-template-columns:1fr;gap:20px}
+    .ld-side{position:static;display:flex;align-items:center;gap:16px;text-align:right}
+    .ld-photo{width:120px;flex:none;border-radius:50%;aspect-ratio:1}
+    .ld-photo::after{display:none}
+    .ld-photo img{object-position:center 20%}
+    .ld-name{margin:0}
+    .ld-values{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
@@ -1059,14 +1096,14 @@
   const NODES={
     'about-us':{title:'אודותינו',kind:'index',intro:'הכירו את בית ספר דרכא לאמנויות ולמדעים בטירת כרמל: החזון, ההנהלה, הצוות וכללי בית הספר.'},
     'about-school':{p:'about-us',title:'אודות בית הספר',intro:'בית ספר דרכא לאמנויות ולמדעים בטירת כרמל הוא בית ספר שש-שנתי ברשת דרכא, מכיתה ז\' ועד י"ב, שמחבר בין עולם היצירה לעולם החקר המדעי.',todo:'להשלמה: היסטוריה, נתונים ותמונות של בית הספר.'},
-    'principal':{p:'about-us',title:'דבר ההנהלה',todo:'להשלמה: דבר מנהל בית הספר ומנהלת חטיבת הנעורים.'},
+    'principal':{p:'about-us',title:'דבר ההנהלה',special:'principal',desc:'דבר מנהל בית הספר ודבר מנהלת חטיבת הנעורים'},
     'vision':{p:'about-us',title:'חזון בית הספר',intro:'רואים את האדם. מעצבים דרך. יוצרים משמעות.',todo:'להשלמה: נוסח החזון המלא.'},
     'staff':{p:'about-us',title:'צוות בית הספר',todo:'להשלמה: בעלי התפקידים והצוות החינוכי.'},
     'spark':{p:'about-us',title:'מקום לכל ניצוץ',special:'spark',desc:'חינוך חברתי ומעורבות'},
     'takanon':{p:'about-us',title:'תקנון בית הספר',special:'takanon',desc:'חוברת התקנון לשנת תשפ"ז'},
     'schedule':{p:'about-us',title:'לוח שיעורים',todo:'להשלמה: מערכת השעות וזמני הצלצולים.'},
 
-    'middle-school':{title:'חטיבת הנעורים',kind:'index',tag:"שכבות ז'–ט'",intro:'קליטה רכה מבית הספר היסודי, הקניית מיומנויות ניהול עצמי, פיתוח עצמאות בלמידה וביסוס תחושת מסוגלות.'},
+    'middle-school':{title:'חטיבת הנעורים',kind:'index',links:['principal'],tag:"שכבות ז'–ט'",intro:'קליטה רכה מבית הספר היסודי, הקניית מיומנויות ניהול עצמי, פיתוח עצמאות בלמידה וביסוס תחושת מסוגלות.'},
     'grade-7':{p:'middle-school',title:"שכבת ז'",todo:"להשלמה: מידע על שכבת ז', רכזת השכבה ופעילויות."},
     'grade-8':{p:'middle-school',title:"שכבת ח'",todo:"להשלמה: מידע על שכבת ח', רכזת השכבה ופעילויות."},
     'grade-9':{p:'middle-school',title:"שכבת ט'",todo:"להשלמה: מידע על שכבת ט', רכז השכבה ופעילויות."},
@@ -1322,12 +1359,54 @@
   }).catch(()=>{});
   fresh('exams.json').then(d=>{EXAMS=d;}).catch(()=>{EXAMS=window.__EXAMS_FALLBACK||{exams:[],settings:{blocked:[]}};}).finally(()=>{ if(/^#exams/.test(location.hash)) drawExams(); });
 
+
+  // ===== דבר ההנהלה =====
+  function renderPrincipal(){
+    const P=t=>t.split('\n\n').map(x=>`<p>${x}</p>`).join('');
+    const ran=`<p class="ld-hello">קהילה יקרה – תלמידים, הורים וצוות חינוכי,</p>`+P(`בית הספר נמצא בעיצומו של תהליך צמיחה מרגש. כבית ספר צומח, ניתנת לנו הזכות והאחריות לבנות יחד תרבות חינוכית עמוקה, מעצימה ומותאמת לאתגרי השעה.
+
+כשאנחנו מביטים על החינוך במאה ה-21, אנחנו מבינים שלכל ילד וילדה יש עולם פנימי עשיר, כישרונות שונים וקצב התפתחות ייחודי. מטרת העל שלנו היא פשוטה אך עמוקה: שכל תלמיד ותלמידה ימצאו את המקום המדויק שלהם בבית הספר. אנחנו לא מאמינים בתבנית אחת שמתאימה לכולם, אלא בבניית סביבה שבה כל אחד מרגיש שרואים אותו, מעריכים אותו ומאפשרים לו לצמוח.
+
+כבית ספר לאומנויות ומדעים, אנו רואים בחיבור בין שני העולמות הללו מנוע צמיחה ייחודי. האומנות והמדע אינם קטבים מנוגדים, אלא שתי דרכים משלימות להבין את העולם, לחקור אותו וליצור בו. אנו מחויבים לאפשר לכל תלמיד ותלמידה ליהנות משני העולמות, לחוות את העומק המדע המחקרי לצד החופש וההבעה היצירתית, ולפתח חשיבה ביקורתית, מורכבת ומקורית.
+
+החזון שלנו הוא להנביט את הפוטנציאל האישי של כל תלמיד ותלמידה, אך היעד הוא מציאת ה"ניצוץ" – איתור התחום האהוב והייחודי לכל תלמיד (באומנויות, במדעים או במנהיגות) המהווה עבורו מנוף לצמיחה.`)+`
+      <h3 class="ld-sub">דמות הבוגר שאליה אנחנו מכוונים, מורכבת מארבעה ערכים מרכזיים:</h3>
+      <div class="ld-values">
+        <div><b>ערכיות ומודעות</b><span>בוגר הרואה את הזולת, פועל מתוך רגישות חברתית, ערבות הדדית ואחריות לסביבה ולקהילה שבה הוא חי.</span></div>
+        <div><b>גמישות מחשבתית</b><span>יכולת לסגל תפיסות חדשות, להסתגל לשינויים בעולם משתנה וללמוד לאורך כל החיים.</span></div>
+        <div><b>יזמות ויצירה</b><span>פיתוח רצון ותעוזה ליזום, להוביל, להשפיע ולשנות – באומנות, במדע ובכל תחומי החיים.</span></div>
+        <div><b>משמעות וזהות</b><span>בוגר המכיר בכוחותיו, מבין את ייעודו ופועל מתוך סקרנות ותשוקה פנימית.</span></div>
+      </div>`+P(`אני מזמין אתכם להיות שותפים לדרך, לחלום, ליצור ולצמוח יחד איתנו.`)+`<p class="ld-bless">בברכת עשייה פורייה,</p>`;
+    const kochi=`<blockquote class="ld-quote">״החינוך הוא הדרך, האדם המטרה״<cite>א.ד. גורדון</cite></blockquote>`+P(`נכנסתי לתפקיד עם תפיסה ברורה של אדם, דרך ומשמעות. בעיניי, אדם פירושו לנהוג בכל אדם כפי שהיינו רוצים שינהגו בנו, בכבוד, בהגינות וברגישות. דרך היא ללמד ברמה גבוהה, לעודד מצוינות ולנהוג בדרך ארץ. משמעות נוצרת כשהתלמידים מחברים את מה שלמדו לחייהם, לוקחים אחריות ומגלים שיש ביכולתם לתרום ולהשפיע.
+
+מאז שנכנסתי לתפקיד, המפגש עם התלמידים, הצוות וההורים חיזק בי את ההבנה שאת הדרך הזאת בונים יחד. כמנהלת, אני רואה בתפקידי הזדמנות להקשיב, לשאול, לדייק, להעז, ולפעמים גם לעצור ולחשב מסלול מחדש.
+
+חשוב לי שכל תלמיד ותלמידה ירגישו שייכים לחטיבה ויפגשו בה מבוגר שמכיר אותם, מאמין בהם ומלווה אותם. בעיניי, שוויון הזדמנויות מתחיל בהיכרות הזאת. היא מאפשרת לנו להתאים לכל תלמיד ותלמידה את התמיכה ואת האתגר שיסייעו להם להתקדם ולהצליח.
+
+יחד עם הצוות החינוכי אני שואפת להוביל פדגוגיה שמציבה רף גבוה, מעמיקה ידע ומפתחת סקרנות וחשיבה עצמאית. מצוינות לימודית, אישית וחברתית נבנית מתוך מאמץ, התמדה ולמידה מטעויות. דרך ארץ ניכרת באופן שבו אנחנו מקשיבים ונוהגים בכבוד זה בזה, גם כשאנחנו חלוקים. כדי שהערכים האלה יקבלו ביטוי בכיתה, אני נותנת בצוות אמון, מעניקה לו מרחב ליוזמה ומקדמת למידה מקצועית משותפת.
+
+בשותפות עם התלמידים, ההורים והקהילה נחבר את הלמידה לחיים. נחנך לאהבת הארץ דרך היכרות עם נופיה, מורשתה והמקום שבו אנחנו חיים, וניצור הזדמנויות ליזום, להוביל ולתרום לקהילה.
+
+כשאני חושבת על התלמידות והתלמידים שמגיעים אלינו לכיתה ז׳, אני חושבת גם על הבוגרות והבוגרים שיהיו בסיום כיתה י״ב. תחושת השייכות, הרגלי הלמידה והאמונה בכוחותיהם, שנבנים בחטיבת הנעורים, הם הבסיס שעליו נמשיך לבנות יחד עם צוות התיכון. לאורך שש השנים נלווה אותם כשהם מגלים מה מסקרן אותם, בוחרים במה להעמיק ולומדים לקחת אחריות. שאיפתנו היא שבוגרות ובוגרי בית הספר יסיימו את כיתה י״ב עם ידע, ערכים וביטחון ביכולתם לתרום ולהשפיע על החברה שהם חלק ממנה.`);
+    const block=(id,img,name,role,body)=>`<article class="ld" id="${id}">
+        <aside class="ld-side"><figure class="ld-photo"><img src="${img}" alt="${name}, ${role}" width="600" height="750" loading="lazy"></figure>
+          <div class="ld-name"><b>${name}</b><span>${role}</span></div></aside>
+        <div class="ld-text"><h2>דבר ${role}</h2>${body}<p class="ld-sign"><b>${name}</b><br>${role}</p></div>
+      </article>`;
+    sub.innerHTML=head('principal')+`<div class="container ld-wrap">
+      <nav class="ld-jump" aria-label="מעבר מהיר"><a href="#principal" data-jump="ld-ran">מנהל בית הספר</a><a href="#principal" data-jump="ld-kochi">מנהלת חטיבת הנעורים</a></nav>
+      ${block('ld-ran','ran-sabag.jpg','רן סבג','מנהל בית הספר',ran)}
+      ${block('ld-kochi','kochi-sulimarsky.jpg','כוכי סולימרסקי','מנהלת חטיבת הנעורים',kochi)}
+      ${backTo('principal')}
+    </div>`;
+    sub.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.jump).scrollIntoView({behavior:'smooth',block:'start'})}));
+  }
   function route(keep){
     const id=location.hash.slice(1), n=NODES[id];
     if(n){
       if(n.special!=='contact') restoreContact();
       const sp=n.special;
-      sp==='statement'?renderStatement():sp==='spark'?renderSpark():sp==='takanon'?renderTakanon():sp==='contact'?renderContact():sp==='exams'?renderExams(id):n.kind==='index'?renderIndex(id):renderPage(id);
+      sp==='statement'?renderStatement():sp==='spark'?renderSpark():sp==='takanon'?renderTakanon():sp==='contact'?renderContact():sp==='principal'?renderPrincipal():sp==='exams'?renderExams(id):n.kind==='index'?renderIndex(id):renderPage(id);
       if(sp!=='spark'&&sp!=='takanon'&&sp!=='statement') document.title=n.title+' | דרכא לאמנויות ולמדעים טירת כרמל';
       home.hidden=true; sub.hidden=false; if(!keep) window.scrollTo(0,0);
     }else{
