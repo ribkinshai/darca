@@ -34,36 +34,5 @@
       }
     ]
   },
-  "exams": [
-    {
-      "id": "emx6ookt0gei5",
-      "grade": "ז",
-      "subject": "מתמטיקה",
-      "date": "2026-12-17",
-      "start": "08:20",
-      "duration": 90,
-      "topics": [
-        "בדיקה",
-        "בדיקה",
-        "בדיקה"
-      ],
-      "notes": "בהצלחה",
-      "type": "exam"
-    },
-    {
-      "id": "emx6qtzcxrlce",
-      "grade": "י",
-      "subject": "מתמטיקה",
-      "date": "2026-12-17",
-      "start": "08:20",
-      "duration": 90,
-      "topics": [
-        "בדיקה",
-        "בדיקה",
-        "בדיקה"
-      ],
-      "notes": "בהצלחה",
-      "type": "exam"
-    }
-  ]
+  "exams": []
 }
