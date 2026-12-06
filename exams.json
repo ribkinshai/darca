@@ -1,52 +1,61 @@
 {
  "settings": {
-  "fridayIsSchoolDay": false,
   "blocked": [
    {
+    "from": "2026-09-11",
     "to": "2026-09-13",
     "label": "ראש השנה",
-    "from": "2026-09-11"
+    "src": "gantt"
    },
    {
+    "from": "2026-09-20",
     "to": "2026-09-21",
     "label": "יום כיפור",
-    "from": "2026-09-20"
+    "src": "gantt"
    },
    {
+    "from": "2026-09-25",
     "to": "2026-10-03",
     "label": "סוכות",
-    "from": "2026-09-25"
+    "src": "gantt"
    },
    {
+    "from": "2026-12-04",
     "to": "2026-12-11",
     "label": "חנוכה",
-    "from": "2026-12-04"
+    "src": "gantt"
    },
    {
+    "from": "2027-03-23",
     "to": "2027-03-24",
     "label": "פורים",
-    "from": "2027-03-23"
+    "src": "gantt"
    },
    {
+    "from": "2027-04-13",
     "to": "2027-04-28",
     "label": "פסח",
-    "from": "2027-04-13"
+    "src": "gantt"
    },
    {
+    "from": "2027-05-12",
     "to": "2027-05-12",
     "label": "יום העצמאות",
-    "from": "2027-05-12"
+    "src": "gantt"
    },
    {
+    "from": "2027-06-10",
     "to": "2027-06-12",
     "label": "שבועות",
-    "from": "2027-06-10"
+    "src": "gantt"
    }
-  ]
+  ],
+  "fridayIsSchoolDay": false
  },
  "exams": [
   {
    "id": "g1",
+   "src": "gantt",
    "type": "ceremony",
    "grade": "all",
    "subject": "טקס פתיחת שנת הלימודים תשפ״ז",
@@ -54,6 +63,7 @@
   },
   {
    "id": "g2",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מבחן מיפוי במתמטיקה",
@@ -61,6 +71,7 @@
   },
   {
    "id": "g3",
+   "src": "gantt",
    "type": "trip",
    "grade": "ח",
    "subject": "יום שדה כיתה ח4",
@@ -68,6 +79,7 @@
   },
   {
    "id": "g4",
+   "src": "gantt",
    "type": "trip",
    "grade": "ח",
    "subject": "יום שדה כיתה ח2",
@@ -75,6 +87,7 @@
   },
   {
    "id": "g5",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מיפוי אנגלית",
@@ -82,6 +95,7 @@
   },
   {
    "id": "g6",
+   "src": "gantt",
    "type": "trip",
    "grade": "ח",
    "subject": "יום שדה כיתה ח5",
@@ -89,6 +103,7 @@
   },
   {
    "id": "g7",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "מיפוי אנגלית",
@@ -96,6 +111,7 @@
   },
   {
    "id": "g8",
+   "src": "gantt",
    "type": "exam",
    "grade": "י",
    "subject": "מיפוי אנגלית",
@@ -103,6 +119,7 @@
   },
   {
    "id": "g9",
+   "src": "gantt",
    "type": "exam",
    "grade": "ח",
    "subject": "מיפוי אנגלית",
@@ -110,6 +127,7 @@
   },
   {
    "id": "g10",
+   "src": "gantt",
    "type": "trip",
    "grade": "י",
    "subject": "נודד י'- משצים",
@@ -118,6 +136,7 @@
   },
   {
    "id": "g11",
+   "src": "gantt",
    "type": "trip",
    "grade": "ח",
    "subject": "יום שדה כיתה ח3",
@@ -125,6 +144,7 @@
   },
   {
    "id": "g12",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מבחן עמי\"ת ז3+ז6 שעות 3-5",
@@ -132,6 +152,7 @@
   },
   {
    "id": "g13",
+   "src": "gantt",
    "type": "event",
    "grade": "ט",
    "subject": "האגודה למלחמה בסרטן",
@@ -139,6 +160,7 @@
   },
   {
    "id": "g14",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מבחן עמי\"ת ז1 שעות 1-2",
@@ -146,6 +168,7 @@
   },
   {
    "id": "g15",
+   "src": "gantt",
    "type": "event",
    "grade": "י",
    "subject": "האגודה למלחמה בסרטן",
@@ -153,6 +176,7 @@
   },
   {
    "id": "g16",
+   "src": "gantt",
    "type": "event",
    "grade": "ח",
    "subject": "הנוער הלאומי כיתות ח",
@@ -160,6 +184,7 @@
   },
   {
    "id": "g17",
+   "src": "gantt",
    "type": "trip",
    "grade": "ח",
    "subject": "יום שדה כיתה ח1",
@@ -167,6 +192,7 @@
   },
   {
    "id": "g18",
+   "src": "gantt",
    "type": "event",
    "grade": "ז",
    "subject": "הנוער הלאומי כיתות ז",
@@ -174,6 +200,7 @@
   },
   {
    "id": "g19",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מבחן עמי\"ת ז4+ז5 שעות 3-5",
@@ -181,6 +208,7 @@
   },
   {
    "id": "g20",
+   "src": "gantt",
    "type": "event",
    "grade": "ח",
    "subject": "happy hour שעה 5",
@@ -188,6 +216,7 @@
   },
   {
    "id": "g21",
+   "src": "gantt",
    "type": "event",
    "grade": "י",
    "subject": "יום חשיפה מעורבות חברתית במרכז הנוער - שכבת י",
@@ -195,6 +224,7 @@
   },
   {
    "id": "g22",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "מבחן תנ\"ך ט4",
@@ -202,6 +232,7 @@
   },
   {
    "id": "g23",
+   "src": "gantt",
    "type": "event",
    "grade": "all",
    "subject": "ישיבת מועצת תלמידים ראשונה: שיעור 2",
@@ -209,6 +240,7 @@
   },
   {
    "id": "g24",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "אזרחות ט4,ט3",
@@ -216,6 +248,7 @@
   },
   {
    "id": "g25",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "מבחן בתנ\"ך ט5",
@@ -223,6 +256,7 @@
   },
   {
    "id": "g26",
+   "src": "gantt",
    "type": "event",
    "grade": "all",
    "subject": "פעילות ליום הזיכרון ליצחק רבין",
@@ -230,6 +264,7 @@
   },
   {
    "id": "g27",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "תנ\"ך ט1 ט6, ט7",
@@ -237,6 +272,7 @@
   },
   {
    "id": "g28",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מבחן מדעים ז1,3,5",
@@ -244,6 +280,7 @@
   },
   {
    "id": "g29",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "מבחן באזרחות ט5",
@@ -251,6 +288,7 @@
   },
   {
    "id": "g30",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "מדעים ט6",
@@ -258,6 +296,7 @@
   },
   {
    "id": "g31",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "מבחן מדעים ט1, ט7 ט4",
@@ -265,6 +304,7 @@
   },
   {
    "id": "g32",
+   "src": "gantt",
    "type": "event",
    "grade": "ט",
    "subject": "מרוץ שדה נציגי ט בהובלת עידן",
@@ -272,6 +312,7 @@
   },
   {
    "id": "g33",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מבחן במדעים ז4",
@@ -279,6 +320,7 @@
   },
   {
    "id": "g34",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "אזרחות ט6",
@@ -286,6 +328,7 @@
   },
   {
    "id": "g35",
+   "src": "gantt",
    "type": "event",
    "grade": "ז",
    "subject": "נוער לתת חשיפה בכיתות",
@@ -293,6 +336,7 @@
   },
   {
    "id": "g36",
+   "src": "gantt",
    "type": "event",
    "grade": "ח",
    "subject": "נוער לתת חשיפה בכיתות",
@@ -300,6 +344,7 @@
   },
   {
    "id": "g37",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "מבחן ט1 אזרחות",
@@ -307,6 +352,7 @@
   },
   {
    "id": "g38",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "מבחן ט7 אזרחות",
@@ -314,6 +360,7 @@
   },
   {
    "id": "g39",
+   "src": "gantt",
    "type": "event",
    "grade": "ט",
    "subject": "נוער לתת חשיפה בכיתות",
@@ -321,6 +368,7 @@
   },
   {
    "id": "g40",
+   "src": "gantt",
    "type": "exam",
    "grade": "ח",
    "subject": "עברית ח3",
@@ -328,6 +376,7 @@
   },
   {
    "id": "g41",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "מיפוי גלים פרו",
@@ -339,6 +388,7 @@
   },
   {
    "id": "g42",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "עברית ט3, ט6, ט7",
@@ -346,6 +396,7 @@
   },
   {
    "id": "g43",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מבחן בעברית ז1",
@@ -353,6 +404,7 @@
   },
   {
    "id": "g44",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מיפוי גלים פרו",
@@ -363,6 +415,7 @@
   },
   {
    "id": "g45",
+   "src": "gantt",
    "type": "exam",
    "grade": "ח",
    "subject": "מיפוי גלים פרו",
@@ -373,6 +426,7 @@
   },
   {
    "id": "g46",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "מיפוי גלים פרו",
@@ -384,6 +438,7 @@
   },
   {
    "id": "g47",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "עברית ט4",
@@ -391,6 +446,7 @@
   },
   {
    "id": "g48",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מיפוי גלים פרו",
@@ -401,6 +457,7 @@
   },
   {
    "id": "g49",
+   "src": "gantt",
    "type": "exam",
    "grade": "ח",
    "subject": "מבחן בערבית ח4",
@@ -408,6 +465,7 @@
   },
   {
    "id": "g50",
+   "src": "gantt",
    "type": "exam",
    "grade": "ח",
    "subject": "מיפוי גלים פרו",
@@ -418,6 +476,7 @@
   },
   {
    "id": "g51",
+   "src": "gantt",
    "type": "exam",
    "grade": "ח",
    "subject": "עברית ח5",
@@ -425,6 +484,7 @@
   },
   {
    "id": "g52",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "מיפוי גלים פרו",
@@ -435,6 +495,7 @@
   },
   {
    "id": "g53",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "עברית ט1",
@@ -442,6 +503,7 @@
   },
   {
    "id": "g54",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מבחן בעברית ז3+ז6",
@@ -449,6 +511,7 @@
   },
   {
    "id": "g55",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מבחן בפיזיקה ז1",
@@ -456,6 +519,7 @@
   },
   {
    "id": "g56",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מיפוי גלים פרו",
@@ -465,7 +529,16 @@
    ]
   },
   {
+   "id": "g58",
+   "src": "gantt",
+   "type": "exam",
+   "grade": "ח",
+   "subject": "עברית ח1, ח2",
+   "date": "2026-11-18"
+  },
+  {
    "id": "g57",
+   "src": "gantt",
    "type": "event",
    "grade": "ז",
    "subject": "מפגש פתיחה - קשר רב דורי שכבת ז' (12:40) בהובלת ענבל",
@@ -473,14 +546,8 @@
    "start": "12:40"
   },
   {
-   "id": "g58",
-   "type": "exam",
-   "grade": "ח",
-   "subject": "עברית ח1, ח2",
-   "date": "2026-11-18"
-  },
-  {
    "id": "g59",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מבחן בהסטוריה ז1",
@@ -488,6 +555,7 @@
   },
   {
    "id": "g60",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מבחן בעברית ז3+ז6",
@@ -495,6 +563,7 @@
   },
   {
    "id": "g61",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מיפוי גלים פרו",
@@ -505,6 +574,7 @@
   },
   {
    "id": "g62",
+   "src": "gantt",
    "type": "exam",
    "grade": "ח",
    "subject": "מבחן בערבית ח5",
@@ -512,6 +582,7 @@
   },
   {
    "id": "g63",
+   "src": "gantt",
    "type": "exam",
    "grade": "ח",
    "subject": "מיפוי גלים פרו",
@@ -522,6 +593,7 @@
   },
   {
    "id": "g64",
+   "src": "gantt",
    "type": "exam",
    "grade": "ח",
    "subject": "עברית ח4",
@@ -529,6 +601,7 @@
   },
   {
    "id": "g65",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "מיפוי גלים פרו",
@@ -539,6 +612,7 @@
   },
   {
    "id": "g66",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "עברית ט5",
@@ -546,6 +620,7 @@
   },
   {
    "id": "g67",
+   "src": "gantt",
    "type": "event",
    "grade": "ז",
    "subject": "יום בן גוריון - שיעורים 5-6",
@@ -553,6 +628,7 @@
   },
   {
    "id": "g68",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מבחן במדעי המחשב ז1",
@@ -560,6 +636,7 @@
   },
   {
    "id": "g69",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מבחן ערבית ז'3, ז'6",
@@ -567,21 +644,15 @@
   },
   {
    "id": "g70",
+   "src": "gantt",
    "type": "exam",
    "grade": "ח",
    "subject": "היסטוריה ח2",
    "date": "2026-11-22"
   },
   {
-   "id": "g71",
-   "type": "event",
-   "grade": "all",
-   "subject": "בחירות ישוביות למועצת נוער",
-   "date": "2026-11-23",
-   "start": "16:00"
-  },
-  {
    "id": "g72",
+   "src": "gantt",
    "type": "event",
    "grade": "ז",
    "subject": "חשיפה חוגי סיור קק\"ל- שיעור 1",
@@ -589,6 +660,7 @@
   },
   {
    "id": "g73",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מבחן ערבית ז'4, ז'5",
@@ -596,13 +668,24 @@
   },
   {
    "id": "g74",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "היסטוריה ט1",
    "date": "2026-11-23"
   },
   {
+   "id": "g71",
+   "src": "gantt",
+   "type": "event",
+   "grade": "all",
+   "subject": "בחירות ישוביות למועצת נוער",
+   "date": "2026-11-23",
+   "start": "16:00"
+  },
+  {
    "id": "g75",
+   "src": "gantt",
    "type": "exam",
    "grade": "ח",
    "subject": "היסטוריה ח3",
@@ -610,6 +693,7 @@
   },
   {
    "id": "g76",
+   "src": "gantt",
    "type": "exam",
    "grade": "ח",
    "subject": "מבחן בערבית ח1",
@@ -617,6 +701,7 @@
   },
   {
    "id": "g77",
+   "src": "gantt",
    "type": "event",
    "grade": "ט",
    "subject": "חשיפה לתכנית אודם בשכבת כיתות ט",
@@ -624,6 +709,7 @@
   },
   {
    "id": "g78",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מבחן בערבית ז'1",
@@ -631,6 +717,7 @@
   },
   {
    "id": "g79",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "אנגלית שכבתי",
@@ -638,6 +725,7 @@
   },
   {
    "id": "g80",
+   "src": "gantt",
    "type": "parents",
    "grade": "all",
    "subject": "יום הורים",
@@ -645,6 +733,7 @@
   },
   {
    "id": "g81",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מבחן בהיסטוריה ז'5, ז'6",
@@ -652,6 +741,7 @@
   },
   {
    "id": "g82",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "ערבית מגמה שכבה ט",
@@ -659,6 +749,7 @@
   },
   {
    "id": "g83",
+   "src": "gantt",
    "type": "special",
    "grade": "all",
    "subject": "יום חילופי שלטון - נציגי מועצת התלמידים",
@@ -666,6 +757,7 @@
   },
   {
    "id": "g84",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "מבחן שכבתי בספרות שעות 2+1",
@@ -673,6 +765,7 @@
   },
   {
    "id": "g85",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מבחן בפיזיקה ז'1",
@@ -680,6 +773,7 @@
   },
   {
    "id": "g86",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "מבחן שכבתי במדעים שעות 4+3",
@@ -687,6 +781,7 @@
   },
   {
    "id": "g87",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "מבחן שכבתי במתמטיקה שעות 2+1",
@@ -694,6 +789,7 @@
   },
   {
    "id": "g88",
+   "src": "gantt",
    "type": "exam",
    "grade": "ז",
    "subject": "מבחן באנגלית שכבת ז'",
@@ -701,6 +797,7 @@
   },
   {
    "id": "g89",
+   "src": "gantt",
    "type": "exam",
    "grade": "ט",
    "subject": "מבחן שכבתי באנגלית שעות 2+1",
@@ -708,6 +805,7 @@
   },
   {
    "id": "g90",
+   "src": "gantt",
    "type": "event",
    "grade": "all",
    "subject": "מועד בחינה אחרונה",
@@ -715,14 +813,15 @@
   },
   {
    "id": "g91",
+   "src": "gantt",
    "type": "event",
    "grade": "all",
    "subject": "מועדי ב",
-   "date": "2026-12-27",
-   "endDate": "2026-12-30"
+   "date": "2026-12-27"
   },
   {
    "id": "g92",
+   "src": "gantt",
    "type": "event",
    "grade": "all",
    "subject": "ערב חשיפה לבוגרי ו",
@@ -730,6 +829,7 @@
   },
   {
    "id": "g93",
+   "src": "gantt",
    "type": "annual",
    "grade": "ט",
    "subject": "מסע ט",
@@ -738,6 +838,7 @@
   },
   {
    "id": "g94",
+   "src": "gantt",
    "type": "event",
    "grade": "ז",
    "subject": "שכבת ז - פעילות מדעטק בבית הספר",
@@ -748,20 +849,23 @@
   },
   {
    "id": "g95",
+   "src": "gantt",
    "type": "event",
    "grade": "all",
    "subject": "חלוקת תעודות",
-   "date": "2027-01-21"
+   "date": "2027-01-28"
   },
   {
    "id": "g96",
+   "src": "gantt",
    "type": "event",
    "grade": "all",
    "subject": "מחצית ב",
-   "date": "2027-01-24"
+   "date": "2027-01-31"
   },
   {
    "id": "g97",
+   "src": "gantt",
    "type": "event",
    "grade": "ז",
    "subject": "ביקור במדעטק - כיתות ז4, ז5",
@@ -769,6 +873,7 @@
   },
   {
    "id": "g98",
+   "src": "gantt",
    "type": "event",
    "grade": "ז",
    "subject": "ביקור במדעטק - כיתות ז1, ז3, ז6",
@@ -776,6 +881,7 @@
   },
   {
    "id": "g99",
+   "src": "gantt",
    "type": "event",
    "grade": "ז",
    "subject": "שכבת ז - פעילות מדעטק בבית הספר",
@@ -786,6 +892,7 @@
   },
   {
    "id": "g100",
+   "src": "gantt",
    "type": "annual",
    "grade": "י",
    "subject": "מסע שכבת י' גולן אודם",
@@ -793,6 +900,7 @@
   },
   {
    "id": "g101",
+   "src": "gantt",
    "type": "parents",
    "grade": "all",
    "subject": "יום הורים מחצית ב",
@@ -800,6 +908,7 @@
   },
   {
    "id": "g102",
+   "src": "gantt",
    "type": "trip",
    "grade": "י",
    "subject": "יום שדה ירושלים שכבת י'",
@@ -807,6 +916,7 @@
   },
   {
    "id": "g103",
+   "src": "gantt",
    "type": "event",
    "grade": "all",
    "subject": "יום ירושלים של\"ח",
@@ -814,6 +924,7 @@
   },
   {
    "id": "g104",
+   "src": "gantt",
    "type": "event",
    "grade": "all",
    "subject": "חלוקת תעודות",
