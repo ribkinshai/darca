@@ -44,6 +44,8 @@
   .exam .auto{color:var(--ok);font-size:.88rem;font-weight:500;margin-top:8px}
   .exam-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
   .exam-top b{font-size:1.05rem}
+  .gsrc{display:inline-block;font-size:.72rem;font-weight:600;color:#1d6b3a;background:#e5f5ea;border:1px solid #bfe3ca;border-radius:999px;padding:1px 9px;margin-inline-start:6px;vertical-align:middle;cursor:help}
+  .gnote{font-size:.8rem;color:#55705e;margin:-4px 0 10px}
   .blk{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:8px;align-items:end;margin-bottom:8px}
   @media (max-width:760px){.blk{grid-template-columns:1fr 1fr}}
   .stick{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 4%;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 -8px 24px rgba(0,0,0,.05)}
@@ -259,12 +261,13 @@
     }
     return out;
   }
+  const fromGantt=e=>e.src==='gantt'||/^g\d+$/.test(e.id||'');
   function renderBlocked(){
     $('friday').checked=!!EX.settings.fridayIsSchoolDay;
     $('blockedList').innerHTML=EX.settings.blocked.map((b,i)=>`<div class="blk" data-i="${i}">
       <div><label>מתאריך</label><input type="date" data-k="from" value="${esc(b.from)}"></div>
       <div><label>עד תאריך</label><input type="date" data-k="to" value="${esc(b.to||b.from)}"></div>
-      <div><label>סיבה</label><input data-k="label" value="${esc(b.label)}" placeholder="למשל: חופשת חנוכה"></div>
+      <div><label>סיבה${b.src==='gantt'?'<span class="gsrc" title="מתעדכן אוטומטית מהגאנט בכל יום ראשון">מהגאנט</span>':''}</label><input data-k="label" value="${esc(b.label)}" placeholder="למשל: חופשת חנוכה"></div>
       <button class="btn danger sm" type="button" data-del="${i}">מחיקה</button></div>`).join('')||'<p class="muted">אין ימים חסומים.</p>';
     $('blockedList').querySelectorAll('input').forEach(inp=>inp.onchange=()=>{const i=+inp.closest('.blk').dataset.i;EX.settings.blocked[i][inp.dataset.k]=inp.value;markDirty('exams');setTimeout(renderExams,0)});
     $('blockedList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{EX.settings.blocked.splice(+b.dataset.del,1);markDirty('exams');renderBlocked();renderExams()});
@@ -287,8 +290,9 @@
     const past=EX.exams.filter(e=>e.date&&lastDay(e)<today).length;
     const typeOpts=k=>Object.entries(TYPES).filter(([,v])=>v.k===k).map(([key,v])=>key);
     $('examList').innerHTML=(list.length?list.map(({e,i})=>{const c=conflicts(e), ex=isExam(e);return `<div class="exam${c.length?' conflict':''}" data-i="${i}" style="--g:${GCOL[e.grade]}">
-      <div class="exam-top"><b>${T(e).i} ${esc(e.subject)||(ex?'מבחן חדש':'אירוע חדש')} · ${gName(e.grade)}</b>
+      <div class="exam-top"><b>${T(e).i} ${esc(e.subject)||(ex?'מבחן חדש':'אירוע חדש')} · ${gName(e.grade)}${fromGantt(e)?'<span class="gsrc" title="מתעדכן אוטומטית מהגאנט בכל יום ראשון">מהגאנט</span>':''}</b>
         <div class="row"><button class="btn alt sm" type="button" data-dup>שכפול</button><button class="btn danger sm" type="button" data-del>מחיקה</button></div></div>
+      ${fromGantt(e)?'<p class="gnote">פריט מהגאנט: שם, תאריך ושכבה נקבעים בגאנט ויתעדכנו ממנו ביום ראשון. שעות, נושאים, הערות ומיקום שתוסיפו כאן יישמרו.</p>':''}
       <div class="grid g4">
         <div><label>סוג</label><select data-k="type">${[['exam','מבחנים'],['event','אירועים']].map(([k,l])=>`<optgroup label="${l}">${typeOpts(k).map(key=>`<option value="${key}"${(e.type||'exam')===key?' selected':''}>${TYPES[key].i} ${TYPES[key].l}</option>`).join('')}</optgroup>`).join('')}</select></div>
         <div><label>שכבה</label><select data-k="grade">${[...GRADES,'all'].map(g=>`<option value="${g}"${g===e.grade?' selected':''}>${gName(g)}</option>`).join('')}</select></div>
@@ -323,7 +327,7 @@
         markDirty('exams'); if(['grade','date','subject','type','endDate'].includes(k)) setTimeout(renderExams,0);
       });
       card.querySelector('[data-del]').onclick=()=>{ if(confirmDel(e)){EX.exams.splice(EX.exams.indexOf(e),1);markDirty('exams');renderExams()} };
-      card.querySelector('[data-dup]').onclick=()=>{const c=JSON.parse(JSON.stringify(e));c.id=uid();c.date='';delete c.endDate;EX.exams.push(c);markDirty('exams');renderExams()};
+      card.querySelector('[data-dup]').onclick=()=>{const c=JSON.parse(JSON.stringify(e));c.id=uid();delete c.src;c.date='';delete c.endDate;EX.exams.push(c);markDirty('exams');renderExams()};
     });
   }
   const confirmDel=e=>window.confirm(`למחוק את ה${T(e).l} "${e.subject||'ללא שם'}"?`);
