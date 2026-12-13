@@ -812,14 +812,6 @@
    "date": "2026-12-24"
   },
   {
-   "id": "g91",
-   "src": "gantt",
-   "type": "event",
-   "grade": "all",
-   "subject": "מועדי ב",
-   "date": "2026-12-27"
-  },
-  {
    "id": "g92",
    "src": "gantt",
    "type": "event",
@@ -889,6 +881,54 @@
    "topics": [
     "שעות 4-1"
    ]
+  },
+  {
+   "id": "ga34f701eba",
+   "src": "gantt",
+   "type": "event",
+   "grade": "ח",
+   "subject": "סדנת מיניות ח- נקודת מפגש",
+   "date": "2027-03-02"
+  },
+  {
+   "id": "gb07b49d69f",
+   "src": "gantt",
+   "type": "event",
+   "grade": "ט",
+   "subject": "סדנת מיניות ט- ביחד",
+   "date": "2027-03-02"
+  },
+  {
+   "id": "g43c03e05c3",
+   "src": "gantt",
+   "type": "event",
+   "grade": "ח",
+   "subject": "סדנת מיניות ח- נקודת מפגש",
+   "date": "2027-03-09"
+  },
+  {
+   "id": "g847fc21cd8",
+   "src": "gantt",
+   "type": "event",
+   "grade": "ט",
+   "subject": "סדנת מיניות ט- ביחד",
+   "date": "2027-03-09"
+  },
+  {
+   "id": "g8a287d2954",
+   "src": "gantt",
+   "type": "event",
+   "grade": "ח",
+   "subject": "סדנת מיניות ח- נקודת מפגש",
+   "date": "2027-03-16"
+  },
+  {
+   "id": "g7b61bd67a9",
+   "src": "gantt",
+   "type": "event",
+   "grade": "ט",
+   "subject": "סדנת מיניות ט- ביחד",
+   "date": "2027-03-16"
   },
   {
    "id": "g100",
