@@ -162,6 +162,7 @@
   .post:hover{box-shadow:0 16px 34px rgba(122,13,51,.10)}
   .sp-art{background:radial-gradient(circle at 30% 25%,#fff 0,transparent 55%),linear-gradient(135deg,var(--pink-light),var(--blush));border-radius:var(--radius);display:grid;place-items:center;min-height:300px}
   .sp-art img{width:46%;max-width:190px;mix-blend-mode:multiply}
+  .sp-body > .sp-art,.sp-body > .sp-img{align-self:start;position:sticky;top:100px;height:340px;min-height:0}
   .sp-img{width:100%;border-radius:var(--radius);object-fit:cover;min-height:300px}
   .post .ph{min-height:160px;border-radius:0;border:0}
   .post-body{padding:18px 20px 22px}
@@ -192,6 +193,39 @@
   .nc-x{display:none;position:absolute;top:8px;inset-inline-end:8px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--wine);font-size:1.1rem;cursor:pointer}
   .nc-tip.modal .nc-x{display:block}
   .nc-tip.modal .nc-tip-body{max-height:50vh}
+  /* ===== צוות ===== */
+  .st-wrap{padding:34px 0 70px}
+  .st-group{margin-bottom:34px}
+  .st-group h2{font-size:1.25rem;color:var(--wine);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+  .st-group h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .st-card{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 6px 18px rgba(122,13,51,.06);border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+  .st-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(122,13,51,.11)}
+  .st-av{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.1rem;color:#fff;background:linear-gradient(135deg,var(--wine),var(--pink));overflow:hidden}
+  .st-av img{width:100%;height:100%;object-fit:cover}
+  .st-card b{display:block;color:var(--ink);font-size:1rem;line-height:1.3}
+  .st-card span{display:block;color:var(--gray);font-size:.86rem;line-height:1.35;margin-top:2px}
+  .st-mini{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-bottom:26px}
+  .st-note{color:var(--gray);font-size:.92rem;margin-top:10px}
+  /* ===== לוח צלצולים ===== */
+  .bl-wrap{padding:34px 0 70px;display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:40px;align-items:start}
+  .bl-list{background:#fff;border-radius:20px;box-shadow:0 8px 26px rgba(122,13,51,.07);border:1px solid var(--line);overflow:hidden}
+  .bl-row{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:14px;padding:13px 20px;border-bottom:1px solid var(--line);transition:background .3s}
+  .bl-row:last-child{border-bottom:0}
+  .bl-num{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:var(--wine);background:var(--blush)}
+  .bl-row b{font-size:1.02rem;color:var(--ink)}
+  .bl-time{font-variant-numeric:tabular-nums;color:var(--gray);font-weight:500;direction:ltr}
+  .bl-row.brk{background:#fffaf4;padding-top:8px;padding-bottom:8px}
+  .bl-row.brk .bl-num{background:none;font-size:1.15rem}
+  .bl-row.brk b{color:var(--pink);font-weight:700;font-size:.95rem}
+  .bl-row.now{background:linear-gradient(90deg,#fff,#ffe9d6)}
+  .bl-row.now .bl-num{background:linear-gradient(135deg,var(--wine),var(--pink));color:#fff}
+  .bl-now{font-size:.75rem;font-weight:700;color:#fff;background:var(--wine);border-radius:99px;padding:1px 8px;margin-inline-start:8px;vertical-align:middle}
+  .bl-side{background:var(--blush);border-radius:20px;padding:24px}
+  .bl-side h3{margin:0 0 8px;color:var(--wine)}
+  .bl-side p{margin:0 0 14px;color:var(--gray)}
+  .bl-live{font-size:1.05rem;color:var(--ink);font-weight:500;margin-bottom:16px;min-height:1.6em}
+  @media (max-width:860px){.bl-wrap{grid-template-columns:1fr}}
   .nc,.nc *,.nc-tip,.nc-tip *,.nc-dim{-webkit-tap-highlight-color:transparent}
   .nc{-webkit-user-select:none;user-select:none}
   .nc-tip img{-webkit-user-drag:none}
@@ -259,7 +293,7 @@
   .siblings .chips a{text-decoration:none;padding:6px 14px;font-size:.92rem}
   .siblings .chips a.on{background:var(--wine);color:#fff}
   .back{margin-top:22px}
-  @media (max-width:960px){.sp-body{grid-template-columns:1fr}}
+  @media (max-width:960px){.sp-body{grid-template-columns:1fr}.sp-body > .sp-art,.sp-body > .sp-img{position:static;height:220px}}
 
 
 
@@ -776,8 +810,9 @@
       <li class="has-sub"><a href="#parents-info">להורים</a>
         <ul class="sub">
           <li><a href="#takanon">תקנון בית הספר</a></li>
+          <li><a href="#procedures">עיקרי הנהלים</a></li>
           <li><a href="#exams">לוח מבחנים ואירועים</a></li>
-          <li><a href="#schedule">לוח שיעורים</a></li>
+          <li><a href="#schedule">לוח צלצולים</a></li>
           <li><a href="#parents-council">הנהגת הורים</a></li>
           <li><a href="#payments">תשלומי הורים</a></li>
           <li><a href="#forms">מידע וטפסים</a></li>
@@ -1112,7 +1147,7 @@
 
     'art-dance':{g:'arts',title:'מחול',intro:'מגמת המחול משלבת טכניקה, יצירה וביטוי אישי דרך התנועה.',items:['שיעורי טכניקה','יצירה וכוריאוגרפיה','הופעות ומופעים'],todo:'להשלמה: תיאור המגמה, צוות ותמונות.'},
     'art-music':{g:'arts',title:'מוזיקה',intro:'לימודי המוזיקה בבית הספר, בשיתוף הקונסרבטוריון, הם מנוף לביטוי יצירתי משותף.',items:['נגינה והרכבים','תיאוריה ויצירה','הופעות ומופעים'],todo:'להשלמה: תיאור המגמה, הרכבים ותמונות.'},
-    'art-theater':{g:'arts',title:'תיאטרון',intro:'במגמת התיאטרון התלמידים מתנסים במשחק, בבימוי וביצירה בימתית.',items:['משחק','בימוי ויצירה','הפקות'],todo:'להשלמה: תיאור המגמה, הפקות ותמונות.'},
+    'art-theater':{g:'arts',title:'תיאטרון',tag:"מסלול שש-שנתי · ז׳–י״ב",desc:"מסלול שש-שנתי מז׳ ועד י״ב: משחק, אימפרוביזציה, בימוי והפקות – עד בגרות מלאה בתיאטרון.",intro:"תיאטרון הוא הרבה מעבר לבמה, תפאורה וטקסט – הוא מרחב חי של גילוי עצמי, אומץ, הקשבה ועבודת צוות, שבו בני נוער לומדים להשמיע את קולם הייחודי ולעמוד בביטחון מול קהל ומול החיים עצמם.\n\nמגמת התיאטרון שלי פועלת כמסלול שש-שנתי צומח ואיכותי, מכיתה ז׳ ועד כיתה י״ב – במטרה להכשיר את התלמידים ולהגיש אותם לבגרות מלאה בתיאטרון ברמה הגבוהה ביותר.\n\nעבור התלמידים הצעירים, המגמה היא קודם כל הזמנה לעולם מרתק של יצירה והיכרות עם הקסם של הבמה ומאחורי הקלעים: הם מתנסים במשחקי אימפרוביזציה סוחפים, תיאטרון תנועה, בימוי, עיצוב תלבושות, איפור ותאורה, יוצאים לצפות בהצגות בתיאטראות המובילים בארץ ומשתתפים בסדנאות אמן. לאורך השנים התלמידים עוברים תהליך מעמיק של פיתוח שחקנים ויוצרים, ולוקחים חלק פעיל בהפקת מופעים והצגות.\n\nהשאיפה שלי היא להעניק לכל תלמיד ותלמידה ארגז כלים אמנותי ואישי שמפתח דמיון, חשיבה ביקורתית, רגישות חברתית ותחושת מסוגלות – ומאפשר להם ליצור, להתפתח ולהוביל על הבמה ומחוצה לה.",items:["אימפרוביזציה ותיאטרון תנועה", "משחק, בימוי ויצירה בימתית", "עיצוב תלבושות, איפור ותאורה", "צפייה בהצגות בתיאטראות המובילים בארץ וסדנאות אמן", "הפקת מופעים והצגות", "הכנה לבגרות מלאה בתיאטרון"],todo:"להשלמה: שם המורה ותמונות מהמגמה."},
     'art-film':{g:'arts',title:'קולנוע',intro:'במגמת הקולנוע התלמידים לומדים לספר סיפור דרך המצלמה, מהתסריט ועד העריכה.',items:['תסריטאות','צילום ובימוי','עריכה והפקה'],todo:'להשלמה: תיאור המגמה וסרטי תלמידים.'},
     'art-media':{g:'arts',title:'תקשורת',intro:'מגמת התקשורת מפתחת חשיבה ביקורתית על מדיה ומלמדת ליצור תוכן.',items:['עיתונות ותוכן','מדיה דיגיטלית','חשיבה ביקורתית'],todo:'להשלמה: תיאור המגמה ותוצרים.'},
     'art-visual':{g:'arts',title:'אמנות',intro:'מגמת האמנות היא מרחב ליצירה חזותית, לחקירה ולפיתוח שפה אמנותית אישית.',items:['רישום וציור','יצירה בחומרים','תערוכות'],todo:'להשלמה: תיאור המגמה ועבודות תלמידים.'},
@@ -1128,22 +1163,22 @@
   const T='התוכן לעמוד זה יתווסף בקרוב.';
   const NODES={
     'about-us':{title:'אודותינו',kind:'index',intro:'הכירו את בית ספר דרכא לאמנויות ולמדעים בטירת כרמל: החזון, ההנהלה, הצוות וכללי בית הספר.'},
-    'about-school':{p:'about-us',title:'אודות וחזון',items:['החזון שלנו: רואים את האדם. מעצבים דרך. יוצרים משמעות.'],intro:'בית ספר דרכא לאמנויות ולמדעים בטירת כרמל הוא בית ספר שש-שנתי ברשת דרכא, מכיתה ז\' ועד י"ב, שמחבר בין עולם היצירה לעולם החקר המדעי.',todo:'להשלמה: היסטוריה, נתונים ותמונות של בית הספר, ונוסח החזון המלא.'},
+    'about-school':{p:'about-us',title:'אודות וחזון',itemsTitle:'החזון ועקרונות היסוד',items:['החזון שלנו: רואים את האדם. מעצבים דרך. יוצרים משמעות.','<b>שותפות ודיאלוג</b> – תלמידים והורים כשותפים מלאים בעשייה החינוכית, בשיח מתמיד של הערכה הדדית ושקיפות.','<b>מוגנות וביטחון אישי</b> – שלומם הפיזי, הרגשי והנפשי של התלמידים והצוות הוא ערך עליון.','<b>כללים ברורים ועקביים</b> – סדר יום מאורגן, רצף פדגוגי ושקט נפשי בסביבת הלמידה.','<b>טיפול חינוכי ומצמיח</b> – כל אירוע הוא הזדמנות ללמידה, לקבלת אחריות ולתיקון, תוך שמירה על כבוד האדם.'],intro:'בית ספר דרכא לאמנויות ולמדעים בטירת כרמל הוא בית ספר שש-שנתי ברשת דרכא, מכיתה ז\' ועד י"ב, שמחבר בין עולם היצירה לעולם החקר המדעי.',todo:'להשלמה: היסטוריה, נתונים ותמונות של בית הספר, ונוסח החזון המלא.'},
     'principal':{p:'about-us',title:'דבר ההנהלה',special:'principal',desc:'דבר מנהל בית הספר ודבר מנהלת חטיבת הנעורים'},
     'vision':{title:'אודות וחזון',href:'about-school'},
-    'staff':{p:'about-us',title:'צוות בית הספר',todo:'להשלמה: בעלי התפקידים והצוות החינוכי.'},
+    'staff':{p:'about-us',title:'צוות בית הספר',special:'staff',desc:'ההנהלה, הרכזים, היועצות ובעלי התפקידים'},
     'spark':{p:'school-life',title:'מקום לכל ניצוץ',special:'spark',desc:'חינוך חברתי ומעורבות'},
     'takanon':{p:'parents-info',title:'תקנון בית הספר',special:'takanon',desc:'חוברת התקנון לשנת תשפ"ז'},
-    'schedule':{p:'parents-info',title:'לוח שיעורים',todo:'להשלמה: מערכת השעות וזמני הצלצולים.'},
+    'schedule':{p:'parents-info',title:'לוח צלצולים',special:'bells',desc:'זמני השיעורים וההפסקות, ימים א׳–ו׳'},
 
     'middle-school':{title:'חטיבת הנעורים',kind:'index',links:['principal'],tag:"שכבות ז'–ט'",intro:'קליטה רכה מבית הספר היסודי, הקניית מיומנויות ניהול עצמי, פיתוח עצמאות בלמידה וביסוס תחושת מסוגלות.'},
-    'grade-7':{p:'middle-school',title:"שכבת ז'",todo:"להשלמה: מידע על שכבת ז', רכזת השכבה ופעילויות."},
-    'grade-8':{p:'middle-school',title:"שכבת ח'",todo:"להשלמה: מידע על שכבת ח', רכזת השכבה ופעילויות."},
-    'grade-9':{p:'middle-school',title:"שכבת ט'",todo:"להשלמה: מידע על שכבת ט', רכז השכבה ופעילויות."},
+    'grade-7':{p:'middle-school',title:"שכבת ז'",todo:"להשלמה: מידע על שכבת ז', רכזת השכבה ופעילויות.",team:[["גרנית יהושע", "רכזת השכבה"], ["מורן יונה כהן", "יועצת השכבה"]]},
+    'grade-8':{p:'middle-school',title:"שכבת ח'",todo:"להשלמה: מידע על שכבת ח', רכזת השכבה ופעילויות.",team:[["נוי הובר דור", "רכזת השכבה"], ["מורן יונה כהן", "יועצת השכבה"]]},
+    'grade-9':{p:'middle-school',title:"שכבת ט'",todo:"להשלמה: מידע על שכבת ט', רכז השכבה ופעילויות.",team:[["אבי ויינברג", "רכז השכבה"], ["ענבר כפיר יפה", "יועצת השכבה"]]},
     'subjects':{p:'middle-school',title:'מקצועות הלימוד',kind:'index',todo:'להשלמה: רשימת מקצועות הלימוד בחטיבת הנעורים. כל מקצוע יקבל עמוד משלו.'},
 
     'high-school':{title:'חטיבה עליונה',kind:'index',tag:"שכבות י'–י\"ב",intro:'התמקצעות במגמות הלימוד, פיתוח תפקודי לומד בוגר, לקיחת אחריות אישית והיערכות לבחינות הבגרות.'},
-    'grade-10':{p:'high-school',title:"שכבת י'",todo:"להשלמה: מידע על שכבת י', רכז השכבה ופעילויות."},
+    'grade-10':{p:'high-school',title:"שכבת י'",todo:"להשלמה: מידע על שכבת י', רכז השכבה ופעילויות.",team:[["גיל וינטר", "רכז השכבה"], ["חן שחבר", "יועצת השכבה"]]},
     'majors':{p:'high-school',title:'מגמות הלימוד',kind:'index',intro:'עשר מגמות באמנויות ובמדעים. בחרו מגמה כדי לקרוא עליה.'},
     'bagrut':{p:'high-school',title:'בגרויות',todo:'להשלמה: מידע על בחינות הבגרות, לוח מבחנים ונהלים.'},
 
@@ -1153,10 +1188,11 @@
     'journey':{title:'המסע הפדגוגי השש-שנתי',href:'grades'},
 
     'school-life':{title:'חיי בית הספר',kind:'index',order:['social','spark','news-page'],intro:'מעורבות חברתית, מנהיגות, פעילויות ואירועים – כל מה שקורה בבית הספר מעבר לכיתה.'},
-    'social':{p:'school-life',title:'מעורבות חברתית',todo:'להשלמה: תוכנית המעורבות החברתית של בית הספר.'},
+    'social':{p:'school-life',title:'מעורבות חברתית',todo:'להשלמה: תוכנית המעורבות החברתית של בית הספר.',team:[["שיר קליין", "מובילת מועצת התלמידים והמעורבות החברתית"], ["ליאור מרום", "רכזת חינוך חברתי-ערכי, חטיבת הנעורים"], ["אורנית שפיר", "רכזת חינוך חברתי-ערכי, התיכון"]]},
     'news-page':{p:'school-life',title:'חדשות ועדכונים',special:'news',desc:'חדשות, אירועים ועדכונים מבית הספר'},
 
-    'parents-info':{title:'להורים',kind:'index',order:['takanon','exams','schedule','parents-council','payments','forms'],intro:'כל המידע והטפסים במקום אחד.'},
+    'parents-info':{title:'להורים',kind:'index',order:['takanon','procedures','exams','schedule','parents-council','payments','forms'],intro:'כל המידע והטפסים במקום אחד.'},
+    'procedures':{"p": "parents-info", "title": "עיקרי הנהלים", "itemsTitle": "הנהלים בקצרה", "desc": "קשר עם בית הספר, נוכחות ושחרורים, טלפונים ניידים ותלבושת", "intro": "הנהלים המרכזיים שחשוב להורים ולתלמידים להכיר, בקצרה. הנוסח המלא והמחייב מופיע ב<a href=\"#takanon\">תקנון בית הספר</a>.", "items": ["<b>קשר עם בית הספר</b> – כל הפניות למורים, למחנכים, ליועצות ולבעלי התפקידים מתבצעות דרך מערכת המשו\"ב. מענה יינתן תוך 24 שעות בימים א׳–ה׳, בין 08:00 ל-19:00.", "<b>פניות דחופות</b> – במקרים דחופים בלבד (בריאות או בטיחות) פונים ישירות למחנך/ת הכיתה.", "<b>פגישות</b> – בתיאום מראש בשעות הקבלה של המורים. כניסת הורים לבית הספר בתיאום מראש.", "<b>איחורים</b> – כניסה לשיעור בחלוף 10 דקות ומעלה נרשמת כחיסור.", "<b>שחרור במהלך היום</b> – רק באישור חתום של המחנכת, רכזת השכבה או היועצת, ולאחר שיחת טלפון עם ההורים. לא משחררים על סמך הודעת טקסט או וואטסאפ.", "<b>חטיבת הנעורים</b> – תלמידי ז׳–ט׳ לא ישוחררו לפני 11:40, אלא בליווי הורה או מבוגר מטעמו משער בית הספר.", "<b>שחרור מתוכנן</b> – יש לעדכן את המחנכת במשו\"ב עד 08:20 בבוקר אותו יום.", "<b>בית ספר ללא טלפונים</b> – החל מ-15.12.2026 הטלפונים והשעונים החכמים מופקדים בארונית הכיתתית הנעולה. בחטיבת הנעורים – לכל אורך היום; בתיכון – בזמן השיעורים בלבד.", "<b>קשר בשעת חירום</b> – בכל צורך דחוף במהלך היום אפשר לפנות למזכירות בית הספר.", "<b>תלבושת אחידה</b> – חולצה חלקה עם סמל בית הספר, בחטיבת הנעורים ובתיכון.", "<b>נסיעות לחו\"ל</b> – בית הספר אינו מוסמך לאשר נסיעות בזמן הלימודים, והן נחשבות להיעדרות בלתי מוצדקת."]},
     'parents-council':{p:'parents-info',title:'הנהגת הורים',todo:'להשלמה: נציגי ההורים ודרכי ההתקשרות.'},
     'payments':{p:'parents-info',title:'תשלומי הורים',todo:'להשלמה: פירוט התשלומים וקישור למערכת התשלום.'},
     'forms':{p:'parents-info',title:'מידע וטפסים',todo:'להשלמה: אישורים, טפסים להורדה ולוח חופשות.'},
@@ -1201,8 +1237,9 @@
     sub.innerHTML=head(id)+`
       <div class="container sp-body">
         <div>
-          <p class="lead">${p.intro||T}</p>
-          ${p.items?`<h2>מה תמצאו כאן</h2><ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>`:''}
+          ${(p.intro||T).split(/\n\s*\n/).map((x,i)=>`<p${i?'':' class="lead"'}>${x}</p>`).join('')}
+          ${p.team?`<h2>הצוות</h2><div class="st-grid st-mini">${p.team.map(([n,r])=>staffCard(n,r)).join('')}</div>`:''}
+          ${p.items?`<h2>${p.itemsTitle||'מה תמצאו כאן'}</h2><ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>`:''}
           ${p.todo&&DRAFT?`<div class="todo">${p.todo}</div>`:''}
           ${backTo(id)}
         </div>
@@ -1264,13 +1301,13 @@
   }
 
   function renderTakanon(){
-    const N=11, pdf='takanon-tashpaz.pdf', name='תקנון בית ספר דרכא לאמנויות ולמדעים - תשפז.pdf';
+    const N=13, V='?v=2', pdf='takanon-tashpaz.pdf?v=2', name='תקנון בית ספר דרכא לאמנויות ולמדעים - תשפז.pdf';
     const pages=Array.from({length:N},(_,i)=>{const n=String(i+1).padStart(2,'0');
-      return `<figure class="tk-page"><img src="p${n}.jpg" loading="${i<2?'eager':'lazy'}" width="1105" height="1430" alt="תקנון בית הספר – עמוד ${i+1} מתוך ${N}"></figure>`}).join('');
+      return `<figure class="tk-page"><img src="p${n}.jpg${V}" loading="${i<2?'eager':'lazy'}" width="1105" height="1430" alt="תקנון בית הספר – עמוד ${i+1} מתוך ${N}"></figure>`}).join('');
     sub.innerHTML=`
       <div class="sp-head"><div class="container">
         <div class="crumbs"><a href="#top">דף הבית</a> › <a href="#parents-info">להורים</a> › תקנון בית הספר</div>
-        <h1>תקנון בית הספר</h1><span class="chip">חוברת תקנון, אורחות חיים ומעטפת קליטה · תשפ"ז</span>
+        <h1>תקנון בית הספר</h1><span class="chip">חוברת תקנון ואורחות חיים לתלמידים ולהורים · תשפ"ז</span>
       </div></div>
       <div class="container tk-wrap">
         <div class="tk-bar">
@@ -1495,6 +1532,46 @@
 
 
   // ===== דבר ההנהלה =====
+  // ===== צוות בית הספר (מתוך חוברת התקנון תשפ"ז). להוספת תמונה: img:'שם-קובץ.jpg' =====
+  const STAFF=[
+    ['הנהלת בית הספר',[['רן סבג','מנהל בית הספר השש-שנתי ומנהל התיכון','ran-sabag.jpg'],['כוכי סולימרסקי','מנהלת חטיבת הנעורים','kochi-sulimarsky.jpg'],['אשרת לוי','סגנית מנהלת ואחראית מערכת']]],
+    ['פדגוגיה וחינוך חברתי',[['אתי אוחיון','רכזת פדגוגית'],['ליאור מרום','רכזת חינוך חברתי-ערכי, חטיבת הנעורים'],['אורנית שפיר','רכזת חינוך חברתי-ערכי, התיכון'],['שיר קליין','מובילת מועצת התלמידים והמעורבות החברתית']]],
+    ['רכזי השכבות',[['גרנית יהושע',"רכזת שכבת ז'"],['נוי הובר דור',"רכזת שכבת ח'"],['אבי ויינברג',"רכז שכבת ט'"],['גיל וינטר',"רכז שכבת י'"]]],
+    ['ייעוץ חינוכי',[['מורן יונה כהן',"יועצת חינוכית, שכבות ז'–ח'"],['ענבר כפיר יפה',"יועצת חינוכית, שכבת ט'"],['חן שחבר',"יועצת חינוכית, שכבת י'"]]],
+    ['חינוך מיוחד, הכלה ותמיכה',[['דינה קורן','רכזת חינוך מיוחד, הכלה והשתלבות'],['גילי אסף','רכזת הכיתות התקשורתיות'],['רונית נס אביב','מורת תמיכה ללקויי למידה (מת"לית)']]],
+    ['תחומים ומנהלה',[['מיטל ריבקין','מובילת תחום תקשוב, תקשורת ודיגיטל'],['יובל בר','רכז טיולים ושל"ח'],['הודיה לוי','רכזת ביטחון ובטיחות'],["ג'ואנה ישראל",'מזכירת בית הספר'],['נופר אשכנזי','מנהלנית בית הספר']]]
+  ];
+  const STAFF_IMG={}; STAFF.forEach(([,l])=>l.forEach(([n,,img])=>{if(img)STAFF_IMG[n]=img}));
+  function staffCard(name,role){
+    const img=STAFF_IMG[name], ini=name.split(' ').slice(0,2).map(w=>w[0]).join('');
+    return `<div class="st-card"><div class="st-av">${img?`<img src="${img}" alt="${name}" loading="lazy">`:ini}</div><div><b>${name}</b><span>${role}</span></div></div>`;
+  }
+  function renderStaff(){
+    sub.innerHTML=head('staff')+`<div class="container st-wrap">
+      ${STAFF.map(([g,l])=>`<div class="st-group"><h2>${g}</h2><div class="st-grid">${l.map(([n,r])=>staffCard(n,r)).join('')}</div></div>`).join('')}
+      <p class="st-note">לפניות לאנשי הצוות – דרך מערכת המשו"ב. מענה יינתן תוך 24 שעות בימים א׳–ה׳.</p>
+      ${backTo('staff')}</div>`+siblings('staff');
+  }
+  // ===== לוח צלצולים (ימים א׳–ו׳) =====
+  const BELLS=[['1','שיעור 1','08:20','09:05'],['2','שיעור 2','09:05','09:50'],['b','הפסקה','09:50','10:10'],['3','שיעור 3','10:10','10:55'],['4','שיעור 4','10:55','11:40'],['b','הפסקה','11:40','11:55'],['5','שיעור 5','11:55','12:40'],['6','שיעור 6','12:40','13:25'],['b','הפסקה','13:25','13:30'],['7','שיעור 7','13:30','14:10'],['8','שיעור 8','14:10','14:50'],['b','הפסקה','14:50','14:55'],['9','שיעור 9','14:55','15:35']];
+  let bellTimer=null;
+  function renderBells(){
+    sub.innerHTML=head('schedule')+`<div class="container"><div class="bl-wrap">
+      <div class="bl-list">${BELLS.map(([k,l,a,b],i)=>`<div class="bl-row${k==='b'?' brk':''}" data-i="${i}"><span class="bl-num">${k==='b'?'☕':k}</span><b>${l}</b><span class="bl-time">${a}–${b}</span></div>`).join('')}</div>
+      <aside class="bl-side"><h3>לוח צלצולים</h3><p>ימים א׳–ו׳ · שנת הלימודים תשפ"ז</p><div class="bl-live" id="blLive"></div>
+        <a class="btn btn-ghost" href="bell-schedule.pdf" download="לוח צלצולים תשפז.pdf">⬇ הורדת הלוח (PDF)</a></aside>
+    </div>${backTo('schedule')}</div>`+siblings('schedule');
+    const tick=()=>{ const el=document.getElementById('blLive'); if(!el){clearInterval(bellTimer);return}
+      const d=new Date(), m=d.getHours()*60+d.getMinutes(), mm=t=>{const[h,x]=t.split(':');return h*60+ +x};
+      document.querySelectorAll('.bl-row').forEach(r=>{r.classList.remove('now');const t=r.querySelector('.bl-now');if(t)t.remove()});
+      if(d.getDay()===6){el.textContent='היום שבת – אין לימודים.';return}
+      const i=BELLS.findIndex(([,,a,b])=>m>=mm(a)&&m<mm(b));
+      if(i<0){el.textContent=m<mm('08:20')?'יום הלימודים מתחיל ב-08:20.':'יום הלימודים הסתיים.';return}
+      const row=document.querySelector(`.bl-row[data-i="${i}"]`); row.classList.add('now'); row.querySelector('b').insertAdjacentHTML('beforeend','<span class="bl-now">עכשיו</span>');
+      const left=mm(BELLS[i][3])-m; el.innerHTML=`עכשיו: <b>${BELLS[i][1]}</b> · ${left===1?'דקה אחרונה':`עוד ${left} דקות`}`;
+    };
+    clearInterval(bellTimer); tick(); bellTimer=setInterval(tick,30000);
+  }
   function renderPrincipal(){
     const P=t=>t.split('\n\n').map(x=>`<p>${x}</p>`).join('');
     const ran=`<p class="ld-hello">קהילה יקרה – תלמידים, הורים וצוות חינוכי,</p>`+P(`בית הספר נמצא בעיצומו של תהליך צמיחה מרגש. כבית ספר צומח, ניתנת לנו הזכות והאחריות לבנות יחד תרבות חינוכית עמוקה, מעצימה ומותאמת לאתגרי השעה.
@@ -1541,7 +1618,7 @@
     if(n){
       if(n.special!=='contact') restoreContact();
       const sp=n.special;
-      sp==='statement'?renderStatement():sp==='spark'?renderSpark():sp==='takanon'?renderTakanon():sp==='contact'?renderContact():sp==='principal'?renderPrincipal():sp==='exams'?renderExams(id):sp==='news'?renderNews():n.kind==='index'?renderIndex(id):renderPage(id);
+      sp==='statement'?renderStatement():sp==='spark'?renderSpark():sp==='takanon'?renderTakanon():sp==='contact'?renderContact():sp==='principal'?renderPrincipal():sp==='exams'?renderExams(id):sp==='news'?renderNews():sp==='bells'?renderBells():sp==='staff'?renderStaff():n.kind==='index'?renderIndex(id):renderPage(id);
       if(sp!=='spark'&&sp!=='takanon'&&sp!=='statement') document.title=n.title+' | דרכא לאמנויות ולמדעים טירת כרמל';
       home.hidden=true; sub.hidden=false; if(!keep) window.scrollTo(0,0);
     }else{
