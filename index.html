@@ -1436,7 +1436,8 @@
     const tip=document.createElement('div'); tip.className='nc-tip'; tip.setAttribute('role','tooltip');
     const dim=document.createElement('div'); dim.className='nc-dim';
     document.body.append(dim,tip);
-    let cur=null, t=null;
+    let cur=null, t=null, watch=0, mx=null, my=null;
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY},{passive:true,capture:true});
     const fill=n=>{const full=nEsc((n.text||'').trim()).replace(/\n/g,'<br>');
       tip.innerHTML=`<button class="nc-x" type="button" aria-label="סגירה">✕</button><div class="tip-head"><b>${nEsc(n.title)}</b><span>📅 ${nDate(n.start)}${n.tag?' · '+nEsc(n.tag):''}</span></div>
         ${n.img?`<img src="${nEsc(n.img)}" alt="">`:''}<div class="nc-tip-body">${full?`<p>${full}</p>`:''}${n.link?`<a class="nc-link" href="${nEsc(n.link)}" target="_blank" rel="noopener">${nEsc(n.linkText||'לפרטים נוספים')} ←</a>`:''}</div>`;};
@@ -1450,8 +1451,14 @@
     const show=(c,modal)=>{ clearTimeout(t); const n=NBY[c.dataset.n]; if(!n) return; document.querySelectorAll('.nc.on').forEach(x=>x.classList.remove('on'));
       cur=c; c.classList.add('on'); fill(n); tip.classList.remove('modal'); tip.style.width='';
       if(modal||place()===false){ tip.classList.add('modal'); tip.style.left=Math.max(10,(innerWidth-tip.offsetWidth)/2)+'px'; tip.style.top=Math.max(10,(innerHeight-tip.offsetHeight)/2)+'px'; dim.classList.add('show'); }
-      requestAnimationFrame(()=>tip.classList.add('show')); };
-    const hide=()=>{ tip.classList.remove('show'); dim.classList.remove('show'); if(cur) cur.classList.remove('on'); cur=null; };
+      requestAnimationFrame(()=>{ if(cur===c) tip.classList.add('show'); });
+      if(!tip.classList.contains('modal')){ const y0=c.getBoundingClientRect().top; cancelAnimationFrame(watch);
+        const loop=()=>{ if(cur!==c) return; const r=c.getBoundingClientRect(), tr=tip.getBoundingClientRect();
+          const inside=(x,y,b)=>x>=b.left-2&&x<=b.right+2&&y>=b.top-2&&y<=b.bottom+2;
+          if(Math.abs(r.top-y0)>2||(mx!=null&&!inside(mx,my,r)&&!inside(mx,my,tr))) return hide();
+          watch=requestAnimationFrame(loop); };
+        watch=requestAnimationFrame(loop); } };
+    const hide=()=>{ cancelAnimationFrame(watch); if(cur&&cur.contains(document.activeElement)) document.activeElement.blur(); tip.classList.remove('show'); dim.classList.remove('show'); if(cur) cur.classList.remove('on'); cur=null; };
     const later=()=>{ clearTimeout(t); hide(); };
     const hover=matchMedia('(hover:hover)');
     document.addEventListener('mouseover',e=>{ if(!hover.matches) return; const c=e.target.closest('.nc.has'); if(c&&c!==cur) show(c); else if(c||e.target.closest('.nc-tip')) clearTimeout(t); });
