@@ -54,6 +54,13 @@
   .filter{display:flex;gap:6px;flex-wrap:wrap}
   .filter button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;cursor:pointer}
   .filter button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .nw{border:1px solid var(--line);border-inline-start:5px solid var(--st,#ccc);border-radius:14px;padding:14px;margin-bottom:12px;background:#fff}
+  .nw-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .nw-top b{font-size:1.05rem}
+  .st{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:2px 10px;margin-inline-start:8px;vertical-align:middle;color:#fff;background:var(--st)}
+  .nw-img{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .nw-img img{width:120px;height:75px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+  .nw .full{grid-column:1/-1}
   [hidden]{display:none!important}
 </style>
 </head>
@@ -96,6 +103,7 @@
   <div id="app" hidden>
     <div class="tabs" role="tablist">
       <button type="button" role="tab" aria-selected="true" data-tab="exams">לוח מבחנים ואירועים</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="news">חדשות</button>
       <button type="button" role="tab" aria-selected="false" data-tab="content">תכני האתר</button>
     </div>
 
@@ -123,6 +131,19 @@
         <div class="filter" id="kindFilter" style="margin:0 0 14px"></div>
         <div id="examList"></div>
         <div id="autoMsg"></div>
+      </section>
+    </div>
+
+    <!-- ===== חדשות ===== -->
+    <div id="tab-news" hidden>
+      <section class="box">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <h2 style="margin:0">חדשות ועדכונים</h2>
+          <button class="btn alt sm" type="button" id="addNews">+ ידיעה חדשה</button>
+        </div>
+        <p class="muted">לכל ידיעה קובעים מתי היא תופיע באתר ומתי היא תרד. אפשר להכין ידיעה מראש: היא תופיע לבד בזמן שנקבע. אם לא ממלאים "עד", הידיעה נשארת באתר עד שמוחקים אותה. בדף הבית מוצגות 3 הידיעות האחרונות, וכל השאר בעמוד "חדשות ועדכונים".</p>
+        <div class="filter" id="newsFilter" style="margin:10px 0 14px"></div>
+        <div id="newsList"></div>
       </section>
     </div>
 
@@ -192,10 +213,13 @@
     const d=await gh(`contents/${path}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     files[path]={sha:d.content.sha,data:JSON.parse(JSON.stringify(data))};
   }
+  async function saveRaw(path,b64,m){
+    await gh(`contents/${path}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m,content:b64,branch:cfg.branch})});
+  }
   const msg=(el,type,text)=>{$(el).innerHTML=text?`<div class="msg ${type}">${text}</div>`:''};
   const errText=e=>e.status===401?'הקוד לא תקין או שפג תוקפו.':e.status===403?'לקוד אין הרשאה לשנות את המאגר. ודאו שנתתם הרשאת Contents: Read and write.':e.status===404?'המאגר לא נמצא. בדקו את שם המשתמש ואת שם המאגר, ושהקוד מורשה למאגר הזה.':e.status===409||e.status===422?'הקובץ השתנה בינתיים במקום אחר. רעננו את הדף ונסו שוב.':'שגיאה: '+esc(e.message);
 
-  let EX=null, CT=null, dirty={exams:false,content:false};
+  let EX=null, CT=null, NW=null, dirty={exams:false,content:false,news:false}; const pendingImgs={};
   async function connect(){
     ['owner','repo','branch','token'].forEach(k=>cfg[k]=$(k).value.replace(/[^\x21-\x7E]/g,''));
     ['owner','repo','branch','token'].forEach(k=>$(k).value=cfg[k]);
@@ -207,6 +231,7 @@
       EX=await load('exams.json',{settings:{fridayIsSchoolDay:false,blocked:[]},exams:[]});
       EX.settings=EX.settings||{blocked:[]}; EX.settings.blocked=EX.settings.blocked||[]; EX.exams=EX.exams||[];
       CT=await load('content.json',{pages:{}}); CT.pages=CT.pages||{};
+      NW=await load('news.json',{items:[]}); NW.items=NW.items||[];
       ['owner','repo','branch','token'].forEach(k=>store.set('ga-'+k,cfg[k]));
       msg('connectMsg','ok',`מחובר למאגר <b dir="ltr">${esc(cfg.owner)}/${esc(cfg.repo)}</b>.`);
       $('app').hidden=false; $('pubBar').hidden=false; renderAll();
@@ -228,10 +253,10 @@
   // ---------- tabs ----------
   document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
     document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
-    $('tab-exams').hidden=b.dataset.tab!=='exams'; $('tab-content').hidden=b.dataset.tab!=='content';
+    ['exams','news','content'].forEach(t=>$('tab-'+t).hidden=b.dataset.tab!==t);
   });
-  const markDirty=k=>{dirty[k]=true;const parts=[];if(dirty.exams)parts.push('לוח המבחנים והאירועים');if(dirty.content)parts.push('תכני האתר');$('dirtyMsg').textContent=parts.length?'יש שינויים שלא פורסמו: '+parts.join(' ו'):'אין שינויים שלא פורסמו.'};
-  addEventListener('beforeunload',e=>{if(dirty.exams||dirty.content){e.preventDefault();e.returnValue=''}});
+  const markDirty=k=>{dirty[k]=true;const parts=[];if(dirty.exams)parts.push('לוח המבחנים והאירועים');if(dirty.news)parts.push('החדשות');if(dirty.content)parts.push('תכני האתר');$('dirtyMsg').textContent=parts.length?'יש שינויים שלא פורסמו: '+parts.join(' ו'):'אין שינויים שלא פורסמו.'};
+  addEventListener('beforeunload',e=>{if(dirty.exams||dirty.content||dirty.news){e.preventDefault();e.returnValue=''}});
 
   // ---------- exams ----------
   const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -384,17 +409,73 @@
   function renderContentOptions(){[...$('pageSel').options].forEach(o=>{const n=NODES.find(x=>x.id===o.value);o.textContent=(n.parent?n.parent+' › ':'')+n.title+(CT.pages[n.id]?' ✎':'')})}
   $('resetPage').onclick=()=>{delete CT.pages[curPage];markDirty('content');fillPage()};
 
-  function renderAll(){renderBlocked();renderFilter();renderExams();renderContent()}
+  function renderAll(){renderBlocked();renderFilter();renderExams();renderNewsAdmin();renderContent()}
+
+  // ---------- news ----------
+  const toLocal=iso=>{if(!iso)return'';const d=new Date(iso);const z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`};
+  const fromLocal=v=>v?new Date(v).toISOString():'';
+  const nStatus=n=>{const t=Date.now();if(n.end&&Date.parse(n.end)<=t)return['ירדה מהאתר','#8a8a8f','past'];if(n.start&&Date.parse(n.start)>t)return['מתוזמנת','#e8961a','future'];return['מוצגת עכשיו','#1f8a4c','live']};
+  const fmt=iso=>iso?new Date(iso).toLocaleString('he-IL',{day:'numeric',month:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+  const TAGS=['כללי','חטיבת הנעורים','חטיבה עליונה','אמנויות','מדעים','להורים','אירועים','הישגים'];
+  let nFilter='active';
+  function renderNewsAdmin(){
+    $('newsFilter').innerHTML=[['active','מוצגות ומתוזמנות'],['past','ירדו מהאתר'],['all','הכול']].map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===nFilter}">${l}</button>`).join('');
+    $('newsFilter').querySelectorAll('button').forEach(b=>b.onclick=()=>{nFilter=b.dataset.k;renderNewsAdmin()});
+    const list=NW.items.map((n,i)=>({n,i})).filter(({n})=>nFilter==='all'||(nFilter==='past')===(nStatus(n)[2]==='past'))
+      .sort((a,b)=>(b.n.start||'9').localeCompare(a.n.start||'9'));
+    $('newsList').innerHTML=list.length?list.map(({n,i})=>{const [sl,sc]=nStatus(n);const img=pendingImgs[n.img]?pendingImgs[n.img].url:n.img;return `<div class="nw" data-i="${i}" style="--st:${sc}">
+      <div class="nw-top"><b>${esc(n.title)||'ידיעה חדשה'}<span class="st">${sl}</span></b>
+        <div class="row"><button class="btn danger sm" type="button" data-del>מחיקה</button></div></div>
+      <div class="grid g2">
+        <div class="full"><label>כותרת</label><input data-k="title" value="${esc(n.title)}" placeholder="למשל: תערוכת סוף שנה של מגמת האמנות"></div>
+        <div><label>נושא (מופיע מעל הכותרת)</label><input data-k="tag" list="tagList" value="${esc(n.tag)}"></div>
+        <div></div>
+        <div><label>מתי תופיע באתר</label><input type="datetime-local" data-t="start" value="${toLocal(n.start)}"></div>
+        <div><label>מתי תרד מהאתר (אפשר להשאיר ריק)</label><input type="datetime-local" data-t="end" value="${toLocal(n.end)}"></div>
+        <div class="full"><label>תוכן הידיעה</label><textarea data-k="text" style="min-height:110px">${esc(n.text)}</textarea></div>
+        <div><label>קישור (לא חובה)</label><input data-k="link" dir="ltr" value="${esc(n.link)}" placeholder="https://"></div>
+        <div><label>טקסט הקישור</label><input data-k="linkText" value="${esc(n.linkText)}" placeholder="לפרטים נוספים"></div>
+        <div class="full"><label>תמונה (לא חובה)</label><div class="nw-img">${img?`<img src="${esc(img)}" alt="">`:''}<input type="file" accept="image/*" data-img style="width:auto">${img?'<button class="btn alt sm" type="button" data-noimg>הסרת התמונה</button>':''}</div></div>
+      </div>
+      ${n.end&&n.start&&Date.parse(n.end)<=Date.parse(n.start)?'<div class="warn" style="color:var(--bad);font-weight:500;margin-top:8px">זמן הירידה מוקדם מזמן ההופעה – הידיעה לא תוצג.</div>':`<div class="muted" style="margin-top:8px">${n.start?'מופיעה מ-'+fmt(n.start):''}${n.end?' · יורדת ב-'+fmt(n.end):' · ללא תאריך ירידה'}</div>`}
+    </div>`}).join(''):'<p class="muted">אין ידיעות להצגה.</p>';
+    if(!$('tagList')){const dl=document.createElement('datalist');dl.id='tagList';dl.innerHTML=TAGS.map(t=>`<option value="${t}">`).join('');document.body.appendChild(dl)}
+    $('newsList').querySelectorAll('.nw').forEach(card=>{
+      const n=NW.items[+card.dataset.i];
+      card.querySelectorAll('[data-k]').forEach(inp=>inp.oninput=()=>{n[inp.dataset.k]=inp.value;markDirty('news');if(inp.dataset.k==='title')card.querySelector('.nw-top b').firstChild.textContent=inp.value||'ידיעה חדשה'});
+      card.querySelectorAll('[data-t]').forEach(inp=>inp.onchange=()=>{n[inp.dataset.t]=fromLocal(inp.value);markDirty('news');renderNewsAdmin()});
+      card.querySelector('[data-del]').onclick=()=>{if(!confirm('למחוק את הידיעה?'))return;NW.items.splice(+card.dataset.i,1);markDirty('news');renderNewsAdmin()};
+      const noimg=card.querySelector('[data-noimg]'); if(noimg) noimg.onclick=()=>{delete pendingImgs[n.img];n.img='';markDirty('news');renderNewsAdmin()};
+      card.querySelector('[data-img]').onchange=async e=>{
+        const f=e.target.files[0]; if(!f) return;
+        try{
+          const bmp=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(f)});
+          const sc=Math.min(1,1400/bmp.naturalWidth), c=document.createElement('canvas');
+          c.width=Math.round(bmp.naturalWidth*sc); c.height=Math.round(bmp.naturalHeight*sc);
+          c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+          const url=c.toDataURL('image/jpeg',.82), path='news-'+Date.now().toString(36)+'.jpg';
+          if(n.img&&pendingImgs[n.img]) delete pendingImgs[n.img];
+          pendingImgs[path]={url,b64:url.split(',')[1]}; n.img=path; markDirty('news'); renderNewsAdmin();
+        }catch(_){alert('לא הצלחתי לקרוא את התמונה. נסו קובץ JPG או PNG.')}
+      };
+    });
+  }
+  $('addNews').onclick=()=>{nFilter='active';NW.items.push({id:'n'+Date.now().toString(36),title:'',tag:'כללי',text:'',start:new Date().toISOString(),end:''});markDirty('news');renderNewsAdmin();
+    const c=$('newsList').querySelector('.nw:first-child input[data-k="title"]'); if(c) c.focus()};
 
   // ---------- publish ----------
   $('pubBtn').onclick=async()=>{
-    if(!dirty.exams&&!dirty.content){$('dirtyMsg').textContent='אין מה לפרסם – לא בוצעו שינויים.';return}
+    if(!dirty.exams&&!dirty.content&&!dirty.news){$('dirtyMsg').textContent='אין מה לפרסם – לא בוצעו שינויים.';return}
     const bad=EX.exams.filter(e=>conflicts(e).length);
     if(bad.length&&!window.confirm(`יש ${bad.length} מבחנים עם התנגשות (מסומנים באדום). לפרסם בכל זאת?`)) return;
     $('pubBtn').disabled=true; $('dirtyMsg').textContent='מפרסם…';
     try{
       if(dirty.exams){ const out=JSON.parse(JSON.stringify(EX)); out.exams.forEach(e=>{if(e.date){delete e.winFrom;delete e.winTo} Object.keys(e).forEach(k=>{if(e[k]===''||(Array.isArray(e[k])&&!e[k].length))delete e[k]}); if(!e.type) e.type='exam';}); out.exams.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
         await save('exams.json',out,'עדכון לוח מבחנים ואירועים'); dirty.exams=false; autoIds.clear(); renderExams(); }
+      if(dirty.news){
+        for(const [path,im] of Object.entries(pendingImgs)){ if(NW.items.some(n=>n.img===path)) await saveRaw(path,im.b64,'תמונה לחדשות'); delete pendingImgs[path]; }
+        const out={items:NW.items.filter(n=>n.title&&n.title.trim()).map(n=>{const o={};Object.keys(n).forEach(k=>{if(n[k]!==''&&n[k]!=null)o[k]=n[k]});return o})};
+        await save('news.json',out,'עדכון חדשות'); dirty.news=false; renderNewsAdmin(); }
       if(dirty.content){ await save('content.json',CT,'עדכון תכני האתר'); dirty.content=false; }
       $('dirtyMsg').innerHTML='<b style="color:var(--ok)">✓ פורסם!</b> השינויים יופיעו באתר תוך דקה עד כמה דקות.';
     }catch(e){ $('dirtyMsg').innerHTML=`<b style="color:var(--bad)">${e instanceof TypeError?'אין חיבור ל-GitHub כרגע. בדקו את החיבור לאינטרנט או חוסם פרסומות, ונסו שוב. השינויים לא נמחקו.':errText(e)}</b>`; }

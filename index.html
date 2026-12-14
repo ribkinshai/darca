@@ -160,11 +160,24 @@
   .news{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
   .post{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:.2s}
   .post:hover{box-shadow:0 16px 34px rgba(122,13,51,.10)}
+  .sp-art{background:radial-gradient(circle at 30% 25%,#fff 0,transparent 55%),linear-gradient(135deg,var(--pink-light),var(--blush));border-radius:var(--radius);display:grid;place-items:center;min-height:300px}
+  .sp-art img{width:46%;max-width:190px;mix-blend-mode:multiply}
+  .sp-img{width:100%;border-radius:var(--radius);object-fit:cover;min-height:300px}
   .post .ph{min-height:160px;border-radius:0;border:0}
   .post-body{padding:18px 20px 22px}
   .meta{display:flex;justify-content:space-between;font-size:.85rem;color:var(--gray);margin-bottom:6px}
   .tag{color:var(--wine);font-weight:700}
   .post h3{margin:0;font-size:1.1rem;line-height:1.4}
+  .post-img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+  .post .sp-art{min-height:0;aspect-ratio:16/10;border-radius:0}
+  .post .sp-art img{width:34%}
+  .post-text{color:var(--gray);margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .post.open .post-text{display:block}
+  .post-more{align-self:flex-start;font:inherit;font-weight:700;color:var(--wine);background:none;border:0;padding:0;margin-top:8px;cursor:pointer;text-decoration:underline}
+  .post-link{display:inline-block;margin-top:10px;color:var(--wine);font-weight:700}
+  .post-body{flex:1;display:flex;flex-direction:column}
+  .news-all{text-align:center;margin-top:26px}
+  .news-empty{color:var(--gray);padding:30px 0}
 
   .contact{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
   .info-list{list-style:none;padding:0;margin:0}
@@ -814,7 +827,7 @@
         </div>
       </div>
       <div>
-        <div class="ph">תמונה של בית הספר<br>(תתווסף בהמשך)</div>
+        <div class="sp-art" aria-hidden="true"><img src="logo.png" alt=""></div>
         <blockquote class="quote">"בית ספר שמבקש לראות את התלמיד, חייב קודם כל לראות את האדם שמלמד אותו."</blockquote>
       </div>
     </div>
@@ -858,14 +871,11 @@
   </section>
 
   <!-- ===== חדשות ===== -->
-  <section id="news" class="alt">
+  <section id="news" class="alt" hidden>
     <div class="container">
       <div class="sec-head"><h2>חדשות ועדכונים</h2><p>מה קורה אצלנו בבית הספר.</p></div>
-      <div class="news">
-        <article class="post"><div class="ph">תמונה</div><div class="post-body"><div class="meta"><span class="tag">חט"ב</span><time>נובמבר 2026</time></div><h3>כותרת כתבה לדוגמה – פעילות שכבתית</h3></div></article>
-        <article class="post"><div class="ph">תמונה</div><div class="post-body"><div class="meta"><span class="tag">אמנויות</span><time>נובמבר 2026</time></div><h3>תערוכת תלמידים – כותרת לדוגמה</h3></div></article>
-        <article class="post"><div class="ph">תמונה</div><div class="post-body"><div class="meta"><span class="tag">מדעים</span><time>אוקטובר 2026</time></div><h3>יום חקר מדעי – כותרת לדוגמה</h3></div></article>
-      </div>
+      <div class="news" id="newsHome"></div>
+      <div class="news-all" id="newsAll" hidden><a class="btn btn-ghost" href="#news-page">לכל החדשות</a></div>
     </div>
   </section>
 
@@ -1123,7 +1133,7 @@
 
     'school-life':{title:'חיי בית הספר',kind:'index',order:['social','spark','news-page'],intro:'מעורבות חברתית, מנהיגות, פעילויות ואירועים – כל מה שקורה בבית הספר מעבר לכיתה.'},
     'social':{p:'school-life',title:'מעורבות חברתית',todo:'להשלמה: תוכנית המעורבות החברתית של בית הספר.'},
-    'news-page':{p:'school-life',title:'חדשות ועדכונים',todo:'להשלמה: חדשות, אירועים ועדכונים מבית הספר.'},
+    'news-page':{p:'school-life',title:'חדשות ועדכונים',special:'news',desc:'חדשות, אירועים ועדכונים מבית הספר'},
 
     'parents-info':{title:'להורים',kind:'index',order:['takanon','exams','schedule','parents-council','payments','forms'],intro:'כל המידע והטפסים במקום אחד.'},
     'parents-council':{p:'parents-info',title:'הנהגת הורים',todo:'להשלמה: נציגי ההורים ודרכי ההתקשרות.'},
@@ -1154,13 +1164,14 @@
     const sib=kids(pid); if(sib.length<2) return '';
     return `<div class="container siblings"><h3>עוד ב${NODES[pid].title}</h3><div class="chips">${sib.map(k=>`<a class="chip${k===id?' on':''}" href="#${k}">${NODES[k].title}</a>`).join('')}</div></div>`;
   }
+  const DRAFT=/[?&]draft\b/.test(location.search); // ?draft בכתובת = תצוגת עבודה עם הערות "להשלמה"
   function renderIndex(id){
     const n=NODES[id], list=kids(id);
     const cards=list.map(k=>{const c=NODES[k];return `<a class="card idx-card" href="#${k}"><h3>${c.title}</h3>${c.tag?`<span class="chip">${c.tag}</span>`:''}<p>${c.desc||(c.intro?c.intro.slice(0,90)+(c.intro.length>90?'…':''):'')}</p><span class="more">למעבר</span></a>`}).join('');
     sub.innerHTML=head(id)+`<div class="container sp-index">
       ${n.intro?`<p class="lead">${n.intro}</p>`:''}
       ${cards?`<div class="cards">${cards}</div>`:''}
-      ${n.todo?`<div class="todo">${n.todo}</div>`:''}
+      ${n.todo&&DRAFT?`<div class="todo">${n.todo}</div>`:''}
       ${backTo(id)}
     </div>`+siblings(id);
   }
@@ -1171,10 +1182,10 @@
         <div>
           <p class="lead">${p.intro||T}</p>
           ${p.items?`<h2>מה תמצאו כאן</h2><ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>`:''}
-          ${p.todo?`<div class="todo">${p.todo}</div>`:''}
+          ${p.todo&&DRAFT?`<div class="todo">${p.todo}</div>`:''}
           ${backTo(id)}
         </div>
-        <div class="ph">תמונה – ${p.title}<br>(תתווסף בהמשך)</div>
+        ${p.img?`<img class="sp-img" src="${p.img}" alt="${p.title}">`:`<div class="sp-art" aria-hidden="true"><img src="logo.png" alt=""></div>`}
       </div>`+siblings(id);
   }
   // צרו קשר: מעבירים את אזור הטופס מהעמוד הראשי לעמוד המשנה, ומחזירים כשחוזרים לבית
@@ -1202,13 +1213,13 @@
           <li>האתר מכבד את הגדרת "הפחתת תנועה" של מערכת ההפעלה.</li>
         </ul>
         <h2>הסדרי נגישות במבנה בית הספר</h2>
-        <p><span class="todo-inline">להשלמה: פירוט הסדרי הנגישות הפיזיים בבית הספר (חניית נכים, כניסה נגישה, מעלית, שירותים נגישים וכדומה).</span></p>
+        <p>לפרטים על הסדרי הנגישות במבנה בית הספר ניתן לפנות למזכירות בית הספר.</p>
         <h2>נתקלתם בבעיה?</h2>
         <p>אנו ממשיכים לשפר את נגישות האתר. אם נתקלתם בקושי, נשמח שתפנו אלינו ונטפל בפנייה בהקדם.</p>
-        <p>רכז/ת הנגישות: <span class="todo-inline">שם</span><br>
-           טלפון: <span class="todo-inline">מספר</span><br>
-           דוא"ל: <span class="todo-inline">כתובת</span></p>
-        <p>תאריך עדכון ההצהרה: <span class="todo-inline">חודש ושנה</span></p>
+        <p>פניות בנושא נגישות: מזכירות בית הספר<br>
+           טלפון: <a href="tel:+97246928060" dir="ltr">04-6928060</a><br>
+           דוא"ל: <a href="mailto:arts-sc-tc@darcaschools.co.il" dir="ltr">arts-sc-tc@darcaschools.co.il</a></p>
+        <p>תאריך עדכון ההצהרה: דצמבר 2026</p>
         <a class="btn btn-ghost back" href="#top">חזרה לדף הבית</a>
       </div>`;
     document.title='הצהרת נגישות | דרכא לאמנויות ולמדעים טירת כרמל';
@@ -1388,6 +1399,32 @@
       if(!n.todo) delete n.todo; if(n.items&&!n.items.length) delete n.items; });
     rerender();
   }).catch(()=>{});
+  // ===== חדשות (הנתונים מגיעים מהקובץ news.json, שמתעדכן מדף הניהול) =====
+  let NEWS=[];
+  const nEsc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const liveNews=()=>{const t=Date.now();return NEWS.filter(n=>n.title&&(!n.start||Date.parse(n.start)<=t)&&(!n.end||Date.parse(n.end)>t))
+    .sort((a,b)=>(b.start||'').localeCompare(a.start||''))};
+  const nDate=s=>s?new Date(s).toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'}):'';
+  function newsCard(n){
+    const txt=nEsc(n.text).replace(/\n/g,'<br>');
+    return `<article class="post">${n.img?`<img class="post-img" src="${nEsc(n.img)}" alt="" loading="lazy">`:`<div class="sp-art" aria-hidden="true"><img src="logo.png" alt=""></div>`}
+      <div class="post-body"><div class="meta"><span class="tag">${nEsc(n.tag)}</span><time>${nDate(n.start)}</time></div>
+      <h3>${nEsc(n.title)}</h3>${txt?`<p class="post-text">${txt}</p>`:''}
+      ${(n.text||'').length>140||(n.text||'').includes('\n')?'<button class="post-more" type="button" aria-expanded="false">קראו עוד</button>':''}
+      ${n.link?`<a class="post-link" href="${nEsc(n.link)}" target="_blank" rel="noopener">${nEsc(n.linkText||'לפרטים נוספים')} ←</a>`:''}</div></article>`;
+  }
+  document.addEventListener('click',e=>{const b=e.target.closest('.post-more');if(!b)return;const p=b.closest('.post');const o=p.classList.toggle('open');b.textContent=o?'סגירה':'קראו עוד';b.setAttribute('aria-expanded',o)});
+  function drawNewsHome(){
+    const l=liveNews(), sec=document.getElementById('news');
+    sec.hidden=!l.length; document.getElementById('newsHome').innerHTML=l.slice(0,3).map(newsCard).join('');
+    document.getElementById('newsAll').hidden=l.length<=3;
+  }
+  function renderNews(){
+    const l=liveNews();
+    sub.innerHTML=head('news-page')+`<div class="container" style="padding:40px 0 60px">${l.length?`<div class="news">${l.map(newsCard).join('')}</div>`:'<p class="news-empty">אין כרגע חדשות. בקרוב יתווספו כאן עדכונים מבית הספר.</p>'}<div style="margin-top:30px">${backTo('news-page')}</div></div>`+siblings('news-page');
+  }
+  fresh('news.json').then(d=>{NEWS=(d&&d.items)||[]}).catch(()=>{NEWS=[]}).finally(()=>{drawNewsHome(); if(location.hash==='#news-page') renderNews();});
+  setInterval(()=>{drawNewsHome(); if(location.hash==='#news-page'&&!document.querySelector('.post.open')) renderNews();},60000);
   fresh('exams.json').then(d=>{EXAMS=d;}).catch(()=>{EXAMS=window.__EXAMS_FALLBACK||{exams:[],settings:{blocked:[]}};}).finally(()=>{ if(/^#exams/.test(location.hash)) drawExams(); drawUpcoming(); });
 
 
@@ -1438,7 +1475,7 @@
     if(n){
       if(n.special!=='contact') restoreContact();
       const sp=n.special;
-      sp==='statement'?renderStatement():sp==='spark'?renderSpark():sp==='takanon'?renderTakanon():sp==='contact'?renderContact():sp==='principal'?renderPrincipal():sp==='exams'?renderExams(id):n.kind==='index'?renderIndex(id):renderPage(id);
+      sp==='statement'?renderStatement():sp==='spark'?renderSpark():sp==='takanon'?renderTakanon():sp==='contact'?renderContact():sp==='principal'?renderPrincipal():sp==='exams'?renderExams(id):sp==='news'?renderNews():n.kind==='index'?renderIndex(id):renderPage(id);
       if(sp!=='spark'&&sp!=='takanon'&&sp!=='statement') document.title=n.title+' | דרכא לאמנויות ולמדעים טירת כרמל';
       home.hidden=true; sub.hidden=false; if(!keep) window.scrollTo(0,0);
     }else{
