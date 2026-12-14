@@ -104,6 +104,7 @@
     <div class="tabs" role="tablist">
       <button type="button" role="tab" aria-selected="true" data-tab="exams">לוח מבחנים ואירועים</button>
       <button type="button" role="tab" aria-selected="false" data-tab="news">חדשות</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="popups">פופ-אפים</button>
       <button type="button" role="tab" aria-selected="false" data-tab="content">תכני האתר</button>
     </div>
 
@@ -144,6 +145,18 @@
         <p class="muted">לכל ידיעה קובעים מתי היא תופיע באתר ומתי היא תרד. אפשר להכין ידיעה מראש: היא תופיע לבד בזמן שנקבע. אם לא ממלאים "עד", הידיעה נשארת באתר עד שמוחקים אותה. בדף הבית מוצגות 3 הידיעות האחרונות, וכל השאר בעמוד "חדשות ועדכונים".</p>
         <div class="filter" id="newsFilter" style="margin:10px 0 14px"></div>
         <div id="newsList"></div>
+      </section>
+    </div>
+
+    <!-- ===== פופ-אפים ===== -->
+    <div id="tab-popups" hidden>
+      <section class="box">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <h2 style="margin:0">פופ-אפים מתוזמנים</h2>
+          <button class="btn alt sm" type="button" id="addPopup">+ פופ-אפ חדש</button>
+        </div>
+        <p class="muted">חלונית קטנה שקופצת למבקרים כשהם נכנסים לאתר, במחשב ובטלפון. קובעים מתי היא מתחילה להופיע ומתי היא מפסיקה. אם כמה פופ-אפים פעילים באותו זמן, יוצג העליון ברשימה. כדי לראות שוב פופ-אפ שכבר סגרתם, פתחו את האתר בחלון גלישה בסתר.</p>
+        <div id="popupList"></div>
       </section>
     </div>
 
@@ -219,7 +232,7 @@
   const msg=(el,type,text)=>{$(el).innerHTML=text?`<div class="msg ${type}">${text}</div>`:''};
   const errText=e=>e.status===401?'הקוד לא תקין או שפג תוקפו.':e.status===403?'לקוד אין הרשאה לשנות את המאגר. ודאו שנתתם הרשאת Contents: Read and write.':e.status===404?'המאגר לא נמצא. בדקו את שם המשתמש ואת שם המאגר, ושהקוד מורשה למאגר הזה.':e.status===409||e.status===422?'הקובץ השתנה בינתיים במקום אחר. רעננו את הדף ונסו שוב.':'שגיאה: '+esc(e.message);
 
-  let EX=null, CT=null, NW=null, dirty={exams:false,content:false,news:false}; const pendingImgs={};
+  let EX=null, CT=null, NW=null, PP=null, dirty={exams:false,content:false,news:false,popups:false}; const pendingImgs={};
   async function connect(){
     ['owner','repo','branch','token'].forEach(k=>cfg[k]=$(k).value.replace(/[^\x21-\x7E]/g,''));
     ['owner','repo','branch','token'].forEach(k=>$(k).value=cfg[k]);
@@ -232,6 +245,7 @@
       EX.settings=EX.settings||{blocked:[]}; EX.settings.blocked=EX.settings.blocked||[]; EX.exams=EX.exams||[];
       CT=await load('content.json',{pages:{}}); CT.pages=CT.pages||{};
       NW=await load('news.json',{items:[]}); NW.items=NW.items||[];
+      PP=await load('popups.json',{items:[]}); PP.items=PP.items||[];
       ['owner','repo','branch','token'].forEach(k=>store.set('ga-'+k,cfg[k]));
       msg('connectMsg','ok',`מחובר למאגר <b dir="ltr">${esc(cfg.owner)}/${esc(cfg.repo)}</b>.`);
       $('app').hidden=false; $('pubBar').hidden=false; renderAll();
@@ -253,10 +267,10 @@
   // ---------- tabs ----------
   document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
     document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
-    ['exams','news','content'].forEach(t=>$('tab-'+t).hidden=b.dataset.tab!==t);
+    ['exams','news','popups','content'].forEach(t=>$('tab-'+t).hidden=b.dataset.tab!==t);
   });
-  const markDirty=k=>{dirty[k]=true;const parts=[];if(dirty.exams)parts.push('לוח המבחנים והאירועים');if(dirty.news)parts.push('החדשות');if(dirty.content)parts.push('תכני האתר');$('dirtyMsg').textContent=parts.length?'יש שינויים שלא פורסמו: '+parts.join(' ו'):'אין שינויים שלא פורסמו.'};
-  addEventListener('beforeunload',e=>{if(dirty.exams||dirty.content||dirty.news){e.preventDefault();e.returnValue=''}});
+  const markDirty=k=>{dirty[k]=true;const parts=[];if(dirty.exams)parts.push('לוח המבחנים והאירועים');if(dirty.news)parts.push('החדשות');if(dirty.popups)parts.push('הפופ-אפים');if(dirty.content)parts.push('תכני האתר');$('dirtyMsg').textContent=parts.length?'יש שינויים שלא פורסמו: '+parts.join(' ו'):'אין שינויים שלא פורסמו.'};
+  addEventListener('beforeunload',e=>{if(dirty.exams||dirty.content||dirty.news||dirty.popups){e.preventDefault();e.returnValue=''}});
 
   // ---------- exams ----------
   const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -409,7 +423,7 @@
   function renderContentOptions(){[...$('pageSel').options].forEach(o=>{const n=NODES.find(x=>x.id===o.value);o.textContent=(n.parent?n.parent+' › ':'')+n.title+(CT.pages[n.id]?' ✎':'')})}
   $('resetPage').onclick=()=>{delete CT.pages[curPage];markDirty('content');fillPage()};
 
-  function renderAll(){renderBlocked();renderFilter();renderExams();renderNewsAdmin();renderContent()}
+  function renderAll(){renderBlocked();renderFilter();renderExams();renderNewsAdmin();renderPopups();renderContent()}
 
   // ---------- news ----------
   const toLocal=iso=>{if(!iso)return'';const d=new Date(iso);const z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`};
@@ -462,9 +476,58 @@
   $('addNews').onclick=()=>{nFilter='active';NW.items.push({id:'n'+Date.now().toString(36),title:'',tag:'כללי',text:'',start:new Date().toISOString(),end:''});markDirty('news');renderNewsAdmin();
     const c=$('newsList').querySelector('.nw:first-child input[data-k="title"]'); if(c) c.focus()};
 
+  // ---------- popups ----------
+  const FREQ=[['once','פעם אחת לכל מבקר'],['day','פעם ביום'],['always','בכל כניסה לאתר']];
+  function renderPopups(){
+    $('popupList').innerHTML=PP.items.length?PP.items.map((n,i)=>{const [sl,sc]=n.off?['כבוי','#8a8a8f']:nStatus(n);const img=pendingImgs[n.img]?pendingImgs[n.img].url:n.img;return `<div class="nw" data-i="${i}" style="--st:${sc}">
+      <div class="nw-top"><b>${esc(n.title)||'פופ-אפ חדש'}<span class="st">${sl.replace('מוצגת','מוצג').replace('ירדה','ירד').replace('מתוזמנת','מתוזמן')}</span></b>
+        <div class="row">${i?'<button class="btn alt sm" type="button" data-up>⬆ להעלות</button>':''}<label class="row" style="font-weight:500;margin:0"><input type="checkbox" data-off style="width:auto"${n.off?' checked':''}> כבוי</label><button class="btn danger sm" type="button" data-del>מחיקה</button></div></div>
+      <div class="grid g2">
+        <div><label>כותרת ראשית</label><input data-k="title" value="${esc(n.title)}" placeholder="למשל: ערב חשיפה"></div>
+        <div><label>שורה קטנה מעל הכותרת</label><input data-k="kicker" value="${esc(n.kicker)}" placeholder="למשל: נרשמים חדשים"></div>
+        <div class="full"><label>שורה מתחת לכותרת</label><input data-k="sub" value="${esc(n.sub)}"></div>
+        <div><label>תאריך האירוע (לא חובה)</label><input type="date" data-k="eventDate" value="${esc(n.eventDate)}"></div>
+        <div><label>שעה (לא חובה)</label><input data-k="eventTime" value="${esc(n.eventTime)}" placeholder="למשל: 18:00"></div>
+        <div class="full"><label>מקום (לא חובה)</label><input data-k="place" value="${esc(n.place)}"></div>
+        <div class="full"><label>טקסט</label><textarea data-k="text">${esc(n.text)}</textarea></div>
+        <div><label>טקסט הכפתור</label><input data-k="btnText" value="${esc(n.btnText)}" placeholder="למשל: להרשמה"></div>
+        <div><label>לאן הכפתור מוביל</label><input data-k="btnLink" dir="ltr" value="${esc(n.btnLink)}" placeholder="https://  או  #contact"></div>
+        <div><label>מתי מתחיל להופיע</label><input type="datetime-local" data-t="start" value="${toLocal(n.start)}"></div>
+        <div><label>מתי מפסיק להופיע</label><input type="datetime-local" data-t="end" value="${toLocal(n.end)}"></div>
+        <div><label>כמה פעמים להציג לכל מבקר</label><select data-k="freq">${FREQ.map(([k,l])=>`<option value="${k}"${(n.freq||'once')===k?' selected':''}>${l}</option>`).join('')}</select></div>
+        <div></div>
+        <div class="full"><label>תמונה (לא חובה)</label><div class="nw-img">${img?`<img src="${esc(img)}" alt="">`:''}<input type="file" accept="image/*" data-img style="width:auto">${img?'<button class="btn alt sm" type="button" data-noimg>הסרת התמונה</button>':''}</div></div>
+      </div>
+      <div class="muted" style="margin-top:8px">${n.start?'מופיע מ-'+fmt(n.start):'מופיע מיד'}${n.end?' · מפסיק ב-'+fmt(n.end):' · ללא תאריך סיום'}</div>
+    </div>`}).join(''):'<p class="muted">אין פופ-אפים.</p>';
+    $('popupList').querySelectorAll('.nw').forEach(card=>{
+      const i=+card.dataset.i, n=PP.items[i];
+      card.querySelectorAll('[data-k]').forEach(inp=>inp.oninput=inp.onchange=()=>{n[inp.dataset.k]=inp.value;markDirty('popups');if(inp.dataset.k==='title')card.querySelector('.nw-top b').firstChild.textContent=inp.value||'פופ-אפ חדש'});
+      card.querySelectorAll('[data-t]').forEach(inp=>inp.onchange=()=>{n[inp.dataset.t]=fromLocal(inp.value);markDirty('popups');renderPopups()});
+      card.querySelector('[data-off]').onchange=e=>{n.off=e.target.checked;markDirty('popups');renderPopups()};
+      card.querySelector('[data-del]').onclick=()=>{if(!confirm('למחוק את הפופ-אפ?'))return;PP.items.splice(i,1);markDirty('popups');renderPopups()};
+      const up=card.querySelector('[data-up]'); if(up) up.onclick=()=>{PP.items.splice(i-1,0,PP.items.splice(i,1)[0]);markDirty('popups');renderPopups()};
+      const noimg=card.querySelector('[data-noimg]'); if(noimg) noimg.onclick=()=>{delete pendingImgs[n.img];n.img='';markDirty('popups');renderPopups()};
+      card.querySelector('[data-img]').onchange=async e=>{
+        const f=e.target.files[0]; if(!f) return;
+        try{
+          const bmp=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(f)});
+          const sc=Math.min(1,1000/bmp.naturalWidth), c=document.createElement('canvas');
+          c.width=Math.round(bmp.naturalWidth*sc); c.height=Math.round(bmp.naturalHeight*sc);
+          c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+          const url=c.toDataURL('image/jpeg',.82), path='popup-'+Date.now().toString(36)+'.jpg';
+          if(n.img&&pendingImgs[n.img]) delete pendingImgs[n.img];
+          pendingImgs[path]={url,b64:url.split(',')[1]}; n.img=path; markDirty('popups'); renderPopups();
+        }catch(_){alert('לא הצלחתי לקרוא את התמונה. נסו קובץ JPG או PNG.')}
+      };
+    });
+  }
+  $('addPopup').onclick=()=>{const e=new Date();e.setDate(e.getDate()+14);PP.items.unshift({id:'p'+Date.now().toString(36),title:'',kicker:'',sub:'',text:'',btnText:'',btnLink:'',start:new Date().toISOString(),end:e.toISOString(),freq:'once'});markDirty('popups');renderPopups();
+    const c=$('popupList').querySelector('input[data-k="title"]'); if(c) c.focus()};
+
   // ---------- publish ----------
   $('pubBtn').onclick=async()=>{
-    if(!dirty.exams&&!dirty.content&&!dirty.news){$('dirtyMsg').textContent='אין מה לפרסם – לא בוצעו שינויים.';return}
+    if(!dirty.exams&&!dirty.content&&!dirty.news&&!dirty.popups){$('dirtyMsg').textContent='אין מה לפרסם – לא בוצעו שינויים.';return}
     const bad=EX.exams.filter(e=>conflicts(e).length);
     if(bad.length&&!window.confirm(`יש ${bad.length} מבחנים עם התנגשות (מסומנים באדום). לפרסם בכל זאת?`)) return;
     $('pubBtn').disabled=true; $('dirtyMsg').textContent='מפרסם…';
@@ -472,9 +535,13 @@
       if(dirty.exams){ const out=JSON.parse(JSON.stringify(EX)); out.exams.forEach(e=>{if(e.date){delete e.winFrom;delete e.winTo} Object.keys(e).forEach(k=>{if(e[k]===''||(Array.isArray(e[k])&&!e[k].length))delete e[k]}); if(!e.type) e.type='exam';}); out.exams.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
         await save('exams.json',out,'עדכון לוח מבחנים ואירועים'); dirty.exams=false; autoIds.clear(); renderExams(); }
       if(dirty.news){
-        for(const [path,im] of Object.entries(pendingImgs)){ if(NW.items.some(n=>n.img===path)) await saveRaw(path,im.b64,'תמונה לחדשות'); delete pendingImgs[path]; }
+        for(const [path,im] of Object.entries(pendingImgs)){ if(NW.items.some(n=>n.img===path)){ await saveRaw(path,im.b64,'תמונה לחדשות'); delete pendingImgs[path]; } }
         const out={items:NW.items.filter(n=>n.title&&n.title.trim()).map(n=>{const o={};Object.keys(n).forEach(k=>{if(n[k]!==''&&n[k]!=null)o[k]=n[k]});return o})};
         await save('news.json',out,'עדכון חדשות'); dirty.news=false; renderNewsAdmin(); }
+      if(dirty.popups){
+        for(const [path,im] of Object.entries(pendingImgs)){ if(PP.items.some(n=>n.img===path)){ await saveRaw(path,im.b64,'תמונה לפופ-אפ'); delete pendingImgs[path]; } }
+        const out={items:PP.items.filter(n=>n.title&&n.title.trim()).map(n=>{const o={};Object.keys(n).forEach(k=>{if(n[k]!==''&&n[k]!=null&&n[k]!==false)o[k]=n[k]});return o})};
+        await save('popups.json',out,'עדכון פופ-אפים'); dirty.popups=false; renderPopups(); }
       if(dirty.content){ await save('content.json',CT,'עדכון תכני האתר'); dirty.content=false; }
       $('dirtyMsg').innerHTML='<b style="color:var(--ok)">✓ פורסם!</b> השינויים יופיעו באתר תוך דקה עד כמה דקות.';
     }catch(e){ $('dirtyMsg').innerHTML=`<b style="color:var(--bad)">${e instanceof TypeError?'אין חיבור ל-GitHub כרגע. בדקו את החיבור לאינטרנט או חוסם פרסומות, ונסו שוב. השינויים לא נמחקו.':errText(e)}</b>`; }
