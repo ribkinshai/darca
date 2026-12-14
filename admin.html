@@ -416,7 +416,7 @@
   const fromLocal=v=>v?new Date(v).toISOString():'';
   const nStatus=n=>{const t=Date.now();if(n.end&&Date.parse(n.end)<=t)return['ירדה מהאתר','#8a8a8f','past'];if(n.start&&Date.parse(n.start)>t)return['מתוזמנת','#e8961a','future'];return['מוצגת עכשיו','#1f8a4c','live']};
   const fmt=iso=>iso?new Date(iso).toLocaleString('he-IL',{day:'numeric',month:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
-  const TAGS=['כללי','חטיבת הנעורים','חטיבה עליונה','אמנויות','מדעים','להורים','אירועים','הישגים'];
+  const TAGS=['כללי','אמנויות','מדעים','להורים','חטיבת הנעורים','חטיבה עליונה','אירועים וטקסים','טיולים','הישגים ותחרויות','מעורבות חברתית','ספורט'];
   let nFilter='active';
   function renderNewsAdmin(){
     $('newsFilter').innerHTML=[['active','מוצגות ומתוזמנות'],['past','ירדו מהאתר'],['all','הכול']].map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===nFilter}">${l}</button>`).join('');
@@ -428,21 +428,20 @@
         <div class="row"><button class="btn danger sm" type="button" data-del>מחיקה</button></div></div>
       <div class="grid g2">
         <div class="full"><label>כותרת</label><input data-k="title" value="${esc(n.title)}" placeholder="למשל: תערוכת סוף שנה של מגמת האמנות"></div>
-        <div><label>נושא (מופיע מעל הכותרת)</label><input data-k="tag" list="tagList" value="${esc(n.tag)}"></div>
+        <div><label>קטגוריה</label><select data-k="tag">${(TAGS.includes(n.tag)||!n.tag?TAGS:[n.tag,...TAGS]).map(t=>`<option${t===n.tag?' selected':''}>${esc(t)}</option>`).join('')}</select></div>
         <div></div>
         <div><label>מתי תופיע באתר</label><input type="datetime-local" data-t="start" value="${toLocal(n.start)}"></div>
         <div><label>מתי תרד מהאתר (אפשר להשאיר ריק)</label><input type="datetime-local" data-t="end" value="${toLocal(n.end)}"></div>
-        <div class="full"><label>תוכן הידיעה</label><textarea data-k="text" style="min-height:110px">${esc(n.text)}</textarea></div>
+        <div class="full"><label>תוכן הידיעה (השורות הראשונות מוצגות בכרטיס, והטקסט המלא כשמעבירים את העכבר)</label><textarea data-k="text" style="min-height:110px">${esc(n.text)}</textarea></div>
         <div><label>קישור (לא חובה)</label><input data-k="link" dir="ltr" value="${esc(n.link)}" placeholder="https://"></div>
         <div><label>טקסט הקישור</label><input data-k="linkText" value="${esc(n.linkText)}" placeholder="לפרטים נוספים"></div>
-        <div class="full"><label>תמונה (לא חובה)</label><div class="nw-img">${img?`<img src="${esc(img)}" alt="">`:''}<input type="file" accept="image/*" data-img style="width:auto">${img?'<button class="btn alt sm" type="button" data-noimg>הסרת התמונה</button>':''}</div></div>
+        <div class="full"><label>תמונה מהאירוע (לא חובה – מוצגת כשמעבירים את העכבר על הידיעה)</label><div class="nw-img">${img?`<img src="${esc(img)}" alt="">`:''}<input type="file" accept="image/*" data-img style="width:auto">${img?'<button class="btn alt sm" type="button" data-noimg>הסרת התמונה</button>':''}</div></div>
       </div>
       ${n.end&&n.start&&Date.parse(n.end)<=Date.parse(n.start)?'<div class="warn" style="color:var(--bad);font-weight:500;margin-top:8px">זמן הירידה מוקדם מזמן ההופעה – הידיעה לא תוצג.</div>':`<div class="muted" style="margin-top:8px">${n.start?'מופיעה מ-'+fmt(n.start):''}${n.end?' · יורדת ב-'+fmt(n.end):' · ללא תאריך ירידה'}</div>`}
     </div>`}).join(''):'<p class="muted">אין ידיעות להצגה.</p>';
-    if(!$('tagList')){const dl=document.createElement('datalist');dl.id='tagList';dl.innerHTML=TAGS.map(t=>`<option value="${t}">`).join('');document.body.appendChild(dl)}
     $('newsList').querySelectorAll('.nw').forEach(card=>{
       const n=NW.items[+card.dataset.i];
-      card.querySelectorAll('[data-k]').forEach(inp=>inp.oninput=()=>{n[inp.dataset.k]=inp.value;markDirty('news');if(inp.dataset.k==='title')card.querySelector('.nw-top b').firstChild.textContent=inp.value||'ידיעה חדשה'});
+      card.querySelectorAll('[data-k]').forEach(inp=>inp.oninput=inp.onchange=()=>{n[inp.dataset.k]=inp.value;markDirty('news');if(inp.dataset.k==='title')card.querySelector('.nw-top b').firstChild.textContent=inp.value||'ידיעה חדשה'});
       card.querySelectorAll('[data-t]').forEach(inp=>inp.onchange=()=>{n[inp.dataset.t]=fromLocal(inp.value);markDirty('news');renderNewsAdmin()});
       card.querySelector('[data-del]').onclick=()=>{if(!confirm('למחוק את הידיעה?'))return;NW.items.splice(+card.dataset.i,1);markDirty('news');renderNewsAdmin()};
       const noimg=card.querySelector('[data-noimg]'); if(noimg) noimg.onclick=()=>{delete pendingImgs[n.img];n.img='';markDirty('news');renderNewsAdmin()};

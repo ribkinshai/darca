@@ -168,18 +168,23 @@
   .meta{display:flex;justify-content:space-between;font-size:.85rem;color:var(--gray);margin-bottom:6px}
   .tag{color:var(--wine);font-weight:700}
   .post h3{margin:0;font-size:1.1rem;line-height:1.4}
-  .post-img{width:100%;height:180px;object-fit:cover;display:block}
-  .post.noimg{border-top:4px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,var(--wine),var(--pink),var(--amber)) border-box}
-  .post-head{display:flex;gap:14px;align-items:flex-start}
-  .post-date{flex:none;width:58px;text-align:center;background:var(--blush);border-radius:14px;padding:8px 0 6px;color:var(--wine);line-height:1.1}
-  .post-date b{display:block;font-size:1.5rem;font-weight:800}
-  .post-date span{font-size:.78rem;font-weight:500}
-  .post-chip{display:inline-block;font-size:.78rem;font-weight:700;color:var(--wine);background:var(--blush);border-radius:99px;padding:2px 10px;margin-bottom:6px}
-  .post-text{color:var(--gray);margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .post.open .post-text{display:block}
-  .post-more{align-self:flex-start;font:inherit;font-weight:700;color:var(--wine);background:none;border:0;padding:0;margin-top:8px;cursor:pointer;text-decoration:underline}
-  .post-link{display:inline-block;margin-top:10px;color:var(--wine);font-weight:700}
-  .post-body{flex:1;display:flex;flex-direction:column}
+  .nc{position:relative;background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 6px 20px rgba(122,13,51,.07);border-inline-start:4px solid var(--wine);transition:box-shadow .2s,transform .2s;outline:none}
+  .nc.has{cursor:pointer}
+  .nc:hover,.nc:focus-visible{box-shadow:0 12px 30px rgba(122,13,51,.13);transform:translateY(-2px);z-index:3}
+  .nc-meta{font-size:.85rem;color:var(--gray);margin-bottom:6px}
+  .nc-meta b{color:var(--pink);font-weight:700}
+  .nc h3{margin:0 0 6px;font-size:1.08rem;line-height:1.4;color:var(--ink)}
+  .nc-ex{margin:0;color:var(--gray);font-size:.95rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .nc-more{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:.85rem;font-weight:700;color:var(--wine)}
+  .nc-pop{display:none;position:absolute;top:100%;inset-inline:0;padding-top:8px;z-index:4}
+  .nc-pop-in{background:#fff;border-radius:16px;box-shadow:0 18px 40px rgba(122,13,51,.18);overflow:hidden;border:1px solid var(--line);animation:ncIn .18s ease-out}
+  .nc-pop img{width:100%;max-height:190px;object-fit:cover;display:block}
+  .nc-pop-body{padding:14px 18px 16px;color:var(--gray);font-size:.95rem}
+  .nc-pop-body p{margin:0}
+  .nc-link{display:inline-block;margin-top:10px;color:var(--wine);font-weight:700}
+  @keyframes ncIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  @media (hover:hover){.nc.has:hover .nc-pop,.nc.has:focus-within .nc-pop{display:block}}
+  @media (hover:none){.nc.open .nc-pop{display:block;position:static;padding-top:12px}.nc.open .nc-pop-in{box-shadow:none;border:0;border-radius:12px;background:var(--blush)}.nc.open .nc-ex{display:none}}
   .news-all{text-align:center;margin-top:26px}
   .news-empty{color:var(--gray);padding:30px 0}
 
@@ -1410,17 +1415,19 @@
     .sort((a,b)=>(b.start||'').localeCompare(a.start||''))};
   const nDate=s=>s?new Date(s).toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'}):'';
   function newsCard(n){
-    const txt=nEsc(n.text).replace(/\n/g,'<br>');
-    const d=n.start?new Date(n.start):null;
-    const top=n.img?`<img class="post-img" src="${nEsc(n.img)}" alt="" loading="lazy">`:'';
-    const dateTile=d?`<time class="post-date" datetime="${nEsc(n.start)}"><b>${d.getDate()}</b><span>${d.toLocaleDateString('he-IL',{month:'long'})}</span></time>`:'';
-    return `<article class="post${n.img?'':' noimg'}">${top}
-      <div class="post-body"><div class="post-head">${dateTile}<div>${n.tag?`<span class="post-chip">${nEsc(n.tag)}</span>`:''}<h3>${nEsc(n.title)}</h3></div></div>
-      ${txt?`<p class="post-text">${txt}</p>`:''}
-      ${(n.text||'').length>140||(n.text||'').includes('\n')?'<button class="post-more" type="button" aria-expanded="false">קראו עוד</button>':''}
-      ${n.link?`<a class="post-link" href="${nEsc(n.link)}" target="_blank" rel="noopener">${nEsc(n.linkText||'לפרטים נוספים')} ←</a>`:''}</div></article>`;
+    const txt=(n.text||'').trim(), full=nEsc(txt).replace(/\n/g,'<br>');
+    const has=!!(n.img||n.link||txt.length>90||txt.includes('\n'));
+    const pop=has?`<div class="nc-pop"><div class="nc-pop-in">${n.img?`<img src="${nEsc(n.img)}" alt="" loading="lazy">`:''}<div class="nc-pop-body">${full?`<p>${full}</p>`:''}${n.link?`<a class="nc-link" href="${nEsc(n.link)}" target="_blank" rel="noopener">${nEsc(n.linkText||'לפרטים נוספים')} ←</a>`:''}</div></div></div>`:'';
+    return `<article class="nc${has?' has':''}" style="--c:var(--wine)"${has?' tabindex="0"':''}>
+      <div class="nc-meta">${nDate(n.start)}${n.tag?` · <b>${nEsc(n.tag)}</b>`:''}</div>
+      <h3>${nEsc(n.title)}</h3>${txt?`<p class="nc-ex">${nEsc(txt)}</p>`:''}
+      ${has?`<span class="nc-more">${n.img?'📷 ':''}לפרטים נוספים</span>`:''}${pop}</article>`;
   }
-  document.addEventListener('click',e=>{const b=e.target.closest('.post-more');if(!b)return;const p=b.closest('.post');const o=p.classList.toggle('open');b.textContent=o?'סגירה':'קראו עוד';b.setAttribute('aria-expanded',o)});
+  document.addEventListener('click',e=>{
+    if(e.target.closest('.nc-link')) return;
+    const c=e.target.closest('.nc.has'); if(!c||matchMedia('(hover:hover)').matches) return;
+    const o=c.classList.toggle('open'); c.querySelector('.nc-more').textContent=o?'סגירה':((c.querySelector('.nc-pop img')?'📷 ':'')+'לפרטים נוספים');
+  });
   function drawNewsHome(){
     const l=liveNews(), sec=document.getElementById('news');
     sec.hidden=!l.length; document.getElementById('newsHome').innerHTML=l.slice(0,3).map(newsCard).join('');
@@ -1431,7 +1438,7 @@
     sub.innerHTML=head('news-page')+`<div class="container" style="padding:40px 0 60px">${l.length?`<div class="news">${l.map(newsCard).join('')}</div>`:'<p class="news-empty">אין כרגע חדשות. בקרוב יתווספו כאן עדכונים מבית הספר.</p>'}<div style="margin-top:30px">${backTo('news-page')}</div></div>`+siblings('news-page');
   }
   fresh('news.json').then(d=>{NEWS=(d&&d.items)||[]}).catch(()=>{NEWS=[]}).finally(()=>{drawNewsHome(); if(location.hash==='#news-page') renderNews();});
-  setInterval(()=>{drawNewsHome(); if(location.hash==='#news-page'&&!document.querySelector('.post.open')) renderNews();},60000);
+  setInterval(()=>{drawNewsHome(); if(location.hash==='#news-page'&&!document.querySelector('.nc.open')) renderNews();},60000);
   fresh('exams.json').then(d=>{EXAMS=d;}).catch(()=>{EXAMS=window.__EXAMS_FALLBACK||{exams:[],settings:{blocked:[]}};}).finally(()=>{ if(/^#exams/.test(location.hash)) drawExams(); drawUpcoming(); });
 
 
