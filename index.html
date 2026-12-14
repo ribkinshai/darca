@@ -184,7 +184,8 @@
   .nc-tip .tip-head{background:linear-gradient(135deg,var(--wine),var(--pink));display:block}
   .nc-tip .tip-head b{display:block;line-height:1.35}
   .nc-tip .tip-head span{display:block;margin-top:2px}
-  .nc-tip img{width:100%;height:auto;max-height:170px;object-fit:contain;display:block;background:var(--blush)}
+  .nc-tip-img{background:var(--blush);padding:12px;display:flex;justify-content:center}
+  .nc-tip-img img{display:block;max-width:100%;max-height:160px;width:auto;height:auto;object-fit:contain;border-radius:10px}
   .nc-tip-body{max-height:220px;overflow:auto;padding:12px 16px 14px;color:var(--gray);font-size:.95rem}
   .nc-tip-body p{margin:0}
   .nc-link{display:inline-block;margin-top:10px;color:var(--wine);font-weight:700}
@@ -1440,7 +1441,7 @@
     document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY},{passive:true,capture:true});
     const fill=n=>{const full=nEsc((n.text||'').trim()).replace(/\n/g,'<br>');
       tip.innerHTML=`<button class="nc-x" type="button" aria-label="סגירה">✕</button><div class="tip-head"><b>${nEsc(n.title)}</b><span>📅 ${nDate(n.start)}${n.tag?' · '+nEsc(n.tag):''}</span></div>
-        ${n.img?`<img src="${nEsc(n.img)}" alt="">`:''}<div class="nc-tip-body">${full?`<p>${full}</p>`:''}${n.link?`<a class="nc-link" href="${nEsc(n.link)}" target="_blank" rel="noopener">${nEsc(n.linkText||'לפרטים נוספים')} ←</a>`:''}</div>`;};
+        ${n.img?`<div class="nc-tip-img"><img src="${nEsc(n.img)}" alt=""></div>`:''}<div class="nc-tip-body">${full?`<p>${full}</p>`:''}${n.link?`<a class="nc-link" href="${nEsc(n.link)}" target="_blank" rel="noopener">${nEsc(n.linkText||'לפרטים נוספים')} ←</a>`:''}</div>`;};
     const place=()=>{ if(!cur) return; const r=cur.getBoundingClientRect();
       if(innerWidth<600) return false;
       const tw=Math.min(Math.max(r.width+24,300),440); tip.style.width=tw+'px';
