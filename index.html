@@ -219,6 +219,44 @@
   .pp-x:hover{background:rgba(255,255,255,.35)}
   @media (max-width:560px){.pp-dim{place-items:end center;padding:0}.pp{width:100%;border-radius:22px 22px 0 0;transform:translateY(100%)}.pp-body{padding-bottom:28px}}
   @media (prefers-reduced-motion:reduce){.pp-dim,.pp{transition:none}}
+  /* ===== עמוד שכבה: מבנה ארגוני ===== */
+  .gr-wrap{padding:34px 0 70px}
+  .org{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px 20px 30px;box-shadow:0 8px 26px rgba(122,13,51,.06);margin-bottom:40px}
+  .org h2{text-align:center;color:var(--wine);margin:0 0 22px;font-size:1.25rem}
+  .org-top{display:flex;justify-content:center;align-items:flex-start;gap:28px}
+  .org-node{display:flex;flex-direction:column;align-items:center;text-align:center;width:150px}
+  .org-av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.2rem;color:#fff;background:linear-gradient(135deg,var(--wine),var(--pink));overflow:hidden;border:3px solid #fff;box-shadow:0 6px 16px rgba(122,13,51,.18)}
+  .org-av img{width:100%;height:100%;object-fit:cover}
+  .org-top .org-node{width:200px}
+  .org-lead .org-av,.org-co .org-av{width:80px;height:80px;font-size:1.3rem}
+  .org-av{background-color:#fff}
+  .org-node b{margin-top:8px;color:var(--ink);font-size:.98rem;line-height:1.3}
+  .org-node small{color:var(--gray);font-size:.8rem;line-height:1.35;margin-top:2px}
+  .org-lead b,.org-co b{color:var(--wine);font-size:1.05rem}
+  .org-stem{width:2px;height:26px;margin:10px auto 0;background:linear-gradient(var(--wine),var(--pink))}
+  .org-row{position:relative;display:flex;justify-content:center;gap:0;padding-top:26px;flex-wrap:nowrap;max-width:calc(150px * var(--n));margin:0 auto}
+  .org-row::before{content:"";position:absolute;top:0;left:calc(100% / (2 * var(--n)));right:calc(100% / (2 * var(--n)));height:2px;background:var(--pink);opacity:.55}
+  .org-cls{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .org-cls::before{content:"";position:absolute;top:-26px;left:50%;width:2px;height:26px;background:var(--pink);opacity:.55}
+  .org-chip{font-size:.78rem;font-weight:800;color:var(--wine);background:var(--blush);border:1px solid #fde2c8;border-radius:99px;padding:1px 10px;margin-bottom:8px}
+  .org-pair{display:flex;justify-content:center}
+  .org-pair .org-av{width:56px;height:56px;font-size:.9rem}
+  .org-pair .org-av+.org-av{margin-inline-start:-14px}
+  .org-cls b{margin-top:8px;font-size:.92rem;color:var(--ink);line-height:1.3}
+  .org-cls small{color:var(--gray);font-size:.78rem}
+  @media (max-width:820px){.org-top{gap:12px}.org-row{max-width:none;display:grid;grid-template-columns:repeat(2,1fr);gap:22px 10px;padding-top:20px}.org-row::before,.org-cls::before{display:none}.org-cls{max-width:none}.org-top{gap:16px}}
+  .gr-sec{max-width:860px;margin:0 auto 34px}
+  .gr-sec h2{color:var(--wine);font-size:1.35rem;margin:0 0 12px}
+  .gr-sec p{color:var(--gray);line-height:1.8;margin:0 0 12px}
+  .gr-sec .gr-lead{font-size:1.15rem;color:var(--ink);line-height:1.75}
+  .gr-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+  .gr-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 6px 18px rgba(122,13,51,.05);border-inline-start:4px solid var(--pink);transition:transform .25s,box-shadow .25s}
+  .gr-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(122,13,51,.1)}
+  .gr-card h3{margin:0 0 8px;font-size:1.05rem;color:var(--ink);display:flex;gap:8px;align-items:center}
+  .gr-card p{font-size:.95rem;margin:0 0 8px}
+  .gr-card p:last-child{margin:0}
+  .gr-vision{background:linear-gradient(135deg,#fff7ee,#ffe9dc);border-radius:22px;padding:26px 30px}
+  .gr-vision p{color:var(--ink)}
   /* ===== צוות ===== */
   .st-wrap{padding:34px 0 70px}
   .st-group{margin-bottom:34px}
@@ -1203,8 +1241,8 @@
 
     'middle-school':{title:'חטיבת הנעורים',kind:'index',links:['principal'],tag:"שכבות ז'–ט'",intro:'קליטה רכה מבית הספר היסודי, הקניית מיומנויות ניהול עצמי, פיתוח עצמאות בלמידה וביסוס תחושת מסוגלות.'},
     'grade-7':{p:'middle-school',title:"שכבת ז'",todo:"להשלמה: מידע על שכבת ז', רכזת השכבה ופעילויות.",team:[["גרנית יהושע", "רכזת השכבה"], ["מורן יונה כהן", "יועצת השכבה"]]},
-    'grade-8':{p:'middle-school',title:"שכבת ח'",todo:"להשלמה: מידע על שכבת ח', רכזת השכבה ופעילויות.",team:[["נוי הובר דור", "רכזת השכבה"], ["מורן יונה כהן", "יועצת השכבה"]]},
-    'grade-9':{p:'middle-school',title:"שכבת ט'",todo:"להשלמה: מידע על שכבת ט', רכז השכבה ופעילויות.",team:[["אבי ויינברג", "רכז השכבה"], ["ענבר כפיר יפה", "יועצת השכבה"]]},
+    'grade-8':{p:'middle-school',title:"שכבת ח'",special:'grade',tag:'צומחים, מובילים ומשפיעים',desc:'כ־145 תלמידים בחמש כיתות · קפה דילמה וטקס מצטיינים חודשי'},
+    'grade-9':{p:'middle-school',title:"שכבת ט'",special:'grade',tag:'השנה שבה רואים רחוק יותר',desc:'שנת הבוגרים של החטיבה · לראות את הזולת, מנהיגות ובחירת מגמות'},
     'subjects':{p:'middle-school',title:'מקצועות הלימוד',kind:'index',todo:'להשלמה: רשימת מקצועות הלימוד בחטיבת הנעורים. כל מקצוע יקבל עמוד משלו.'},
 
     'high-school':{title:'חטיבה עליונה',kind:'index',tag:"שכבות י'–י\"ב",intro:'התמקצעות במגמות הלימוד, פיתוח תפקודי לומד בוגר, לקיחת אחריות אישית והיערכות לבחינות הבגרות.'},
@@ -1596,20 +1634,36 @@
 
 
   // ===== דבר ההנהלה =====
+  // ===== עמודי שכבות: תוכן ומבנה ארגוני. להוספת תמונה: PHOTOS['שם']='קובץ.jpg' =====
+  const PHOTOS={'רן סבג':'ran-sabag.jpg','כוכי סולימרסקי':'kochi-sulimarsky.jpg','נוי דור':'noy-dor.jpg','רונית רבינוביץ׳':'ronit-rabinovich.jpg'};
+  const GRADE_PAGES={"grade-8": {"lead": ["נוי דור", "רכזת שכבת ח׳ · מחנכת ח׳1 · מורה למתמטיקה"], "counselor": ["מורן יונה כהן", "יועצת השכבה"], "classes": [["ח׳1", ["נוי דור"]], ["ח׳2", ["אלכס איילין"]], ["ח׳3", ["מורן יונה כהן"]], ["ח׳4", ["שיר קליין"]], ["ח׳5", ["סחר רוסתם"]]], "sections": [{"p": ["שכבת ח׳ מונה כ־145 תלמידים, המחולקים לחמש כיתות לימוד. את השכבה מוביל צוות מחנכים מסור ומקצועי, המלווה את התלמידים בתהליכי הצמיחה האישיים, החברתיים והלימודיים שלהם."], "lead": true}, {"h": "העשייה החינוכית בשכבה", "p": ["העשייה החינוכית בשכבה משלבת בין חתירה למצוינות לימודית לבין טיפוח עולם ערכי, חברתי ואישי. לצד ההעמקה בתחומי הדעת ופיתוח מיומנויות למידה, אנו שמים דגש מיוחד על מעורבות חברתית, ערך הרעות, אחריות אישית וקבוצתית, סובלנות וכבוד לכל באי בית הספר.", "אנו מאמינים כי תפקידנו אינו מסתכם בהקניית ידע, אלא גם ביצירת מרחב חינוכי המאפשר לכל תלמיד ותלמידה להרגיש שייכים, להביא לידי ביטוי את יכולותיהם, לגלות את החוזקות שבהם ולפתח תחושת מסוגלות, עצמאות ואחריות כלפי סביבתם."]}, {"h": "יוזמות שכבתיות – חינוך לערכים דרך עשייה ושיח", "p": ["במהלך השנה מתקיימות בשכבה מספר יוזמות חינוכיות ייחודיות, המתקיימות מדי חודש ומטרתן להעצים את התלמידים, לעודד מעורבות, לטפח שיח משמעותי ולחזק את תחושת השייכות והלכידות הכיתתית והשכבתית."], "cards": [["☕", "\"קפה דילמה\" – עוצרים, חושבים ומשוחחים", ["אחת לחודש מתקיים בכל אחת מכיתות השכבה מפגש \"קפה דילמה\". במסגרת המפגש התלמידים מתכנסים לשיח פתוח ומשמעותי סביב דילמות מחיי היום-יום, הנוגעות לעולמם האישי והחברתי ומשיקות לנושאים הנלמדים בשיעורי החינוך.", "המפגשים מזמנים לתלמידים הזדמנות להביע דעה, להקשיב לנקודות מבט שונות, לנהל דיון מכבד, להתמודד עם מצבים מורכבים ולפתח חשיבה ביקורתית ואמפתיה כלפי האחר."]], ["🏅", "טקס מצטיינים חודשי – רואים את הטוב שבכל אחד", ["בכל חודש מתקיים טקס מצטיינים שכבתי, שמטרתו להאיר זרקור על תלמידים ותלמידות הבולטים בעשייתם ובהתנהלותם. המצטיינים נבחרים על ידי צוות המחנכים בקטגוריות משתנות: מוטיבציה, ערך הרעות, התנדבות ותרומה לקהילה, אחריות, יוזמה, שיפור התנהגותי והתנהגות למופת.", "אנו מאמינים שהצטיינות אינה נמדדת רק בהישגים לימודיים, אלא גם בדרך שבה אדם בוחר להתנהל, ביחסו לסובבים אותו ובמאמץ שהוא משקיע כדי להתקדם ולהשתפר."]]]}, {"h": "החזון שלנו", "vision": true, "p": ["אנו שואפים להמשיך לבנות שכבה שבה כל תלמיד ותלמידה מרגישים שרואים אותם, מאמינים בהם ומעניקים להם הזדמנות להשפיע. שכבה שבה הישגים לימודיים הולכים יד ביד עם ערכים, נתינה, חברות, כבוד הדדי ותחושת אחריות.", "מבחינתנו, הצלחת השכבה היא היכולת להצמיח דור של תלמידים עצמאיים, מעורבים, אכפתיים ומובילים, שיודעים לראות את האחר, להאמין בעצמם ולהבין שלכל אחד ואחת מהם יש יכולת להשפיע וליצור שינוי חיובי בסביבתם."]}]}, "grade-9": {"lead": ["ד\"ר אבי ויינברג", "רכז שכבת ט׳ · מחנך ט׳7"], "counselor": ["ענבר כפיר יפה", "יועצת השכבה"], "classes": [["ט׳1", ["מיטל ריבקין"]], ["ט׳2", ["גילי אסף", "לימור אזולאי"]], ["ט׳3", ["דקל וינקלר"]], ["ט׳4", ["רונית רבינוביץ׳"], "מורה לאנגלית"], ["ט׳5", ["אליזה סוליימנוב"]], ["ט׳6", ["הודיה גולסט"]], ["ט׳7", ["ד\"ר אבי ויינברג"]]], "sections": [{"lead": true, "p": ["שכבת ט׳ היא שנת הסיום של חטיבת הנעורים – שנה של סיכום ושל התחלה. התלמידים הם הבוגרים של החטיבה, ובעוד זמן קצר ייצאו לדרכם בתיכון. השכבה מחולקת לשבע כיתות לימוד, ואת התלמידים מלווה צוות מחנכים מסור, מקרוב – בלימודים, בחברה ובבחירות האישיות המשמעותיות של השנה הזו."]}, {"h": "העשייה החינוכית בשכבה", "p": ["אנו רוצים שהתלמידים ייצאו מהחטיבה לא רק עם ציונים ותעודה, אלא עם תשובה טובה יותר לשאלות מי אני, לאן אני שייך ומה אני יכול לתת.", "לצד הליווי בבחירת המגמות ובמעבר לתיכון, אנו מקפידים על רצינות לימודית בשנה שבה הציונים נספרים, ועל רגעים של גיבוש שכבתי שישאירו לתלמידים זיכרון טוב מהחטיבה."]}, {"h": "הקו המחבר את השנה – לראות את הזולת", "p": ["בשיעורי החינוך התלמידים עוברים מסע שמתחיל בתלמיד עצמו ומתרחב החוצה:"], "cards": [["🫂", "אני והקהילות שלי", ["מהן הקהילות שאני חלק מהן, מה אני מקבל מהן ומה הן מקבלות ממני? יחד גילינו שכשנותנים לקהילה שם ופנים, היא מפסיקה להיות רחוקה."]], ["👀", "מי נשאר בחוץ?", ["לומדים לשים לב למי שפחות רואים – בכיתה, בשכבה, בעיר ובעם."]], ["🛠️", "מהתובנה למעשה", ["מתחקרים, מתייעצים, מתכננים ויוצאים לפעול: יוזמות קטנות שתלמידי ט׳ מובילים בעצמם."]], ["🧭", "מנהיגות", ["מנהיג הוא לא רק מי שעומד בראש, אלא מי שלוקח אחריות כשאחרים מחכים."]]]}, {"h": "מה אנו מאחלים לבוגרים שלנו", "vision": true, "p": ["שיגיעו לתיכון בטוחים ביכולתם, עם עיניים פתוחות לאנשים שסביבם, ועם הידיעה שגם נער או נערה בני 15 יכולים לחולל שינוי אמיתי בקהילה שלהם."]}]}};
+  const ini=n=>n.replace(/ד"ר\s*/,'').split(' ').slice(0,2).map(w=>w[0]).join('');
+  const av=(n,cls='org-av')=>`<div class="${cls}">${PHOTOS[n]?`<img src="${PHOTOS[n]}" alt="${n}" loading="lazy">`:ini(n)}</div>`;
+  function renderGrade(id){
+    const g=GRADE_PAGES[id]; if(!g) return renderPage(id);
+    const node=(n,r,k)=>`<div class="org-node ${k}">${av(n)}<b>${n}</b><small>${r}</small></div>`;
+    const org=`<div class="org"><h2>צוות השכבה</h2>
+      <div class="org-top">${node(g.lead[0],g.lead[1],'org-lead')}${g.counselor?node(g.counselor[0],g.counselor[1],'org-co'):''}</div>
+      <div class="org-stem"></div>
+      <div class="org-row" style="--n:${g.classes.length}">${g.classes.map(([c,ns,sub])=>`<div class="org-cls"><span class="org-chip">${c}</span><div class="org-pair">${ns.map(n=>av(n)).join('')}</div><b>${ns.join(' ו')}</b>${sub?`<small>${sub}</small>`:''}</div>`).join('')}</div></div>`;
+    const secs=g.sections.map(x=>`<div class="gr-sec${x.vision?' gr-vision':''}">${x.h?`<h2>${x.h}</h2>`:''}${x.p.map(t=>`<p${x.lead?' class="gr-lead"':''}>${t}</p>`).join('')}
+      ${x.cards?`<div class="gr-cards">${x.cards.map(([i,t,ps])=>`<div class="gr-card"><h3><span aria-hidden="true">${i}</span>${t}</h3>${ps.map(q=>`<p>${q}</p>`).join('')}</div>`).join('')}</div>`:''}</div>`).join('');
+    sub.innerHTML=head(id)+`<div class="container gr-wrap">${org}${secs}${backTo(id)}</div>`+siblings(id);
+  }
   // ===== צוות בית הספר (מתוך חוברת התקנון תשפ"ז). להוספת תמונה: img:'שם-קובץ.jpg' =====
   const STAFF=[
     ['הנהלת בית הספר',[['רן סבג','מנהל בית הספר השש-שנתי ומנהל התיכון','ran-sabag.jpg'],['כוכי סולימרסקי','מנהלת חטיבת הנעורים','kochi-sulimarsky.jpg'],['אשרת לוי','סגנית מנהלת ואחראית מערכת']]],
     ['פדגוגיה וחינוך חברתי',[['אתי אוחיון','רכזת פדגוגית'],['ליאור מרום','רכזת חינוך חברתי-ערכי, חטיבת הנעורים'],['אורנית שפיר','רכזת חינוך חברתי-ערכי, התיכון'],['שיר קליין','מובילת מועצת התלמידים והמעורבות החברתית']]],
-    ['רכזי השכבות',[['גרנית יהושע',"רכזת שכבת ז'"],['נוי הובר דור',"רכזת שכבת ח'"],['אבי ויינברג',"רכז שכבת ט'"],['גיל וינטר',"רכז שכבת י'"]]],
+    ['רכזי השכבות',[['גרנית יהושע',"רכזת שכבת ז'"],['נוי דור',"רכזת שכבת ח' · מחנכת ח׳1 · מורה למתמטיקה"],['ד"ר אבי ויינברג',"רכז שכבת ט' · מחנך ט׳7"],['גיל וינטר',"רכז שכבת י'"]]],
     ['ייעוץ חינוכי',[['מורן יונה כהן',"יועצת חינוכית, שכבות ז'–ח'"],['ענבר כפיר יפה',"יועצת חינוכית, שכבת ט'"],['חן שחבר',"יועצת חינוכית, שכבת י'"]]],
     ['מגמות',[['אפרת איפרגן','מובילת מגמת התיאטרון']]],
     ['חינוך מיוחד, הכלה ותמיכה',[['דינה קורן','רכזת חינוך מיוחד, הכלה והשתלבות'],['גילי אסף','רכזת הכיתות התקשורתיות'],['רונית נס אביב','מורת תמיכה ללקויי למידה (מת"לית)']]],
     ['תחומים ומנהלה',[['מיטל ריבקין','מובילת תחום תקשוב, תקשורת ודיגיטל'],['יובל בר','רכז טיולים ושל"ח'],['הודיה לוי','רכזת ביטחון ובטיחות'],["ג'ואנה ישראל",'מזכירת בית הספר'],['נופר אשכנזי','מנהלנית בית הספר']]]
   ];
-  const STAFF_IMG={}; STAFF.forEach(([,l])=>l.forEach(([n,,img])=>{if(img)STAFF_IMG[n]=img}));
+  const STAFF_IMG=PHOTOS;
   function staffCard(name,role){
-    const img=STAFF_IMG[name], ini=name.split(' ').slice(0,2).map(w=>w[0]).join('');
-    return `<div class="st-card"><div class="st-av">${img?`<img src="${img}" alt="${name}" loading="lazy">`:ini}</div><div><b>${name}</b><span>${role}</span></div></div>`;
+    const img=STAFF_IMG[name];
+    return `<div class="st-card"><div class="st-av">${img?`<img src="${img}" alt="${name}" loading="lazy">`:ini(name)}</div><div><b>${name}</b><span>${role}</span></div></div>`;
   }
   function renderStaff(){
     sub.innerHTML=head('staff')+`<div class="container st-wrap">
@@ -1683,7 +1737,7 @@
     if(n){
       if(n.special!=='contact') restoreContact();
       const sp=n.special;
-      sp==='statement'?renderStatement():sp==='spark'?renderSpark():sp==='takanon'?renderTakanon():sp==='contact'?renderContact():sp==='principal'?renderPrincipal():sp==='exams'?renderExams(id):sp==='news'?renderNews():sp==='bells'?renderBells():sp==='staff'?renderStaff():n.kind==='index'?renderIndex(id):renderPage(id);
+      sp==='statement'?renderStatement():sp==='spark'?renderSpark():sp==='takanon'?renderTakanon():sp==='contact'?renderContact():sp==='principal'?renderPrincipal():sp==='exams'?renderExams(id):sp==='news'?renderNews():sp==='bells'?renderBells():sp==='grade'?renderGrade(id):sp==='staff'?renderStaff():n.kind==='index'?renderIndex(id):renderPage(id);
       if(sp!=='spark'&&sp!=='takanon'&&sp!=='statement') document.title=n.title+' | דרכא לאמנויות ולמדעים טירת כרמל';
       home.hidden=true; sub.hidden=false; if(!keep) window.scrollTo(0,0);
     }else{
