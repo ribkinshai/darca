@@ -12,8 +12,7 @@
       "btnLink": "#contact",
       "start": "2026-12-14T00:00:00.000Z",
       "end": "2027-01-12T20:00:00.000Z",
-      "freq": "once",
-      "off": true
+      "freq": "once"
     }
   ]
 }
