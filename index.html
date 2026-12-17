@@ -428,6 +428,7 @@
   /* ===== בועות מקצועות ===== */
   .track.art{--c1:#f28a5b;--c2:#f6a623}
   .track.sci{--c1:#9e1243;--c2:#d6456e}
+  .track.lead{--c1:#e2771b;--c2:#f6a623}
   ul.sublinks{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
   ul.sublinks li{margin:0}
   ul.sublinks a{position:relative;display:inline-flex;align-items:center;gap:8px;padding:9px 18px 9px 16px;border-radius:99px;
@@ -634,6 +635,7 @@
   body.menu-open .ql-tab{display:none}
   /* בועות המקצועות: רשת אחידה – שתי עמודות שוות בכל המסכים */
   ul.sublinks{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  ul.sublinks.one{grid-template-columns:minmax(0,1fr)!important;max-width:240px;margin-inline:auto}
   ul.sublinks a{width:100%;justify-content:center;padding:10px 12px!important;white-space:nowrap}
   @media (max-width:400px){ul.sublinks a{font-size:.92rem;gap:6px;padding:10px 8px!important}}
   /* ===== תפריט משנה מקונן (מקצועות / מגמות) ===== */
@@ -1009,12 +1011,11 @@
         <div class="track lead">
           <h3>התוצר המאחד: מנהיגות</h3>
           <p>שני העולמות נפגשים בתלמידים שיודעים לחשוב, ליצור ולהוביל.</p>
-          <a class="lead-link" href="#lead-rakefet">למגמת "רקפות" למנהיגות חינוכית ←</a>
           <div class="big" aria-hidden="true">✦</div>
         </div>
         <div class="track sci">
           <h3>מדעים ולוגיקה</h3>
-          <ul class="sublinks"><li><a href="#sci-physics"><span class="em" aria-hidden="true">⚛️</span>פיזיקה</a></li><li><a href="#sci-cs"><span class="em" aria-hidden="true">💻</span>מדעי המחשב</a></li><li><a href="#sci-biology"><span class="em" aria-hidden="true">🧬</span>ביולוגיה</a></li><li><a href="#sci-environment"><span class="em" aria-hidden="true">🌍</span>אדם וסביבה</a></li></ul>
+          <ul class="sublinks"><li><a href="#sci-physics"><span class="em" aria-hidden="true">⚛️</span>פיזיקה</a></li><li><a href="#sci-cs"><span class="em" aria-hidden="true">💻</span>מדעי המחשב</a></li><li><a href="#sci-biology"><span class="em" aria-hidden="true">🧬</span>ביולוגיה</a></li><li><a href="#sci-environment"><span class="em" aria-hidden="true">🌍</span>אדם וסביבה</a></li><li><a href="#lead-rakefet"><span class="em" aria-hidden="true">🧭</span>מנהיגות</a></li></ul>
           <div class="big" aria-hidden="true">🔬</div>
         </div>
       </div>
@@ -1281,7 +1282,7 @@
 
     'arts-sciences':{title:'אמנויות ומדעים',kind:'index',intro:'המקום שבו מדע, טכנולוגיה, אמנות ויצירה נפגשים, כדי לעצב אזרחי עתיד בעלי אופקים רחבים.'},
     'arts':{p:'arts-sciences',title:'אמנויות ויצירה',kind:'index',links:['art-dance','art-music','art-theater','art-film','art-media','art-visual'],intro:'מרחב ליצירה, לביטוי אישי ולפיתוח קול אמנותי.'},
-    'sciences':{p:'arts-sciences',title:'מדעים ולוגיקה',kind:'index',links:['sci-physics','sci-cs','sci-biology','sci-environment'],intro:'למידה מבוססת חקר, ניסוי ופתרון בעיות.'},
+    'sciences':{p:'arts-sciences',title:'מדעים ולוגיקה',kind:'index',links:['sci-physics','sci-cs','sci-biology','sci-environment','lead-rakefet'],intro:'למידה מבוססת חקר, ניסוי ופתרון בעיות.'},
     'journey':{title:'המסע הפדגוגי השש-שנתי',href:'grades'},
 
     'school-life':{title:'חיי בית הספר',kind:'index',order:['social','spark','news-page'],intro:'מעורבות חברתית, מנהיגות, פעילויות ואירועים – כל מה שקורה בבית הספר מעבר לכיתה.'},
