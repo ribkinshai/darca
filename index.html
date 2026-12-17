@@ -313,6 +313,54 @@
   .sig{max-width:560px;gap:18px}
   .st-note{color:var(--gray);font-size:.92rem;margin-top:10px}
   /* ===== לוח צלצולים ===== */
+  /* ===== טופס אישור יציאה ===== */
+  .fm-wrap{padding:30px 0 70px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:34px;align-items:start}
+  .fm-info,.fm-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 26px rgba(122,13,51,.07);padding:26px 28px}
+  .fm-info{position:sticky;top:96px}
+  .fm-info h3,.fm-card h3{margin:0 0 12px;color:var(--wine);font-size:1.15rem}
+  .fm-info p{margin:0 0 12px;line-height:1.75}
+  .fm-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+  .fm-date{background:var(--blush);border-radius:14px;padding:12px 14px;text-align:center}
+  .fm-date b{display:block;font-size:1.25rem;color:var(--wine)}
+  .fm-date span{font-size:.88rem;color:#6b5560}
+  .fm-times{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+  .fm-times span{background:#f6f1ee;border-radius:99px;padding:6px 12px;font-size:.9rem}
+  .fm-info details{border-top:1px solid var(--line);padding:10px 0}
+  .fm-info summary{cursor:pointer;font-weight:600;color:#3a2a31;list-style:none}
+  .fm-info summary::before{content:"＋";display:inline-block;width:22px;color:var(--wine)}
+  .fm-info details[open] summary::before{content:"－"}
+  .fm-info ul,.fm-info ol{margin:10px 0 4px;padding-inline-start:22px;line-height:1.8}
+  .fm-warn{background:#fff4ec;border:1px solid #f6d3bd;border-radius:14px;padding:12px 14px;font-size:.93rem;line-height:1.7;margin-top:12px}
+  .fm-sig-by{margin-top:14px;font-size:.88rem;color:#6b5560}
+  .fm-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .fm-f{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+  .fm-f label,.fm-lbl{font-weight:600;font-size:.95rem;color:#3a2a31}
+  .fm-f input,.fm-f select{margin:0;width:100%;font:inherit;padding:11px 14px;border:1.5px solid #e3d6db;border-radius:12px;background:#fff;transition:border .2s,box-shadow .2s}
+  .fm-f input:focus,.fm-f select:focus{outline:0;border-color:var(--wine);box-shadow:0 0 0 3px rgba(158,18,67,.12)}
+  .fm-pills{display:flex;flex-wrap:wrap;gap:8px}
+  .fm-pills button{font:inherit;min-width:52px;padding:9px 14px;border-radius:12px;border:1.5px solid #e3d6db;background:#fff;cursor:pointer;transition:.2s;-webkit-tap-highlight-color:transparent}
+  .fm-pills button.on{background:var(--wine);border-color:var(--wine);color:#fff}
+  .fm-route{display:none;align-items:center;gap:10px;background:linear-gradient(135deg,#eef5fc,#e3eefa);border:1px solid #cfe0f3;border-radius:14px;padding:11px 14px;margin:-4px 0 16px;font-size:.93rem;color:#1d3557}
+  .fm-route.on{display:flex}
+  .fm-check{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:1.5px solid #e3d6db;border-radius:14px;margin-bottom:10px;cursor:pointer;line-height:1.65;transition:.2s}
+  .fm-check input{width:20px;height:20px;margin-top:3px;accent-color:var(--wine);flex:none}
+  .fm-check:has(input:checked){border-color:var(--wine);background:#fdf5f8}
+  .fm-sig{position:relative;border:1.5px dashed #d6c3ca;border-radius:14px;background:#fffdfb;height:150px;touch-action:none}
+  .fm-sig canvas{width:100%;height:100%;display:block;cursor:crosshair}
+  .fm-sig .fm-ph{position:absolute;inset:0;display:grid;place-items:center;color:#b9a4ac;pointer-events:none;font-size:.95rem}
+  .fm-sig-clear{position:absolute;top:8px;left:8px;font:inherit;font-size:.82rem;border:0;background:#f1e7eb;border-radius:99px;padding:4px 10px;cursor:pointer}
+  .fm-err{color:#b3261e;font-size:.85rem;display:none}
+  .fm-f.bad .fm-err,.fm-bad .fm-err{display:block}
+  .fm-f.bad input,.fm-f.bad select{border-color:#d9534f}
+  .fm-submit{width:100%;font:inherit;font-size:1.05rem;font-weight:600;border:0;border-radius:99px;padding:14px;background:var(--wine);color:#fff;cursor:pointer;margin-top:8px}
+  .fm-submit:hover{background:var(--wine-dark)}
+  .fm-note{font-size:.85rem;color:#7a6870;margin-top:10px;text-align:center}
+  .fm-done{text-align:center}
+  .fm-done .ok{width:64px;height:64px;border-radius:50%;background:#e7f6ec;color:#1e7b3c;display:grid;place-items:center;font-size:2rem;margin:4px auto 12px}
+  .fm-sum{text-align:right;background:#faf6f4;border-radius:14px;padding:14px 16px;margin:16px 0;line-height:1.9;font-size:.95rem}
+  .fm-sum img{max-width:220px;display:block;margin-top:6px;background:#fff;border-radius:8px;border:1px solid var(--line)}
+  .fm-demo{display:inline-block;background:#fff4ec;color:#a4501b;border-radius:99px;padding:4px 12px;font-size:.85rem;margin-bottom:8px}
+  @media (max-width:900px){.fm-wrap{grid-template-columns:1fr}.fm-info{position:static}.fm-row{grid-template-columns:1fr}}
   .bl-wrap{padding:34px 0 70px;display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:40px;align-items:start}
   .bl-list{background:#fff;border-radius:20px;box-shadow:0 8px 26px rgba(122,13,51,.07);border:1px solid var(--line);overflow:hidden}
   .bl-row{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:14px;padding:13px 20px;border-bottom:1px solid var(--line);transition:background .3s}
@@ -1306,7 +1354,8 @@
     'procedures':{"p": "parents-info", "title": "עיקרי הנהלים", "itemsTitle": "הנהלים בקצרה", "desc": "קשר עם בית הספר, נוכחות ושחרורים, טלפונים ניידים ותלבושת", "intro": "הנהלים המרכזיים שחשוב להורים ולתלמידים להכיר, בקצרה. הנוסח המלא והמחייב מופיע ב<a href=\"#takanon\">תקנון בית הספר</a>.", "items": ["<b>קשר עם בית הספר</b> – כל הפניות למורים, למחנכים, ליועצות ולבעלי התפקידים מתבצעות דרך מערכת המשו\"ב. מענה יינתן תוך 24 שעות בימים א׳–ה׳, בין 08:00 ל-19:00.", "<b>פניות דחופות</b> – במקרים דחופים בלבד (בריאות או בטיחות) פונים ישירות למחנך/ת הכיתה.", "<b>פגישות</b> – בתיאום מראש בשעות הקבלה של המורים. כניסת הורים לבית הספר בתיאום מראש.", "<b>איחורים</b> – כניסה לשיעור בחלוף 10 דקות ומעלה נרשמת כחיסור.", "<b>שחרור במהלך היום</b> – רק באישור חתום של המחנכת, רכזת השכבה או היועצת, ולאחר שיחת טלפון עם ההורים. לא משחררים על סמך הודעת טקסט או וואטסאפ.", "<b>חטיבת הנעורים</b> – תלמידי ז׳–ט׳ לא ישוחררו לפני 11:40, אלא בליווי הורה או מבוגר מטעמו משער בית הספר.", "<b>שחרור מתוכנן</b> – יש לעדכן את המחנכת במשו\"ב עד 08:20 בבוקר אותו יום.", "<b>בית ספר ללא טלפונים</b> – החל מ-15.12.2026 הטלפונים והשעונים החכמים מופקדים בארונית הכיתתית הנעולה. בחטיבת הנעורים – לכל אורך היום; בתיכון – בזמן השיעורים בלבד.", "<b>קשר בשעת חירום</b> – בכל צורך דחוף במהלך היום אפשר לפנות למזכירות בית הספר.", "<b>תלבושת אחידה</b> – חולצה חלקה עם סמל בית הספר, בחטיבת הנעורים ובתיכון.", "<b>נסיעות לחו\"ל</b> – בית הספר אינו מוסמך לאשר נסיעות בזמן הלימודים, והן נחשבות להיעדרות בלתי מוצדקת."]},
     'parents-council':{"p": "parents-info", "title": "הנהגת הורים", "tag": "הנהגת ההורים · דרכא לאמנויות ולמדעים", "desc": "שותפות בין הבית, בית הספר והקהילה – דבר יו\"ר הנהגת ההורים", "intro": "הנהגת ההורים בבית הספר רואה בחינוך שליחות משותפת, הנשענת על שותפות אמיתית בין הבית, בית הספר והקהילה. אנו מאמינים כי תפקידו של בית הספר אינו מסתכם בהקניית ידע בלבד, אלא ביצירת מרחב בטוח, מצמיח ומשמעותי עבור כל תלמיד ותלמידה – מרחב הרואה את הילד בשלמותו: את נפשו, כוחותיו, חלומותיו, קשייו וייחודו.\n\nבליבת העשייה שלנו עומדת הדאגה לרווחתם הרגשית והחברתית של הילדים, לחיזוק תחושת השייכות שלהם ולפיתוח חוסן אישי וקהילתי. אנו שואפים להיות שותפים בקידום אקלים בית ספרי מכבד, קשוב ומכיל, שבו כל תלמיד ותלמידה ירגישו נראים, נשמעים ובעלי ערך.\n\nלצד ההיבטים הרגשיים והחברתיים, אנו רואים חשיבות גדולה גם בטיפוח מצוינות לימודית, סקרנות אינטלקטואלית וחתירה מתמדת להתפתחות אישית. כבית ספר לאמנויות ומדעים, אנו מאמינים בחיבור ייחודי בין ידע, יצירה, חקר ודמיון – חיבור הנוגע הן ברוח האדם והן במיומנויות העתיד. שילוב האמנויות והמדעים מאפשר לתלמידים ולתלמידות לפתח חשיבה ביקורתית ויצירתית, גמישות מחשבתית, יכולת פתרון בעיות, עבודת צוות, ביטוי אישי וחדשנות – כלים חיוניים לעולם משתנה ומורכב.\n\nהנהגת ההורים פועלת לחיזוק הקשר בין תלמידים ותלמידות, בין שכבות גיל שונות, בין הורים לצוות החינוכי, בין הנהגת ההורים למועצת התלמידים, ובין בית הספר לקהילה הסובבת אותו. אנו מאמינים כי חינוך מיטבי נבנה מתוך דיאלוג, אחריות הדדית, מעורבות ותחושת שייכות, ומתוך הבנה שכל ילד וילדה זקוקים למבוגרים משמעותיים המאמינים בהם ומלווים אותם בדרך.\n\nכחלק מהחזון שלנו, אנו מבקשים לקדם יוזמות המחזקות ערכים של כבוד, סולידריות, נתינה, יצירתיות, אחריות חברתית ומעורבות בקהילה. יחד עם הנהלת בית הספר, הצוותים החינוכיים ומועצת התלמידים, נפעל ליצירת סביבה המעודדת צמיחה אישית, קשרים אנושיים מיטיבים, חוסן נפשי ותחושת מסוגלות.\n\nאנו מאמינים כי כאשר הבית ובית הספר פועלים יחד מתוך אמון, הקשבה ושיתוף פעולה, הילדים מרוויחים מרחב חינוכי שלם יותר, עמוק יותר ובטוח יותר לצמוח בו.\n\n<span class=\"sig\"><span class=\"sig-av\"><img src=\"liron-agami.jpg?v=5\" alt=\"לירון עג'מי\"></span><span class=\"sig-tx\"><b>לירון עג'מי</b><small>יו\"ר הנהגת הורי בית הספר</small><small>יו\"ר הנהגת ההורים העירונית, טירת כרמל</small><span class=\"sig-ct\"><a href=\"mailto:lironagami160781@gmail.com\" dir=\"ltr\">lironagami160781@gmail.com</a><a href=\"tel:+972506776143\" dir=\"ltr\">050-6776143</a></span></span></span>"},
     'payments':{p:'parents-info',title:'תשלומי הורים',todo:'להשלמה: פירוט התשלומים וקישור למערכת התשלום.'},
-    'forms':{p:'parents-info',title:'מידע וטפסים',todo:'להשלמה: אישורים, טפסים להורדה ולוח חופשות.'},
+    'forms':{p:'parents-info',title:'מידע וטפסים',kind:'index',desc:'אישורים וטפסים דיגיטליים למילוי ולשליחה מהטלפון או מהמחשב',intro:'אישורים וטפסים דיגיטליים – ממלאים, חותמים ושולחים ישירות לרכז/ת השכבה, מהטלפון או מהמחשב.'},
+    'form-rng':{p:'forms',title:'אישור יציאה – תכנית RNG במכון רפאל',special:'tripform',tag:'ימי העשרה לימודית · מכון דוד, קריית מוצקין',desc:'אישור הורים ליציאה לשני ימי העשרה במסגרת תכנית RNG – Generation Next Rafael'},
 
     'exams':{p:'parents-info',title:'לוח מבחנים ואירועים',special:'exams',desc:'מבחנים, טיולים, טקסים ואירועים לכל שכבה'},
     'exams-ms':{p:'middle-school',title:'לוח מבחנים ואירועים',special:'exams',grade:'ז',desc:"מבחנים ואירועים בשכבות ז'–ט'"},
@@ -1745,6 +1794,82 @@
   // ===== לוח צלצולים (ימים א׳–ו׳) =====
   const BELLS=[['1','שיעור 1','08:20','09:05'],['2','שיעור 2','09:05','09:50'],['b','הפסקה','09:50','10:10'],['3','שיעור 3','10:10','10:55'],['4','שיעור 4','10:55','11:40'],['b','הפסקה','11:40','11:55'],['5','שיעור 5','11:55','12:40'],['6','שיעור 6','12:40','13:25'],['b','הפסקה','13:25','13:30'],['7','שיעור 7','13:30','14:10'],['8','שיעור 8','14:10','14:50'],['b','הפסקה','14:50','14:55'],['9','שיעור 9','14:55','15:35']];
   let bellTimer=null;
+  // ===== טופס אישור יציאה: ניתוב לפי שכבה. כשיהיו כתובות – למלא email לכל שכבה =====
+  const GRADE_COORD={
+    'ז':{name:'גרנית יהושע',email:''},
+    'ח':{name:'נוי דור',email:''},
+    'ט':{name:'ד"ר אבי ויינברג',email:''},
+    'י':{name:'גיל וינטר',email:''},
+    'יא':{name:'',email:''},
+    'יב':{name:'',email:''}
+  };
+  const GRADE_LBL={'ז':'ז׳','ח':'ח׳','ט':'ט׳','י':'י׳','יא':'י״א','יב':'י״ב'};
+  function renderTripForm(id){
+    const today=new Date().toLocaleDateString('he-IL');
+    sub.innerHTML=head(id)+`<div class="container"><div class="fm-wrap">
+      <aside class="fm-info">
+        <h3>פרטי היציאה</h3>
+        <p>במסגרת תכנית <b>RNG – Generation Next Rafael</b>, המתקיימת בשיתוף עיריית טירת כרמל ומכון רפאל, התלמידות ייצאו לשני ימי העשרה לימודית במכון דוד בקריית מוצקין. במפגשים יפגשו התלמידות מדעניות מובילות מחברת רפאל, ייחשפו לטכנולוגיות פורצות דרך וישתתפו בסדנאות העשרה, ניסויים ופאנלים עם נשים מובילות בתחום.</p>
+        <div class="fm-dates"><div class="fm-date"><b>21.12.26</b><span>יום שני · י״א בטבת</span></div><div class="fm-date"><b>4.1.27</b><span>יום שני · כ״ה בטבת</span></div></div>
+        <div class="fm-times"><span>🕗 כינוס בשער ב־7:50</span><span>🚌 יציאה 8:00</span><span>⏱ מפגש 9:00–13:30</span><span>🏫 חזרה משוערת 14:15</span></div>
+        <details><summary>ציוד חובה</summary><ul><li>תלבושת בית ספר</li><li>נעליים סגורות</li><li>כריך ומים (תינתן ארוחת צהריים במכון דוד)</li><li>כלי כתיבה</li></ul></details>
+        <details><summary>הוראות הביטחון והבטיחות</summary><ol><li>יש להיצמד לקבוצה, אין לעזוב ללא אישור אחראי טיול בלבד.</li><li>בזמן הנסיעה חובה לחגור חגורת בטיחות, אין לקום מכל סיבה משך כל זמן הנסיעה.</li><li>יש ללכת אחרי המדריך ולפני המאסף, אין לעשות קיצורי דרך.</li><li>חציית כבישים רק בליווי ובהנחיית המורים.</li><li>אין ביטוח על ציוד אישי, יש להימנע מלהגיע עם פריטים יקרי ערך.</li><li>יש להקפיד על ניקיון השטח והאוטובוס.</li></ol></details>
+        <div class="fm-warn"><b>שימו לב:</b> תלמידות חולות אסתמה ו/או בעלות בעיה רפואית אחרת חייבות להביא תרופות לפי הצורך. חולת אסתמה חייבת להביא משאף, אלא אם רופא קבע אחרת באישור כשרות רפואית.<br>אם קיימת מגבלה רפואית – יש לדווח למחנך/ת <b>עד שבוע לפני הסיור</b> ולצרף אישור כשרות רפואית. האישור חייב לכלול את המשפט "יכול/ה להשתתף בסיור על כל חלקיו" או "לא יכול/ה להשתתף בכנס", ואם יש מגבלות – מה הן, אילו תרופות יש להביא ומה לעשות במקרה של בעיה רפואית.</div>
+        <div class="fm-sig-by">אבי ויינברג, רכז השכבה · אושרת לוי, סגנית בית הספר · כוכי סולימרסקי, מנהלת חטיבת הביניים</div>
+      </aside>
+      <form class="fm-card" id="tripForm" novalidate>
+        <h3>אישור הורים</h3>
+        <div class="fm-f" data-k="grade"><span class="fm-lbl">שכבה</span><div class="fm-pills" id="fmGrade">${Object.keys(GRADE_LBL).map(g=>`<button type="button" data-g="${g}">${GRADE_LBL[g]}</button>`).join('')}</div><span class="fm-err">יש לבחור שכבה</span></div>
+        <div class="fm-route" id="fmRoute"><span aria-hidden="true">📨</span><span id="fmRouteTx"></span></div>
+        <div class="fm-row">
+          <div class="fm-f" data-k="cls"><label for="fmCls">כיתה</label><select id="fmCls" disabled><option value="">קודם בוחרים שכבה</option></select><span class="fm-err">יש לבחור כיתה</span></div>
+          <div class="fm-f" data-k="student"><label for="fmStudent">שם התלמיד/ה</label><input id="fmStudent" autocomplete="off"><span class="fm-err">יש למלא את שם התלמיד/ה</span></div>
+        </div>
+        <div class="fm-row">
+          <div class="fm-f" data-k="parent"><label for="fmParent">שם ההורה</label><input id="fmParent" autocomplete="name"><span class="fm-err">יש למלא את שם ההורה</span></div>
+          <div class="fm-f" data-k="phone"><label for="fmPhone">טלפון ההורה</label><input id="fmPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right"><span class="fm-err">יש למלא מספר טלפון תקין</span></div>
+        </div>
+        <p style="margin:2px 0 10px;line-height:1.7">קראנו יחד עם בננו/בתנו את החוזר בדבר היציאה לימי העשרה לימודית במכון דוד בקריית מוצקין. ברורים ומובנים לנו ולילדנו כללי ההתנהגות, הוראות הבטיחות, הביטחון והנהלים המחייבים ביום היציאה לכנס, שעת היציאה ומקום ההתכנסות והפיזור, ואנו מסכימים לזאת.</p>
+        <div class="fm-bad0" data-k="c1"><label class="fm-check"><input type="checkbox" id="fmC1"><span>לא ידוע לנו על מגבלה רפואית <b>המונעת / מפריעה</b> לבננו/בתנו להשתתף ביום העשרה לימודית במכון דוד הנמצא בקריית מוצקין.</span></label><span class="fm-err" style="margin:-4px 0 8px">אם קיימת מגבלה רפואית – יש לפנות למחנך/ת לפני מילוי הטופס</span></div>
+        <div data-k="c2"><label class="fm-check"><input type="checkbox" id="fmC2"><span>אנו מאשרים בחתימתנו <b>לבננו / בתנו</b> השתתפות מלאה ופעילה בסיור. במידת הצורך אנו מתחייבים להגיע למקום הפעילות ולאסוף את בננו / בתנו.</span></label><span class="fm-err" style="margin:-4px 0 8px">יש לאשר את ההצהרה</span></div>
+        <div class="fm-f" data-k="sig" style="margin-top:8px"><span class="fm-lbl">חתימת ההורה</span><div class="fm-sig"><canvas id="fmSig"></canvas><span class="fm-ph" id="fmSigPh">חתמו כאן עם האצבע או העכבר</span><button type="button" class="fm-sig-clear" id="fmSigClr">ניקוי</button></div><span class="fm-err">יש לחתום</span></div>
+        <div class="fm-f"><span class="fm-lbl">תאריך</span><div>${today}</div></div>
+        <button class="fm-submit" type="submit">שליחת האישור</button>
+        <div class="fm-note">האישור יישלח ישירות לרכז/ת השכבה שנבחרה.</div>
+      </form>
+    </div>${backTo(id)}</div>`+siblings(id);
+    const f=document.getElementById('tripForm'), cls=document.getElementById('fmCls'), rt=document.getElementById('fmRoute'), rtx=document.getElementById('fmRouteTx');
+    let grade='';
+    f.querySelectorAll('#fmGrade button').forEach(b=>b.onclick=()=>{
+      grade=b.dataset.g; f.querySelectorAll('#fmGrade button').forEach(x=>x.classList.toggle('on',x===b));
+      cls.disabled=false; cls.innerHTML='<option value="">בחירת כיתה</option>'+[1,2,3,4,5,6,7].map(n=>`<option>${GRADE_LBL[grade]}${n}</option>`).join('');
+      const c=GRADE_COORD[grade]; rtx.innerHTML=`הטופס יישלח אל <b>רכז/ת שכבה ${GRADE_LBL[grade]}${c.name?' – '+c.name:''}</b>`; rt.classList.add('on');
+      b.closest('.fm-f').classList.remove('bad');
+    });
+    // signature pad
+    const cv=document.getElementById('fmSig'), ph=document.getElementById('fmSigPh'); let ctx,drawn=false,down=false,last=null;
+    const fit=()=>{const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx=cv.getContext('2d');ctx.scale(d,d);ctx.lineWidth=2.4;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#1d2a4a';drawn=false;ph.style.display=''};
+    fit();
+    const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+    cv.addEventListener('pointerdown',e=>{down=true;last=pt(e);cv.setPointerCapture(e.pointerId)});
+    cv.addEventListener('pointermove',e=>{if(!down)return;const p=pt(e);ctx.beginPath();ctx.moveTo(...last);ctx.lineTo(...p);ctx.stroke();last=p;if(!drawn){drawn=true;ph.style.display='none';cv.closest('.fm-f').classList.remove('bad')}});
+    ['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,()=>down=false));
+    document.getElementById('fmSigClr').onclick=fit;
+    f.addEventListener('input',e=>{const w=e.target.closest('[data-k]');w&&w.classList.remove('bad')});
+    f.addEventListener('change',e=>{const w=e.target.closest('[data-k]');w&&w.classList.remove('bad','fm-bad')});
+    f.onsubmit=e=>{e.preventDefault();
+      const v=id=>document.getElementById(id).value.trim(), bad=[];
+      const chk=(k,ok)=>{const w=f.querySelector(`[data-k="${k}"]`);w.classList.toggle(w.classList.contains('fm-f')?'bad':'fm-bad',!ok);if(!ok)bad.push(w)};
+      chk('grade',!!grade); chk('cls',!!cls.value); chk('student',!!v('fmStudent')); chk('parent',!!v('fmParent'));
+      chk('phone',/^0\d{1,2}-?\d{7}$/.test(v('fmPhone').replace(/[\s]/g,''))); chk('c1',document.getElementById('fmC1').checked); chk('c2',document.getElementById('fmC2').checked); chk('sig',drawn);
+      if(bad.length){bad[0].scrollIntoView({behavior:'smooth',block:'center'});return}
+      const c=GRADE_COORD[grade], sig=cv.toDataURL('image/png');
+      f.innerHTML=`<div class="fm-done"><div class="ok">✓</div>${c.email?'':'<span class="fm-demo">מצב הדגמה – הטופס לא נשלח בפועל</span>'}<h3>האישור התקבל, תודה!</h3>
+        <p>${c.email?'האישור נשלח':'כשתוגדר כתובת מייל, האישור יישלח'} אל רכז/ת שכבה ${GRADE_LBL[grade]}${c.name?' – '+c.name:''}.</p>
+        <div class="fm-sum"><b>התלמיד/ה:</b> ${esc(v('fmStudent'))} · כיתה ${cls.value}<br><b>ההורה:</b> ${esc(v('fmParent'))} · <span dir="ltr">${esc(v('fmPhone'))}</span><br><b>אין מגבלה רפואית ידועה:</b> ✓ &nbsp; <b>מאשרים השתתפות מלאה:</b> ✓<br><b>תאריך:</b> ${today}<br><b>חתימה:</b><img src="${sig}" alt="חתימת ההורה"></div></div>`;
+      f.scrollIntoView({behavior:'smooth',block:'start'});
+    };
+  }
   function renderBells(){
     sub.innerHTML=head('schedule')+`<div class="container"><div class="bl-wrap">
       <div class="bl-list">${BELLS.map(([k,l,a,b],i)=>`<div class="bl-row${k==='b'?' brk':''}" data-i="${i}"><span class="bl-num">${k==='b'?'☕':k}</span><b>${l}</b><span class="bl-time">${a}–${b}</span></div>`).join('')}</div>
@@ -1808,7 +1933,7 @@
     if(n){
       if(n.special!=='contact') restoreContact();
       const sp=n.special;
-      sp==='statement'?renderStatement():sp==='spark'?renderSpark():sp==='takanon'?renderTakanon():sp==='contact'?renderContact():sp==='principal'?renderPrincipal():sp==='exams'?renderExams(id):sp==='news'?renderNews():sp==='bells'?renderBells():sp==='grade'?renderGrade(id):sp==='staff'?renderStaff():n.kind==='index'?renderIndex(id):renderPage(id);
+      sp==='statement'?renderStatement():sp==='spark'?renderSpark():sp==='takanon'?renderTakanon():sp==='contact'?renderContact():sp==='principal'?renderPrincipal():sp==='exams'?renderExams(id):sp==='news'?renderNews():sp==='bells'?renderBells():sp==='grade'?renderGrade(id):sp==='staff'?renderStaff():sp==='tripform'?renderTripForm(id):n.kind==='index'?renderIndex(id):renderPage(id);
       if(sp!=='spark'&&sp!=='takanon'&&sp!=='statement') document.title=n.title+' | דרכא לאמנויות ולמדעים טירת כרמל';
       home.hidden=true; sub.hidden=false; if(!keep) window.scrollTo(0,0);
     }else{
