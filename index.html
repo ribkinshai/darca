@@ -1874,6 +1874,7 @@
       chk('phone',/^0\d{1,2}-?\d{7}$/.test(v('fmPhone').replace(/[\s]/g,''))); chk('c1',document.getElementById('fmC1').checked); chk('c2',document.getElementById('fmC2').checked); chk('sig',drawn);
       if(bad.length){bad[0].scrollIntoView({behavior:'smooth',block:'center'});return}
       const c=GRADE_COORD[grade], sig=cv.toDataURL('image/png');
+      window.gcEvent&&window.gcEvent('טופס: אישור יציאה RNG','נשלח אישור – שכבה '+GRADE_LBL[grade]);
       f.innerHTML=`<div class="fm-done"><div class="ok">✓</div>${c.email?'':'<span class="fm-demo">מצב הדגמה – הטופס לא נשלח בפועל</span>'}<h3>האישור התקבל, תודה!</h3>
         <p>${c.email?'האישור נשלח':'כשתוגדר כתובת מייל, האישור יישלח'} אל רכז/ת שכבה ${GRADE_LBL[grade]}${c.name?' – '+c.name:''}.</p>
         <div class="fm-sum"><b>התלמיד/ה:</b> ${esc(v('fmStudent'))} · כיתה ${cls.value}<br><b>ההורה:</b> ${esc(v('fmParent'))} · <span dir="ltr">${esc(v('fmPhone'))}</span><br><b>אין מגבלה רפואית ידועה:</b> ✓ &nbsp; <b>מאשרים השתתפות מלאה:</b> ✓<br><b>תאריך:</b> ${today}<br><b>חתימה:</b><img src="${sig}" alt="חתימת ההורה"></div></div>`;
@@ -2035,6 +2036,36 @@
     }
     t.style.display='block'; btn.disabled=false; btn.textContent=lbl;
   });
+</script>
+<script>
+/* ===== סטטיסטיקת כניסות (GoatCounter – ללא עוגיות, ללא איסוף מידע אישי) ===== */
+(function(){
+  const GC_CODE='darca-art-sc';
+  if(!GC_CODE||/^(localhost|127\.)/.test(location.hostname)) return;
+  window.goatcounter={no_onload:true};
+  const sc=document.createElement('script'); sc.async=true; sc.src='https://gc.zgo.at/count.js';
+  sc.dataset.goatcounter='https://'+GC_CODE+'.goatcounter.com/count';
+  const onSub=()=>{const sp=document.getElementById('subpage');return sp&&!sp.hidden};
+  const pathNow=()=>onSub()?'/'+decodeURIComponent(location.hash.replace(/^#\/?/,'')):'/';
+  const titleNow=()=>onSub()?document.title.split(' | ')[0]:'דף הבית';
+  let last='';
+  const hit=()=>setTimeout(()=>{const p=pathNow(); if(p===last||!window.goatcounter||!window.goatcounter.count) return; last=p; window.goatcounter.count({path:p,title:titleNow()})},300);
+  const ev=(name,title)=>{try{window.goatcounter.count({path:name,title:title||name,event:true})}catch(e){}};
+  window.gcEvent=ev;
+  sc.onload=()=>{hit();window.addEventListener('hashchange',hit)};
+  document.head.appendChild(sc);
+  // לחיצות חשובות: הרשמה, טלפון, מייל, וואטסאפ, הורדת קבצים, רשתות חברתיות
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]'); if(!a) return; const h=a.getAttribute('href');
+    if(/join\.html/.test(h)) ev('לחיצה: הרשמה למצטרפים');
+    else if(h.startsWith('tel:')) ev('לחיצה: חיוג','טלפון '+h.slice(4));
+    else if(h.startsWith('mailto:')) ev('לחיצה: מייל',h.slice(7));
+    else if(/wa\.me|whatsapp/.test(h)) ev('לחיצה: וואטסאפ');
+    else if(/\.pdf($|\?)/i.test(h)) ev('הורדה: '+h.split('/').pop().split('?')[0]);
+    else if(/facebook\.com/.test(h)) ev('לחיצה: פייסבוק');
+    else if(/instagram\.com/.test(h)) ev('לחיצה: אינסטגרם');
+  },true);
+})();
 </script>
 </body>
 </html>

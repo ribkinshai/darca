@@ -25,6 +25,13 @@
   .grid{display:grid;gap:12px}
   .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
   @media (max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+  .st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .st-box{background:linear-gradient(135deg,#fdf1f4,#fff7ef);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+  .st-box b{display:block;font-size:2rem;color:var(--wine);line-height:1.2}
+  .st-box span{font-size:.9rem;color:#6b5560}
+  .st-list{display:grid;gap:8px}
+  .st-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  .st-row b{color:var(--wine);font-variant-numeric:tabular-nums}
   .btn{font:inherit;font-weight:700;border:0;border-radius:99px;padding:10px 20px;cursor:pointer;background:var(--wine);color:#fff}
   .btn.alt{background:#fff;color:var(--wine);border:1.5px solid var(--wine)}
   .btn.pub{background:linear-gradient(135deg,var(--wine),var(--pink));font-size:1.05rem;padding:12px 26px}
@@ -106,6 +113,7 @@
       <button type="button" role="tab" aria-selected="false" data-tab="news">חדשות</button>
       <button type="button" role="tab" aria-selected="false" data-tab="popups">פופ-אפים</button>
       <button type="button" role="tab" aria-selected="false" data-tab="content">תכני האתר</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="stats">כניסות לאתר</button>
     </div>
 
     <!-- ===== לוח מבחנים ===== -->
@@ -157,6 +165,20 @@
         </div>
         <p class="muted">חלונית קטנה שקופצת למבקרים כשהם נכנסים לאתר, במחשב ובטלפון. קובעים מתי היא מתחילה להופיע ומתי היא מפסיקה. אם כמה פופ-אפים פעילים באותו זמן, יוצג העליון ברשימה. כדי לראות שוב פופ-אפ שכבר סגרתם, פתחו את האתר בחלון גלישה בסתר.</p>
         <div id="popupList"></div>
+      </section>
+    </div>
+
+    <!-- ===== כניסות לאתר ===== -->
+    <div id="tab-stats" hidden>
+      <section class="box">
+        <h2>כניסות לאתר</h2>
+        <div class="st-grid" id="stTotals"></div>
+        <h3 style="margin:22px 0 10px">עמודים מרכזיים <small style="font-weight:400;color:#7a6870">(מאז ההקמה)</small></h3>
+        <div class="st-list" id="stPages"></div>
+        <h3 style="margin:22px 0 10px">פעולות חשובות <small style="font-weight:400;color:#7a6870">(מאז ההקמה)</small></h3>
+        <div class="st-list" id="stEvents"></div>
+        <p id="stMsg" style="color:#7a6870;font-size:.92rem;margin-top:16px"></p>
+        <div class="row" style="margin-top:14px"><a class="btn" id="stDash" target="_blank" rel="noopener">לדוח המלא (מקורות, מכשירים, ערים)</a><button class="btn alt sm" type="button" onclick="loadStats(true)">רענון</button></div>
       </section>
     </div>
 
@@ -264,10 +286,41 @@
   $('forgetBtn').onclick=()=>{['owner','repo','branch','token'].forEach(k=>store.del('ga-'+k));$('token').value='';$('app').hidden=true;$('pubBar').hidden=true;msg('connectMsg','info','הקוד נמחק מהדפדפן הזה.')};
   if(cfg.token) connect();
 
+  // ---------- כניסות לאתר (GoatCounter) ----------
+  const GC_CODE='darca-art-sc';
+  const GC_PAGES=[['/','דף הבית'],['/staff','צוות בית הספר'],['/grade-8',"שכבת ח'"],['/grade-9',"שכבת ט'"],['/student-council','מועצת התלמידים'],['/sci-biology','מגמת ביולוגיה'],['/lead-rakefet','מגמת מנהיגות'],['/schedule','לוח צלצולים'],['/exams','לוח מבחנים ואירועים'],['/form-rng','טופס אישור יציאה RNG']];
+  const GC_EVENTS=[['לחיצה: הרשמה למצטרפים','לחיצות על "הרשמה למצטרפים"'],['טופס: אישור יציאה RNG','אישורי יציאה שנשלחו'],['לחיצה: חיוג','לחיצות על מספר טלפון'],['לחיצה: וואטסאפ','לחיצות על וואטסאפ'],['לחיצה: פייסבוק','מעברים לפייסבוק'],['לחיצה: אינסטגרם','מעברים לאינסטגרם']];
+  let stLoaded=false;
+  async function gcCount(path,q){
+    const r=await fetch('https://'+GC_CODE+'.goatcounter.com/counter/'+encodeURIComponent(path)+'.json'+(q?'?'+q:''),{cache:'no-store'});
+    if(r.status===404) return '0'; if(!r.ok) throw new Error(r.status); return (await r.json()).count;
+  }
+  async function loadStats(force){
+    if(stLoaded&&!force) return; stLoaded=true;
+    $('stDash').href='https://'+GC_CODE+'.goatcounter.com';
+    const T=[['week','ב־7 הימים האחרונים'],['month','ב־30 הימים האחרונים'],['year','בשנה האחרונה'],['','מאז ההקמה']];
+    $('stTotals').innerHTML=T.map(([q,l])=>`<div class="st-box"><b>…</b><span>מבקרים ${l}</span></div>`).join('');
+    $('stMsg').textContent='';
+    try{
+      const tot=await Promise.all(T.map(([q])=>gcCount('TOTAL',q?'start='+q:'')));
+      $('stTotals').innerHTML=T.map(([q,l],i)=>`<div class="st-box"><b>${tot[i]}</b><span>מבקרים ${l}</span></div>`).join('');
+      const pg=await Promise.all(GC_PAGES.map(([p])=>gcCount(p).catch(()=>'–')));
+      $('stPages').innerHTML=GC_PAGES.map(([p,l],i)=>`<div class="st-row"><span>${l}</span><b>${pg[i]}</b></div>`).join('');
+      const evs=await Promise.all(GC_EVENTS.map(([p])=>gcCount(p).catch(()=>'–')));
+      $('stEvents').innerHTML=GC_EVENTS.map(([p,l],i)=>`<div class="st-row"><span>${l}</span><b>${evs[i]}</b></div>`).join('');
+      $('stMsg').textContent='המספרים הם מבקרים ייחודיים. מתעדכן בכל כניסה ללשונית.';
+    }catch(e){
+      $('stTotals').innerHTML='';
+      $('stMsg').textContent='עוד אין נתונים להצגה. צריך לפתוח חשבון בשירות הסטטיסטיקה ולהפעיל בו את הצגת המונה – ההוראות נמצאות אצל מי שבנה את האתר.';
+    }
+  }
+  window.loadStats=loadStats;
+
   // ---------- tabs ----------
   document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
     document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
-    ['exams','news','popups','content'].forEach(t=>$('tab-'+t).hidden=b.dataset.tab!==t);
+    ['exams','news','popups','content','stats'].forEach(t=>$('tab-'+t).hidden=b.dataset.tab!==t);
+    if(b.dataset.tab==='stats') loadStats();
   });
   const markDirty=k=>{dirty[k]=true;const parts=[];if(dirty.exams)parts.push('לוח המבחנים והאירועים');if(dirty.news)parts.push('החדשות');if(dirty.popups)parts.push('הפופ-אפים');if(dirty.content)parts.push('תכני האתר');$('dirtyMsg').textContent=parts.length?'יש שינויים שלא פורסמו: '+parts.join(' ו'):'אין שינויים שלא פורסמו.'};
   addEventListener('beforeunload',e=>{if(dirty.exams||dirty.content||dirty.news||dirty.popups){e.preventDefault();e.returnValue=''}});
