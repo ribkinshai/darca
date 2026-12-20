@@ -780,11 +780,11 @@
    "date": "2026-12-15"
   },
   {
-   "id": "g87",
+   "id": "g6d3eda7630",
    "src": "gantt",
    "type": "exam",
    "grade": "ט",
-   "subject": "מבחן שכבתי במתמטיקה שעות 2+1",
+   "subject": "מבחן שכבתי במתמטיקה שעות 2+1 ט2+ט3 יום שדה דקל+יובל+גילי",
    "date": "2026-12-17"
   },
   {
@@ -804,12 +804,52 @@
    "date": "2026-12-22"
   },
   {
+   "id": "g6ecb93dd4c",
+   "src": "gantt",
+   "type": "trip",
+   "grade": "ט",
+   "subject": "ט4- יום שדה",
+   "date": "2026-12-23"
+  },
+  {
    "id": "g90",
    "src": "gantt",
    "type": "event",
    "grade": "all",
    "subject": "מועד בחינה אחרונה",
    "date": "2026-12-24"
+  },
+  {
+   "id": "ga9351469a7",
+   "src": "gantt",
+   "type": "trip",
+   "grade": "ט",
+   "subject": "ח2- יום שדה",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "gae8ac28db0",
+   "src": "gantt",
+   "type": "trip",
+   "grade": "ט",
+   "subject": "ט7- יום שדה",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "ga6a6e61f01",
+   "src": "gantt",
+   "type": "trip",
+   "grade": "ט",
+   "subject": "ט1+ט5- יום שדה",
+   "date": "2026-12-30"
+  },
+  {
+   "id": "gee152d109b",
+   "src": "gantt",
+   "type": "trip",
+   "grade": "ט",
+   "subject": "יום שדה- ט6",
+   "date": "2027-01-06"
   },
   {
    "id": "g92",
@@ -854,6 +894,38 @@
    "grade": "all",
    "subject": "מחצית ב",
    "date": "2027-01-31"
+  },
+  {
+   "id": "ga915865de7",
+   "src": "gantt",
+   "type": "event",
+   "grade": "ז",
+   "subject": "התנדבות בחקלאות",
+   "date": "2027-01-31"
+  },
+  {
+   "id": "g9308722f0c",
+   "src": "gantt",
+   "type": "event",
+   "grade": "ח",
+   "subject": "התנדבות בחקלאות",
+   "date": "2027-02-01"
+  },
+  {
+   "id": "g9ab187c5d2",
+   "src": "gantt",
+   "type": "event",
+   "grade": "ט",
+   "subject": "התנדבות בחקלאות",
+   "date": "2027-02-02"
+  },
+  {
+   "id": "g67fa6b66b7",
+   "src": "gantt",
+   "type": "event",
+   "grade": "י",
+   "subject": "התנדבות בחקלאות",
+   "date": "2027-02-02"
   },
   {
    "id": "g97",
