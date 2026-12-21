@@ -852,6 +852,37 @@
   .f-grid{grid-template-columns:1fr!important}
   @media (max-width:960px){.f-grid{grid-template-columns:1fr;gap:26px} footer .copy{padding-inline:70px;justify-content:space-between} footer{padding-bottom:12px}}
   /* כפתור חזרה למעלה – בטלפון ובטאבלט */
+  /* ===== עוזר האתר ===== */
+  .bot{position:fixed;right:18px;bottom:18px;z-index:75;font-family:inherit}
+  .bot-fab{display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--wine);color:#fff;border-radius:99px;padding:12px 18px 12px 16px;box-shadow:0 10px 26px rgba(122,13,51,.35);font:inherit;font-weight:600;transition:transform .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+  .bot-fab:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(122,13,51,.42)}
+  .bot-fab-i{font-size:1.2rem;line-height:1}
+  .bot.open .bot-fab{display:none}
+  .bot-panel{width:min(370px,calc(100vw - 24px));height:min(540px,calc(100vh - 110px));background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(43,20,30,.28);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);animation:botIn .28s ease}
+  .bot-panel[hidden]{display:none}
+  @keyframes botIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+  .bot-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(135deg,var(--wine),#c2185b);color:#fff}
+  .bot-head b{display:block;font-size:1rem}.bot-head small{opacity:.85;font-size:.8rem}
+  .bot-av{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:1.1rem}
+  .bot-x{margin-inline-start:auto;border:0;background:rgba(255,255,255,.15);color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:.95rem}
+  .bot-log{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px;background:#fbf8f6}
+  .bot-m{max-width:86%;align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 13px;line-height:1.65;font-size:.94rem;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+  .bot-m.me{align-self:flex-end;background:var(--wine);color:#fff;border-color:var(--wine);border-radius:16px 16px 4px 16px}
+  .bot-m a{color:var(--wine);font-weight:600}
+  .bot-typing{display:inline-flex;gap:4px}.bot-typing i{width:7px;height:7px;border-radius:50%;background:#c9b3bb;animation:botDot 1s infinite}
+  .bot-typing i:nth-child(2){animation-delay:.15s}.bot-typing i:nth-child(3){animation-delay:.3s}
+  @keyframes botDot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+  .bot-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--line);scrollbar-width:none}
+  .bot-chips::-webkit-scrollbar{display:none}
+  .bot-chips button{flex:none;font:inherit;font-size:.82rem;border:1px solid #ead9df;background:#fff;color:#5a3a46;border-radius:99px;padding:6px 11px;cursor:pointer}
+  .bot-chips button:hover{border-color:var(--wine);color:var(--wine)}
+  .bot-in{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:#fff}
+  .bot-in input{flex:1;min-width:0;margin:0;font:inherit;font-size:16px;border:1.5px solid #e3d6db;border-radius:99px;padding:10px 14px}
+  .bot-in input:focus{outline:0;border-color:var(--wine)}
+  .bot-in button{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--wine);color:#fff;cursor:pointer;font-size:1rem;transform:scaleX(-1)}
+  @media (max-width:640px){.bot{right:12px;bottom:12px}.bot-fab-t{display:none}.bot-fab{padding:14px}
+    .bot.open{left:8px;right:8px;bottom:8px}.bot-panel{width:100%;height:min(560px,calc(100vh - 90px))}}
+  .to-top{bottom:84px!important}
   .to-top{position:fixed;right:14px;bottom:14px;z-index:69;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;display:none;place-items:center;
     background:linear-gradient(135deg,var(--wine),var(--pink));box-shadow:0 8px 20px rgba(158,18,67,.3);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
   .to-top svg{width:26px;height:26px;fill:#fff}
@@ -1881,6 +1912,112 @@
       f.scrollIntoView({behavior:'smooth',block:'start'});
     };
   }
+  // ===== עוזר האתר: עונה מתוך תוכן האתר בלבד, בלי שרת =====
+  (function(){
+    const norm=t=>(' '+String(t||'').replace(/<[^>]+>/g,' ').replace(/[\u0591-\u05C7]/g,'').replace(/[׳'`"״”“]/g,'').replace(/[?!.,:;()\[\]\-–·/]/g,' ').replace(/\s+/g,' ').toLowerCase()+' ');
+    const has=(q,...w)=>w.some(x=>q.includes(x));
+    const link=(id,t)=>`<a href="#${id}" data-bot-go>${t||(NODES[id]&&NODES[id].title)||id}</a>`;
+    const GL={'ז':"ז'",'ח':"ח'",'ט':"ט'",'י':"י'",'יא':'י"א','יב':'י"ב'};
+    const ADDR='דולפין 9, טירת כרמל', TEL='04-6928060', MAIL='arts-sc-tc@darcaschools.co.il';
+    const CONTACT=`📍 ${ADDR} · <a href="https://waze.com/ul?q=${encodeURIComponent('דולפין 9 טירת כרמל')}&navigate=yes" target="_blank" rel="noopener">ניווט בוויז</a><br>☎ <a href="tel:+97246928060" dir="ltr">${TEL}</a><br>✉ <a href="mailto:${MAIL}" dir="ltr">${MAIL}</a><br>🕗 א'–ה', 8:00–16:00`;
+    const people=[]; STAFF.forEach(([g,l])=>l.forEach(([n,r])=>people.push({n,r,g,k:norm(n).trim()})));
+    const grade=q=>{ let m=q.match(/(?:שכב[הת]|כית[הת]|ל?שכבה)\s*(יא|יב|ז|ח|ט|י)(?=\s|\d)/)||q.match(/\s(יא|יב|ז|ח|ט|י)(?=\d|\s)/); return m?m[1]:null };
+    const cls=q=>{ const m=q.match(/\s(יא|יב|ז|ח|ט|י)\s?(\d)\s/); return m?m[1]+'׳'+m[2]:null };
+    const t2m=t=>{const[a,b]=t.split(':');return a*60+ +b};
+    const lessons=BELLS.filter(b=>b[0]!=='b');
+    function bells(q){
+      const n=q.match(/(?:שיעור|שעה)\s*(\d)/);
+      if(n){const b=lessons.find(x=>x[0]===n[1]); if(b) return `שיעור ${n[1]}: <b>${b[2]}–${b[3]}</b>.<br>${link('schedule','ללוח הצלצולים המלא')}`;}
+      if(has(q,'הפסק')) return 'ההפסקות: '+BELLS.filter(b=>b[0]==='b').map(b=>`<b>${b[2]}–${b[3]}</b>`).join(' · ')+'.<br>'+link('schedule','ללוח הצלצולים המלא');
+      if(has(q,'עכשיו','כרגע','איזה שיעור')){const d=new Date(),m=d.getHours()*60+d.getMinutes(),c=BELLS.find(b=>m>=t2m(b[2])&&m<t2m(b[3]));
+        return (c?`עכשיו: <b>${c[1]}</b> (${c[2]}–${c[3]}).`:'כרגע אין שיעור לפי לוח הצלצולים.')+'<br>'+link('schedule','ללוח הצלצולים');}
+      if(!has(q,'מתחיל','מתחילים')&&has(q,'נגמר','מסתיים','סיום','עד מתי','יוצאים','חוזרים הביתה')) return `השיעור האחרון ביום, שיעור ${lessons[lessons.length-1][0]}, מסתיים ב־<b>${lessons[lessons.length-1][3]}</b>. שעת הסיום של כל כיתה תלויה במערכת השעות שלה.<br>${link('schedule','ללוח הצלצולים')}`;
+      return `היום מתחיל ב־<b>${lessons[0][2]}</b> (שיעור 1), והשיעור האחרון מסתיים ב־<b>${lessons[lessons.length-1][3]}</b>.<br>${link('schedule','ללוח הצלצולים המלא')}`;
+    }
+    function homeroom(c){
+      const g=c.split('׳')[0]; const gp=GRADE_PAGES['grade-'+({'ז':7,'ח':8,'ט':9,'י':10,'יא':11,'יב':12}[g])]; if(!gp||!gp.classes) return null;
+      const r=gp.classes.find(x=>x[0]===c); return r&&r[1]&&r[1].length?{names:r[1].join(' ו'),pg:'grade-'+({'ז':7,'ח':8,'ט':9,'י':10,'יא':11,'יב':12}[g])}:null;
+    }
+    function staff(q){
+      const hit=people.filter(p=>q.includes(' '+p.k+' ')||p.k.split(' ').some(w=>w.length>2&&q.includes(' '+w+' ')&&!['מורה','רכזת'].includes(w)));
+      const full=hit.filter(p=>q.includes(p.k)); const H=full.length?full:hit;
+      if(H.length&&H.length<=4) return H.map(p=>`<b>${p.n}</b> – ${p.r}`).join('<br>')+'<br>'+link('staff','לעמוד צוות בית הספר');
+      const g=grade(q), c=cls(q);
+      if(c&&has(q,'מחנכ','מחנך')){const h=homeroom(c); if(h) return `המחנכ/ת של ${c}: <b>${h.names}</b>.<br>${link(h.pg)}`;}
+      if(has(q,'יועצ')){ const L=people.filter(p=>p.g==='ייעוץ חינוכי'&&(!g||norm(p.r).includes(' '+g+' ')||(g&&'זח'.includes(g)&&p.r.includes('ז')&&p.r.includes('ח')&&p.r.includes('–'))));
+        if(L.length) return L.map(p=>`<b>${p.n}</b> – ${p.r}`).join('<br>')+'<br>'+link('staff','לעמוד הצוות'); }
+      if(has(q,'רכז')&&g&&GRADE_COORD[g]&&GRADE_COORD[g].name) return `רכז/ת שכבה ${GL[g]}: <b>${GRADE_COORD[g].name}</b>.<br>${link('staff','לעמוד הצוות')}`;
+      if(has(q,'מנהל','מנהלת','הנהלה')) return people.filter(p=>p.g==='הנהלת בית הספר').map(p=>`<b>${p.n}</b> – ${p.r}`).join('<br>')+'<br>'+link('principal','לדבר ההנהלה');
+      if(has(q,'צוות','מורים','מורות','מי המורה','מי מלמד')) return 'כל אנשי הצוות, עם תמונה ותפקיד, מופיעים ב'+link('staff','עמוד צוות בית הספר')+'.';
+      return null;
+    }
+    function majors(q){
+      const ids=[...new Set([...kids('arts'),...kids('sciences')])];
+      const one=ids.find(id=>{const t=norm(NODES[id].title).trim();return t.length>1&&q.includes(t)});
+      if(one){const n=NODES[one];return `<b>${n.title}</b>${n.tag?' – '+n.tag:''}<br>${n.desc||n.intro||''}<br>${link(one,'לעמוד המגמה')}`;}
+      if(has(q,'מגמ')) return 'המגמות שלנו:<br><b>אמנויות:</b> '+kids('arts').map(k=>link(k)).join(' · ')+'<br><b>מדעים:</b> '+kids('sciences').map(k=>link(k)).join(' · ');
+      return null;
+    }
+    const RULES=[
+      [q=>has(q,'שלום','היי','הי ','בוקר טוב','ערב טוב','אהלן'),()=>'שלום! 👋 אפשר לשאול אותי על שעות הלימודים, הצוות, המגמות, הרשמה, טפסים ודרכי קשר.'],
+      [q=>has(q,'תודה'),()=>'בשמחה! 😊 אם יש עוד שאלה, אני כאן.'],
+      [q=>has(q,'הרשמ','להירשם','רישום','נרשמ','נרשם','מצטרפ','ערב חשיפה','ערב פתוח','להצטרף','קבלה לבית'),()=>'כל המידע על ההרשמה לשנה הבאה נמצא ב<a href="join.html">עמוד ההרשמה למצטרפים</a>. לשאלות אפשר להתקשר למזכירות: <a href="tel:+97246928060" dir="ltr">'+TEL+'</a>.'],
+      [q=>has(q,'תקנון','נייד','פלאפון','סלולרי','תלבושת','לבוש','איחור','היעדרות','חיסור','משמעת','עונש'),()=>'כללי ההתנהגות של בית הספר, כולל שימוש בטלפון, תלבושת, איחורים והיעדרויות, מופיעים ב'+link('takanon','תקנון בית הספר')+'.'],
+      [q=>has(q,'טלפון','להתקשר','מספר של','מייל','דואל','דוא ל','כתובת','איפה בית הספר','איך מגיעים','הגעה','וויז','ווייז','מזכירות','ליצור קשר','צור קשר'),()=>CONTACT],
+      [q=>has(q,'צלצול','הפסק','מתי מתחיל','מתי נגמר','מתי מסתיים','שעות הלימוד','עד מתי','שיעור ','לוח זמנים','עכשיו'),bells],
+      [q=>has(q,'מבחן','מבחנים','בוחן','בחינ','בגרות','לוח אירועים','לוח שנה'),()=>'מועדי המבחנים והאירועים מתעדכנים ב'+link('exams','לוח המבחנים והאירועים')+'.'],
+      [q=>has(q,'טופס','אישור יציאה','אישור הורים','טיול','סיור'),()=>'הטפסים והאישורים הדיגיטליים נמצאים ב'+link('forms','מידע וטפסים')+'.'],
+      [q=>has(q,'מועצת התלמידים','מועצה'),()=>link('student-council','מועצת התלמידים')+' – הקול של התלמידים בבית הספר. מנחה: שיר קליין.'],
+      [q=>has(q,'הנהגת הורים','ועד הורים','הנהגה'),()=>'על הנהגת ההורים – ב'+link('parents-council')+'.'],
+      [q=>has(q,'חדשות','עדכונים','מה חדש'),()=>'העדכונים האחרונים מחכים ב'+link('news-page','עמוד החדשות')+'.'],
+      [q=>has(q,'נגישות','נגיש'),()=>'כפתור הנגישות נמצא בפינה השמאלית התחתונה של המסך: אפשר להגדיל טקסט, להגביר ניגודיות ועוד.'],
+      [q=>has(q,'חזון','על בית הספר','מה זה דרכא','אודות'),()=>'על בית הספר והחזון שלנו – ב'+link('about-school')+'.'],
+    ];
+    function search(q){
+      const ws=q.trim().split(' ').filter(w=>w.length>1&&!['של','את','על','מה','מי','איך','יש','לי','אני','זה','עם','אם','או','גם','רוצה','אפשר','לדעת','בבית','הספר','בית','ספר'].includes(w));
+      if(!ws.length) return null;
+      const sc=Object.keys(NODES).filter(k=>!NODES[k].href).map(k=>{const n=NODES[k],gp=GRADE_PAGES[k];
+        const T=norm(n.title), B=norm([n.tag,n.desc,n.intro,(n.items||[]).join(' '),gp?JSON.stringify(gp.sections||''):''].join(' '));
+        let s=0; ws.forEach(w=>{ if(T.includes(w)) s+=5; else if(B.includes(' '+w)) s+=1; }); return [k,s]}).filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]).slice(0,3);
+      return sc.length?'אולי זה יעזור:<br>'+sc.map(([k])=>'• '+link(k)).join('<br>'):null;
+    }
+    function answer(raw){
+      const q=norm(raw);
+      for(const [t,f] of [[q=>has(q,'מגמ')||[...kids('arts'),...kids('sciences')].some(id=>q.includes(norm(NODES[id].title).trim())),majors]]) if(t(q)){const a=f(q); if(a) return ['majors',a];}
+      const s=staff(q); if(s&&!has(q,'צלצול','הפסק','טלפון של בית')) return ['staff',s];
+      for(const [t,f] of RULES) if(t(q)) return ['rule',f(q)];
+      const r=search(q); if(r) return ['search',r];
+      return ['none',`לא מצאתי תשובה לשאלה הזו 🙏<br>אפשר לפנות למזכירות: <a href="tel:+97246928060" dir="ltr">${TEL}</a> או <a href="mailto:${MAIL}">במייל</a>.`];
+    }
+    // ---------- UI ----------
+    const CHIPS=['מתי מתחיל ונגמר היום?','איך נרשמים?','מי היועצת של שכבת ט?','אילו מגמות יש?','איך יוצרים קשר?'];
+    const w=document.createElement('div'); w.className='bot'; w.innerHTML=`
+      <button class="bot-fab" type="button" aria-label="פתיחת עוזר האתר" aria-expanded="false"><span class="bot-fab-i" aria-hidden="true">💬</span><span class="bot-fab-t">יש שאלה?</span></button>
+      <div class="bot-panel" role="dialog" aria-label="עוזר האתר" hidden>
+        <div class="bot-head"><span class="bot-av" aria-hidden="true">✦</span><div><b>העוזר של דרכא</b><small>עונה מתוך המידע באתר</small></div><button class="bot-x" type="button" aria-label="סגירה">✕</button></div>
+        <div class="bot-log" aria-live="polite"></div>
+        <div class="bot-chips"></div>
+        <form class="bot-in"><input type="text" placeholder="כתבו שאלה…" aria-label="שאלה" maxlength="200" autocomplete="off"><button type="submit" aria-label="שליחה">➤</button></form>
+      </div>`;
+    document.body.appendChild(w);
+    const fab=w.querySelector('.bot-fab'),pn=w.querySelector('.bot-panel'),log=w.querySelector('.bot-log'),inp=w.querySelector('input'),chips=w.querySelector('.bot-chips');
+    const add=(h,me)=>{const d=document.createElement('div');d.className='bot-m'+(me?' me':'');d.innerHTML=h;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
+    const esc2=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const ask=t=>{t=t.trim(); if(!t) return; add(esc2(t),true); inp.value='';
+      const ty=add('<span class="bot-typing"><i></i><i></i><i></i></span>');
+      setTimeout(()=>{const [k,a]=answer(t); ty.innerHTML=a; log.scrollTop=log.scrollHeight; window.gcEvent&&window.gcEvent('צאט: שאלה','סוג תשובה: '+k);},450);};
+    chips.innerHTML=CHIPS.map(c=>`<button type="button">${c}</button>`).join('');
+    chips.onclick=e=>{const b=e.target.closest('button'); if(b) ask(b.textContent)};
+    let opened=false;
+    const toggle=o=>{pn.hidden=!o; fab.setAttribute('aria-expanded',o); w.classList.toggle('open',o);
+      if(o&&!opened){opened=true; add('שלום! 👋 אני העוזר של אתר בית הספר. אפשר לשאול אותי על שעות, צוות, מגמות, הרשמה, טפסים ודרכי קשר.');}
+      if(o) setTimeout(()=>inp.focus({preventScroll:true}),50);};
+    fab.onclick=()=>toggle(pn.hidden); w.querySelector('.bot-x').onclick=()=>toggle(false);
+    w.querySelector('form').onsubmit=e=>{e.preventDefault(); ask(inp.value)};
+    log.addEventListener('click',e=>{ if(e.target.closest('[data-bot-go]')&&matchMedia('(max-width:640px)').matches) toggle(false); });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!pn.hidden) toggle(false); });
+    window.__botAnswer=answer;
+  })();
   function renderBells(){
     sub.innerHTML=head('schedule')+`<div class="container"><div class="bl-wrap">
       <div class="bl-list">${BELLS.map(([k,l,a,b],i)=>`<div class="bl-row${k==='b'?' brk':''}" data-i="${i}"><span class="bl-num">${k==='b'?'☕':k}</span><b>${l}</b><span class="bl-time">${a}–${b}</span></div>`).join('')}</div>
