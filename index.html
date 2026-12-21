@@ -854,9 +854,9 @@
   /* כפתור חזרה למעלה – בטלפון ובטאבלט */
   /* ===== עוזר האתר ===== */
   .bot{position:fixed;right:18px;bottom:18px;z-index:75;font-family:inherit}
-  .bot-fab{display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--wine);color:#fff;border-radius:99px;padding:12px 18px 12px 16px;box-shadow:0 10px 26px rgba(122,13,51,.35);font:inherit;font-weight:600;transition:transform .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+  .bot-fab{display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--wine);color:#fff;border-radius:99px;padding:8px 14px 8px 12px;box-shadow:0 8px 20px rgba(122,13,51,.3);font:inherit;font-size:.88rem;font-weight:600;transition:transform .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
   .bot-fab:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(122,13,51,.42)}
-  .bot-fab-i{font-size:1.2rem;line-height:1}
+  .bot-fab-i{font-size:1rem;line-height:1}
   .bot.open .bot-fab{display:none}
   .bot-panel{width:min(370px,calc(100vw - 24px));height:min(540px,calc(100vh - 110px));background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(43,20,30,.28);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);animation:botIn .28s ease}
   .bot-panel[hidden]{display:none}
@@ -872,7 +872,7 @@
   .bot-typing{display:inline-flex;gap:4px}.bot-typing i{width:7px;height:7px;border-radius:50%;background:#c9b3bb;animation:botDot 1s infinite}
   .bot-typing i:nth-child(2){animation-delay:.15s}.bot-typing i:nth-child(3){animation-delay:.3s}
   @keyframes botDot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
-  .bot-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--line);scrollbar-width:none}
+  .bot-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 10px;border-top:1px solid var(--line);scrollbar-width:none}
   .bot-chips::-webkit-scrollbar{display:none}
   .bot-chips button{flex:none;font:inherit;font-size:.82rem;border:1px solid #ead9df;background:#fff;color:#5a3a46;border-radius:99px;padding:6px 11px;cursor:pointer}
   .bot-chips button:hover{border-color:var(--wine);color:var(--wine)}
@@ -880,7 +880,7 @@
   .bot-in input{flex:1;min-width:0;margin:0;font:inherit;font-size:16px;border:1.5px solid #e3d6db;border-radius:99px;padding:10px 14px}
   .bot-in input:focus{outline:0;border-color:var(--wine)}
   .bot-in button{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--wine);color:#fff;cursor:pointer;font-size:1rem;transform:scaleX(-1)}
-  @media (max-width:640px){.bot{right:12px;bottom:12px}.bot-fab-t{display:none}.bot-fab{padding:14px}
+  @media (max-width:640px){.bot-chips{gap:5px;padding:8px 6px}.bot-chips button{font-size:.78rem;padding:6px 9px}.bot{right:12px;bottom:12px}.bot-fab-t{display:none}.bot-fab{padding:14px}
     .bot.open{left:8px;right:8px;bottom:8px}.bot-panel{width:100%;height:min(560px,calc(100vh - 90px))}}
   .to-top{bottom:84px!important}
   .to-top{position:fixed;right:14px;bottom:14px;z-index:69;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;display:none;place-items:center;
@@ -1963,7 +1963,7 @@
       [q=>has(q,'תודה'),()=>'בשמחה! 😊 אם יש עוד שאלה, אני כאן.'],
       [q=>has(q,'הרשמ','להירשם','רישום','נרשמ','נרשם','מצטרפ','ערב חשיפה','ערב פתוח','להצטרף','קבלה לבית'),()=>'כל המידע על ההרשמה לשנה הבאה נמצא ב<a href="join.html">עמוד ההרשמה למצטרפים</a>. לשאלות אפשר להתקשר למזכירות: <a href="tel:+97246928060" dir="ltr">'+TEL+'</a>.'],
       [q=>has(q,'תקנון','נייד','פלאפון','סלולרי','תלבושת','לבוש','איחור','היעדרות','חיסור','משמעת','עונש'),()=>'כללי ההתנהגות של בית הספר, כולל שימוש בטלפון, תלבושת, איחורים והיעדרויות, מופיעים ב'+link('takanon','תקנון בית הספר')+'.'],
-      [q=>has(q,'טלפון','להתקשר','מספר של','מייל','דואל','דוא ל','כתובת','איפה בית הספר','איך מגיעים','הגעה','וויז','ווייז','מזכירות','ליצור קשר','צור קשר'),()=>CONTACT],
+      [q=>has(q,'טלפון','להתקשר','מספר של','מייל','דואל','דוא ל','כתובת','איפה בית הספר','איך מגיעים','הגעה','וויז','ווייז','מזכירות','ליצור קשר','צור קשר','יצירת קשר'),()=>CONTACT],
       [q=>has(q,'צלצול','הפסק','מתי מתחיל','מתי נגמר','מתי מסתיים','שעות הלימוד','עד מתי','שיעור ','לוח זמנים','עכשיו'),bells],
       [q=>has(q,'מבחן','מבחנים','בוחן','בחינ','בגרות','לוח אירועים','לוח שנה'),()=>'מועדי המבחנים והאירועים מתעדכנים ב'+link('exams','לוח המבחנים והאירועים')+'.'],
       [q=>has(q,'טופס','אישור יציאה','אישור הורים','טיול','סיור'),()=>'הטפסים והאישורים הדיגיטליים נמצאים ב'+link('forms','מידע וטפסים')+'.'],
@@ -1990,7 +1990,7 @@
       return ['none',`לא מצאתי תשובה לשאלה הזו 🙏<br>אפשר לפנות למזכירות: <a href="tel:+97246928060" dir="ltr">${TEL}</a> או <a href="mailto:${MAIL}">במייל</a>.`];
     }
     // ---------- UI ----------
-    const CHIPS=['מתי מתחיל ונגמר היום?','איך נרשמים?','מי היועצת של שכבת ט?','אילו מגמות יש?','איך יוצרים קשר?'];
+    const CHIPS=['🕗 שעות הלימודים','📝 הרשמה','☎ יצירת קשר'];
     const w=document.createElement('div'); w.className='bot'; w.innerHTML=`
       <button class="bot-fab" type="button" aria-label="פתיחת עוזר האתר" aria-expanded="false"><span class="bot-fab-i" aria-hidden="true">💬</span><span class="bot-fab-t">יש שאלה?</span></button>
       <div class="bot-panel" role="dialog" aria-label="עוזר האתר" hidden>
@@ -2007,7 +2007,7 @@
       const ty=add('<span class="bot-typing"><i></i><i></i><i></i></span>');
       setTimeout(()=>{const [k,a]=answer(t); ty.innerHTML=a; log.scrollTop=log.scrollHeight; window.gcEvent&&window.gcEvent('צאט: שאלה','סוג תשובה: '+k);},450);};
     chips.innerHTML=CHIPS.map(c=>`<button type="button">${c}</button>`).join('');
-    chips.onclick=e=>{const b=e.target.closest('button'); if(b) ask(b.textContent)};
+    chips.onclick=e=>{const b=e.target.closest('button'); if(b) ask(b.textContent.replace(/^\S+\s/,''))};
     let opened=false;
     const toggle=o=>{pn.hidden=!o; fab.setAttribute('aria-expanded',o); w.classList.toggle('open',o);
       if(o&&!opened){opened=true; add('שלום! 👋 אני העוזר של אתר בית הספר. אפשר לשאול אותי על שעות, צוות, מגמות, הרשמה, טפסים ודרכי קשר.');}
