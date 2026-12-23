@@ -85,11 +85,11 @@
   .eyebrow{display:inline-block;background:var(--pink-light);color:var(--wine-dark);padding:4px 14px;border-radius:99px;font-weight:500;font-size:.9rem}
   .hero h1{font-size:clamp(1.9rem,8vw,3.8rem);line-height:1.1;margin:16px 0 8px;color:var(--wine);font-weight:800}
   .hero h1 small{display:block;font-size:.45em;color:var(--gray);font-weight:400;margin-top:10px}
-  .tagline{font-size:1.35rem;color:var(--red);font-weight:500;letter-spacing:.02em;margin:18px 0 28px}
+  .tagline{font-size:1.2rem;color:var(--red);font-weight:500;letter-spacing:.02em;margin:18px 0 28px}
   .tagline{display:flex;flex-wrap:wrap;gap:4px 0;align-items:center}
   .tagline span{white-space:nowrap}
-  .slogan-q{font-size:1.12rem;color:var(--wine);font-weight:500;margin:16px 0 -14px;line-height:1.6}
-  .slogan-q small{display:block;font-size:.74rem;font-weight:400;opacity:.75;margin-top:2px}
+  .slogan-q{display:table;font-size:clamp(1rem,4.3vw,1.45rem);color:var(--wine);font-weight:500;margin:16px 0 -14px;line-height:1.5}
+  .slogan-q small{display:block;text-align:left;font-size:.82rem;font-weight:400;opacity:.75;margin-top:2px}
   .tagline i{font-style:normal;color:var(--pink);margin:0 8px}
   .btns{display:flex;gap:12px;flex-wrap:wrap}
   .btn{display:inline-block;padding:12px 26px;border-radius:99px;text-decoration:none;font-weight:500;transition:.2s}
@@ -708,7 +708,7 @@
     .hero-logo{width:220px;order:-1}
     .hero{padding:40px 0 140px;text-align:center}
     .btns,.hero-top,.tagline{justify-content:center}
-    .slogan-q{text-align:center}
+    .slogan-q{margin-inline:auto}
     .sec-head::after{margin-inline:0}
   }
   @media (max-width:560px){ .brand b{white-space:normal} .brand img{width:46px;height:46px} .brand b{font-size:.92rem} .brand-wrap{gap:10px} .head-social{gap:6px} .head-social .social{width:28px;height:28px} .head-social .social svg{width:15px;height:15px} .tagline{flex-wrap:nowrap;gap:0;font-size:min(4.1vw,1.2rem);white-space:nowrap} .tagline i{display:inline;margin:0 .45em} .stats,.row2{grid-template-columns:1fr} .brand span{display:none} }
