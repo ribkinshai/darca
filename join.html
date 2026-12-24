@@ -227,6 +227,7 @@
   .qz-blocks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 22px}
   .qz-blocks a{display:block;background:#fff7f0;border:2px solid #f3dccb;border-radius:18px;padding:14px;text-decoration:none;color:#3a2a26;transition:transform .2s,border-color .2s}
   .qz-blocks a:hover{transform:translateY(-2px);border-color:#ec6a2c}
+  .qz-blocks a.first{border-color:var(--wine);background:#fdeef3}
   .qz-blocks small{display:block;color:#8a6a60;font-size:.82rem}.qz-blocks b{font-size:1.15rem;color:var(--wine)}
   .qz-list{text-align:right;margin:0 0 24px;display:flex;flex-direction:column;gap:9px}
   .qz-row{display:grid;grid-template-columns:150px 1fr 46px;align-items:center;gap:10px;font-size:.95rem;color:#3a2a26;text-decoration:none}
@@ -496,18 +497,16 @@
       const pct=k=>Math.round(sc[k]/QZ_MAX[k]*100);
       const rank=Object.keys(QZ_M).sort((a,b)=>pct(b)-pct(a)||sc[b]-sc[a]);
       const top=rank[0], m=QZ_M[top];
-      const bestIn=b=>rank.find(k=>QZ_M[k].b===b);
-      const A=QZ_M[bestIn('א')], B=QZ_M[bestIn('ב')];
+      const sec=QZ_M[rank[1]];
       const url='https://www.darca-art-sc.co.il/join.html#quiz';
-      const wa='https://wa.me/?text='+encodeURIComponent(`עשיתי את השאלון של דרכא טירת כרמל ויצא לי ${m.e} ${m.t}! מה יוצא לכם? ${url}`);
+      const wa='https://api.whatsapp.com/send?text='+encodeURIComponent(`עשיתי את השאלון "איזו מגמה מתאימה לי?" של דרכא טירת כרמל ויצא לי: ${m.t}! מה יוצא לכם? ${url}`);
       try{ if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'join-quiz-result-'+top,title:'תוצאת שאלון: '+m.t,event:true}); }catch(e){}
       card.innerHTML=`<div class="qz-conf" aria-hidden="true"></div><div class="qz-res qz-anim">
         <p class="kick">המגמה שהכי מתאימה לכם היא</p>
         <div class="qz-big" aria-hidden="true">${m.e}</div>
         <h2>${m.t}</h2>
         <p class="why">${m.w}</p>
-        <p class="kick" style="margin-bottom:10px">בוחרים מגמה אחת מכל גוש. ההתאמה הכי גבוהה שלכם:</p>
-        <div class="qz-blocks"><a href="${A.h}"><small>גוש א</small><b>${A.e} ${A.t}</b></a><a href="${B.h}"><small>גוש ב</small><b>${B.e} ${B.t}</b></a></div>
+        <div class="qz-blocks"><a class="first" href="${m.h}"><small>ההתאמה הראשונה שלכם</small><b>${m.e} ${m.t}</b></a><a href="${sec.h}"><small>אפשרות שנייה שכדאי להכיר</small><b>${sec.e} ${sec.t}</b></a></div>
         <div class="qz-list">${rank.slice(0,5).map(k=>`<a class="qz-row" href="${QZ_M[k].h}"><span>${QZ_M[k].e} ${QZ_M[k].t}</span><span class="t"><i data-w="${pct(k)}"></i></span><span class="p">${pct(k)}%</span></a>`).join('')}</div>
         <div class="qz-act"><a class="btn btn-primary" href="${m.h}">לדף המגמה</a><a class="btn btn-ghost" href="#register">להרשמה</a><a class="btn btn-ghost qz-wa" href="${wa}" target="_blank" rel="noopener">שתפו בוואטסאפ</a><button type="button" class="btn btn-ghost qz-again">שוב מההתחלה</button></div>
         <p class="qz-note">השאלון נועד לתת כיוון והשראה. הבחירה בפועל נעשית לפי תנאי הקבלה ובהתייעצות עם המחנכת, היועצת והמורים. <a href="./#majors">כל המגמות ואיך בוחרים</a></p>
