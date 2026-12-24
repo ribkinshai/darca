@@ -677,7 +677,7 @@
   html.anim .hero h1,html.anim .hero .slogan-q,html.anim .hero .tagline,html.anim .hero .btns{animation:heroUp .9s cubic-bezier(.2,.75,.2,1) both}
   html.anim .hero .slogan-q,html.anim .hero .tagline{animation-delay:.2s} html.anim .hero .btns{animation-delay:.4s}
   /* הפתיח ממלא בדיוק את גובה המסך (מתחת לכותרת) */
-  #home .hero{min-height:calc(100vh - var(--hh,85px));min-height:calc(100svh - var(--hh,85px));display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+  #home .hero{min-height:calc(100vh - var(--hh,85px));min-height:calc(100dvh - var(--hh,85px));display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
   /* הבלטת הסלוגן בפתיח דף הבית – כמו שורות המוטו */
   html.anim #home .hero .tagline{animation:none}
   html.anim #home .hero .tagline>*{display:inline-block;animation:tgUp .9s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(.3s + var(--k)*.25s)}
