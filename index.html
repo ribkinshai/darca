@@ -1102,9 +1102,9 @@
       <li class="has-sub"><a href="#high-school">חטיבה עליונה</a>
         <ul class="sub">
           <li><a href="#grade-10">שכבת י'</a></li>
+          <li><a href="#quiz">🧭 שאלון התאמת מגמה</a></li>
           <li class="has-sub2"><a href="#majors">מגמות הלימוד</a>
             <ul class="sub2">
-              <li><a href="#quiz">🧭 איזו מגמה מתאימה לי?</a></li>
               <li><a href="#art-dance">מחול</a></li>
               <li><a href="#art-music">מוזיקה</a></li>
               <li><a href="#art-theater">תיאטרון</a></li>
@@ -1503,9 +1503,9 @@
     'subj-literature':{p:'subjects',title:'ספרות',special:'grade',tag:'מכיתה ח׳ ועד הבגרות · חטיבת הנעורים וחטיבה עליונה',desc:'שירה, סיפור קצר, רומן ודרמה – מכיתה ח׳ ועד הבגרות'},
     'subjects':{title:'מקצועות הלימוד',kind:'index',tag:'ז׳–י״ב · חטיבת הנעורים וחטיבה עליונה',intro:'מקצועות הלימוד שמלווים את התלמידים לאורך שש שנות הלימודים – מחטיבת הנעורים ועד הבגרות בחטיבה העליונה. בחרו מקצוע כדי לקרוא עליו.',todo:'להשלמה: עמודים לשאר מקצועות הלימוד.'},
 
-    'high-school':{title:'חטיבה עליונה',kind:'index',order:['grade-10','majors','subjects','bagrut','hs-letter','exams-hs'],tag:"שכבות י'–י\"ב",intro:'התמקצעות במגמות הלימוד, פיתוח תפקודי לומד בוגר, לקיחת אחריות אישית והיערכות לבחינות הבגרות.'},
+    'high-school':{title:'חטיבה עליונה',kind:'index',order:['grade-10','quiz','majors','subjects','bagrut','hs-letter','exams-hs'],tag:"שכבות י'–י\"ב",intro:'התמקצעות במגמות הלימוד, פיתוח תפקודי לומד בוגר, לקיחת אחריות אישית והיערכות לבחינות הבגרות.'},
     'grade-10':{p:'high-school',title:"שכבת י'",special:'grade',desc:'צוות השכבה, המחנכים והיועצת'},
-    'quiz':{p:'majors',title:'איזו מגמה מתאימה לי?',special:'quiz',tag:'שאלון קצר · 8 שאלות · דקה וחצי',desc:'שאלון קצר וכיפי שיעזור לכם לגלות אילו מגמות הכי מתאימות לכם.'},
+    'quiz':{p:'high-school',title:'שאלון התאמת מגמה',special:'quiz',tag:'שאלון קצר · 8 שאלות · דקה וחצי',desc:'שאלון קצר וכיפי שיעזור לכם לגלות אילו מגמות הכי מתאימות לכם.'},
     'majors':{p:'high-school',title:'מגמות הלימוד',kind:'index',intro:'מגמות באמנויות, במדעים ובמנהיגות. בחרו מגמה כדי לקרוא עליה.'},
     'bagrut':{p:'high-school',title:'בגרויות',special:'grade',tag:'מקצועות חובה, תנאי זכאות ובגרות טק',desc:'מקצועות החובה, תנאי הזכאות לתעודת בגרות ומסלול בגרות טק'},
     'hs-letter':{p:'high-school',title:'דבר המנהל לחטיבה העליונה',special:'grade',tag:'פותחים דף חדש בנתיב להגשמה',desc:'רן סבג, מנהל בית הספר, על הצמיחה לבית ספר שש-שנתי והחזון לחטיבה העליונה'},
@@ -2258,7 +2258,7 @@
       const top=rank[0], m=QZ_M[top];
       const sec=QZ_M[rank[1]];
       const url='https://www.darca-art-sc.co.il/#quiz';
-      const wa='https://api.whatsapp.com/send?text='+encodeURIComponent(`עשיתי את השאלון "איזו מגמה מתאימה לי?" של דרכא טירת כרמל ויצא לי: ${m.t}! מה יוצא לכם? ${url}`);
+      const wa='https://api.whatsapp.com/send?text='+encodeURIComponent(`עשיתי את שאלון התאמת המגמה של דרכא טירת כרמל ויצא לי: ${m.t}! מה יוצא לכם? ${url}`);
       try{ if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'quiz-result-'+top,title:'תוצאת שאלון: '+m.t,event:true}); }catch(e){}
       card.innerHTML=`<div class="qz-conf" aria-hidden="true"></div><div class="qz-res qz-anim">
         <p class="kick">המגמה שהכי מתאימה לכם היא</p>

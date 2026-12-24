@@ -355,7 +355,7 @@
 
   <section id="quiz">
     <div class="container">
-      <div class="sec-head"><h2>איזו מגמה מתאימה לי?</h2><p>שמונה שאלות קצרות, דקה וחצי, ותגלו אילו מגמות הכי מתאימות לכם.</p></div>
+      <div class="sec-head"><h2>שאלון התאמת מגמה</h2><p>שמונה שאלות קצרות, דקה וחצי, ותגלו אילו מגמות הכי מתאימות לכם.</p></div>
       <div class="qz"><div class="qz-card" id="qzCard"></div></div>
     </div>
   </section>
@@ -499,7 +499,7 @@
       const top=rank[0], m=QZ_M[top];
       const sec=QZ_M[rank[1]];
       const url='https://www.darca-art-sc.co.il/join.html#quiz';
-      const wa='https://api.whatsapp.com/send?text='+encodeURIComponent(`עשיתי את השאלון "איזו מגמה מתאימה לי?" של דרכא טירת כרמל ויצא לי: ${m.t}! מה יוצא לכם? ${url}`);
+      const wa='https://api.whatsapp.com/send?text='+encodeURIComponent(`עשיתי את שאלון התאמת המגמה של דרכא טירת כרמל ויצא לי: ${m.t}! מה יוצא לכם? ${url}`);
       try{ if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'join-quiz-result-'+top,title:'תוצאת שאלון: '+m.t,event:true}); }catch(e){}
       card.innerHTML=`<div class="qz-conf" aria-hidden="true"></div><div class="qz-res qz-anim">
         <p class="kick">המגמה שהכי מתאימה לכם היא</p>
