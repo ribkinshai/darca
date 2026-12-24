@@ -686,7 +686,7 @@
   html.anim .hero h1,html.anim .hero .slogan-q,html.anim .hero .tagline,html.anim .hero .btns{animation:heroUp .9s cubic-bezier(.2,.75,.2,1) both}
   html.anim .hero .slogan-q,html.anim .hero .tagline{animation-delay:.2s} html.anim .hero .btns{animation-delay:.4s}
   /* הפתיח ממלא בדיוק את גובה המסך (מתחת לכותרת) */
-  #home .hero{min-height:calc(100vh - var(--hh,85px));min-height:calc(100dvh - var(--hh,85px));display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+  #home .hero{min-height:calc(100vh - var(--hh,85px));min-height:calc(100svh - var(--hh,85px));min-height:var(--heroh,calc(100svh - var(--hh,85px)));display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
   /* הסלוגן יושב על הגלים, במרכז */
   #home .hero .tagline.hero-tag{position:absolute;left:0;right:0;bottom:var(--tb,10px);z-index:3;margin:0!important;justify-content:center;flex-wrap:nowrap;white-space:nowrap;gap:0 14px;font-size:clamp(1.1rem,2.1vw,1.65rem);font-weight:700;color:var(--wine);text-shadow:0 1px 0 rgba(255,255,255,.35)}
   #home .hero .hero-tag i{color:#d81b60;font-size:.85em}
@@ -2283,6 +2283,7 @@
   },true);
 })();
 </script>
-<script>(function(){function f(){var h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}f();addEventListener('resize',f);addEventListener('load',f)})();</script>
+<script>/* גובה הפתיח נקבע פעם אחת (ומחדש רק כשרוחב המסך משתנה), כדי שלא יקפוץ כשסרגל הכתובת בטלפון נעלם בגלילה */
+(function(){var w=0,de=document.documentElement;function f(force){var h=document.querySelector('header');if(!h)return;if(!force&&innerWidth===w)return;if(scrollY>5&&w)return;w=innerWidth;de.style.setProperty('--hh',h.offsetHeight+'px');de.style.setProperty('--heroh',(innerHeight-h.offsetHeight)+'px')}f(true);addEventListener('resize',function(){f(false)});addEventListener('load',function(){if(scrollY<5)f(true)})})();</script>
 </body>
 </html>
