@@ -1967,18 +1967,18 @@
   const av=(n,cls='org-av')=>`<div class="${cls}">${PHOTOS[n]?`<img src="${PHOTOS[n]}" alt="${n}" loading="lazy">`:ini(n)}</div>`;
   // ===== מעבדות קטנות: "נסו בעצמכם" =====
   const LABS={
-    'sci-physics':{html:`<section class="lab" aria-label="מעבדה: זריקה מושלמת"><span class="lab-tag">🧪 נסו בעצמכם</span><h2>זריקה מושלמת</h2><p class="lab-sub">כוונו את הזווית ואת המהירות ונסו לפגוע במטרה. ואז נסו את אותה זריקה על הירח או על מאדים.</p>
+    'sci-physics':{html:`<section class="lab" aria-label="מעבדה: זריקה מושלמת"><span class="lab-tag">🧪 נסו בעצמכם</span><h2>זריקה מושלמת</h2><p class="lab-sub">כוונו את הזווית ואת המהירות ונסו לפגוע במטרה. אחר כך עברו לירח או למאדים, שגרו את אותה זריקה בדיוק, ותראו מה כוח המשיכה עושה.</p>
       <div class="lab-stage"><canvas width="640" height="300"></canvas><div class="lab-msg"></div></div>
       <div class="lab-ctrl"><label>זווית <input type="range" class="pa" min="5" max="85" value="45"><b class="pav">45°</b></label><label>מהירות <input type="range" class="pv" min="5" max="25" value="16"><b class="pvv">16 מ׳/ש׳</b></label></div>
       <div class="lab-ctrl"><div class="lab-seg" role="group" aria-label="כוח משיכה"><button type="button" class="on" data-g="9.8">🌍 כדור הארץ</button><button type="button" data-g="1.62">🌙 ירח</button><button type="button" data-g="3.71">🔴 מאדים</button></div></div>
       <div class="lab-ctrl"><button type="button" class="lab-go">שגרו!</button></div>
       <div class="lab-stats"><span>פגיעות: <b class="sh">0</b></span><span>מרחק: <b class="sd">–</b></span><span>גובה מרבי: <b class="sm">–</b></span><span>זמן באוויר: <b class="st2">–</b></span></div>
-      <p class="lab-learn">במגמה לומדים לחשב מראש לאן הכדור ינחת, בלי לנחש. הטווח תלוי בזווית, במהירות ובכוח המשיכה: <code>R = v²·sin(2θ) / g</code>. רמז: איזו זווית נותנת הכי הרבה מרחק?</p></section>`,
+      <p class="lab-learn">במגמה לומדים לחשב מראש לאן הכדור ינחת, בלי לנחש. הטווח תלוי בזווית, במהירות ובכוח המשיכה: <code>R = v²·sin(2θ) / g</code>. על הירח כוח המשיכה חלש פי 6, ולכן אותה זריקה עפה פי 6 רחוק יותר. רמז: איזו זווית נותנת הכי הרבה מרחק?</p></section>`,
       init(el){
         const cv=el.querySelector('canvas'),c=cv.getContext('2d'); if(el.clientWidth<560){cv.width=460;cv.height=330} const W=cv.width,H=cv.height,G0=40,X0=40,FS=W<600?15:12;
         let g=9.8,shots=[],ball=null,hits=0,raf=0,tx=0.62,tw=0.07;
         const $=q=>el.querySelector(q),pa=$('.pa'),pv=$('.pv'),msg=$('.lab-msg');
-        const world=()=>70*9.8/g, sc=()=>(W-X0-30)/world();
+        const world=()=>70, sc=()=>(W-X0-30)/world(), GC={9.8:'#ffc98f',1.62:'#c9d4ff',3.71:'#ff9a6b'};
         const newTarget=()=>{tx=0.3+Math.random()*0.6;};
         const say=t=>{msg.textContent=t;msg.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>msg.classList.remove('show'),1500)};
         function draw(){
@@ -1993,25 +1993,25 @@
           c.fillStyle='#ec6a2c'; c.fillRect(tX-tW/2,H-G0-4,tW,4); c.fillStyle='#ffd9c2'; c.fillRect(tX-1,H-G0-34,2,30);
           c.fillStyle='#ec6a2c'; c.beginPath(); c.moveTo(tX+1,H-G0-34); c.lineTo(tX+16,H-G0-28); c.lineTo(tX+1,H-G0-22); c.fill();
           c.fillStyle='rgba(255,217,194,.75)'; c.font=FS+'px Heebo,sans-serif'; c.textAlign='center';
-          const step=(W<600?2:1)*(world()>200?50:world()>100?25:10); for(let m=step;m<=world();m+=step){const x=X0+m*s;if(x>W-14)break;c.fillRect(x,H-G0+2,1,5);c.fillText(m,x,H-G0+FS+9)}
+          const step=W<600?20:10; for(let m=step;m<=world();m+=step){const x=X0+m*s;if(x>W-14)break;c.fillRect(x,H-G0+2,1,5);c.fillText(m,x,H-G0+FS+9)}
           c.textAlign='right'; c.fillText('מטרים',W-8,H-8);
-          shots.forEach((p,k)=>{const last=k===shots.length-1;c.strokeStyle=last?'#ffc98f':'rgba(255,217,194,.22)';c.lineWidth=last?2.5:1.5;c.setLineDash([5,6]);c.beginPath();p.forEach(([x,y],i)=>{const X=X0+x*s,Y=H-G0-y*s;i?c.lineTo(X,Y):c.moveTo(X,Y)});c.stroke();c.setLineDash([])});
+          shots.forEach((p,k)=>{const last=k===shots.length-1;c.globalAlpha=last?1:.35;c.strokeStyle=GC[p.g];c.lineWidth=last?2.5:1.5;c.setLineDash([5,6]);c.beginPath();p.forEach(([x,y],i)=>{const X=X0+x*s,Y=H-G0-y*s;i?c.lineTo(X,Y):c.moveTo(X,Y)});c.stroke();c.setLineDash([]);c.globalAlpha=1});
           const a=pa.value*Math.PI/180; c.save(); c.translate(X0,H-G0); c.rotate(-a); c.fillStyle='#ec6a2c'; c.beginPath(); c.roundRect(-3,-5,34,10,5); c.fill(); c.restore();
           c.fillStyle='#ffd9c2'; c.beginPath(); c.arc(X0,H-G0,9,Math.PI,0); c.fill();
           if(ball){const X=X0+ball.x*s,Y=H-G0-ball.y*s;c.fillStyle='rgba(255,201,143,.35)';c.beginPath();c.arc(X,Y,11,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(X,Y,6,0,7);c.fill()}
         }
         function launch(){
-          if(ball) return; const a=pa.value*Math.PI/180,v=+pv.value; let t=0,path=[[0,0]],last=null;
+          if(ball) return; const a=pa.value*Math.PI/180,v=+pv.value; let t=0,path=[[0,0]],last=null; path.g=g;
           shots.push(path); if(shots.length>5) shots.shift();
           ball={x:0,y:0};
-          const T=2*v*Math.sin(a)/g, speed=Math.max(1,T/1.6);
+          const T=2*v*Math.sin(a)/g, speed=Math.max(1,T/4);
           const tick=now=>{
             if(last===null){last=now;raf=requestAnimationFrame(tick);return} const dt=Math.max(0,Math.min(.05,(now-last)/1000))*speed; last=now; t+=dt;
             const x=v*Math.cos(a)*t, y=v*Math.sin(a)*t-g*t*t/2;
-            if(t>=T){const R=v*v*Math.sin(2*a)/g; path.push([R,0]); ball=null; draw();
+            if(t>=T||v*Math.cos(a)*t>world()*1.15){const R=v*v*Math.sin(2*a)/g; if(t>=T) path.push([R,0]); ball=null; draw();
               $('.sd').textContent=R.toFixed(1)+' מ׳'; $('.sm').textContent=(v*v*Math.sin(a)**2/(2*g)).toFixed(1)+' מ׳'; $('.st2').textContent=T.toFixed(1)+' שניות';
               const d=Math.abs(R-tx*world()); if(d<=tw*world()/2){hits++;$('.sh').textContent=hits;say(d<tw*world()/6?'בול באמצע! 🎯':'פגיעה! 🎉');setTimeout(()=>{newTarget();draw()},1100)}
-              else say(R<tx*world()?'קצר מדי, עוד קצת':'ארוך מדי, פחות קצת');
+              else say(R>world()?'הכדור עף מחוץ למסך! 🚀':R<tx*world()?'קצר מדי, עוד קצת':'ארוך מדי, פחות קצת');
               return;}
             path.push([x,Math.max(0,y)]); ball={x,y}; draw(); raf=requestAnimationFrame(tick);
           };
@@ -2020,7 +2020,7 @@
         pa.oninput=()=>{$('.pav').textContent=pa.value+'°';draw()};
         pv.oninput=()=>{$('.pvv').textContent=pv.value+' מ׳/ש׳'};
         $('.lab-go').onclick=launch;
-        el.querySelectorAll('.lab-seg button').forEach(b=>b.onclick=()=>{if(ball)return;el.querySelectorAll('.lab-seg button').forEach(x=>x.classList.toggle('on',x===b));g=+b.dataset.g;shots=[];draw();say(b.textContent.trim())});
+        el.querySelectorAll('.lab-seg button').forEach(b=>b.onclick=()=>{if(ball)return;el.querySelectorAll('.lab-seg button').forEach(x=>x.classList.toggle('on',x===b));g=+b.dataset.g;draw();say(g<2?'🌙 על הירח הכבידה חלשה פי 6':g<5?'🔴 על מאדים הכבידה חלשה פי 2.6':'🌍 חזרה לכבידה של כדור הארץ')});
         if(!c.roundRect) c.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};
         newTarget(); draw();
         addEventListener('hashchange',()=>cancelAnimationFrame(raf),{once:true});
