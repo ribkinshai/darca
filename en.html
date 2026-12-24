@@ -3,185 +3,284 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Darca School of Arts &amp; Sciences – Tirat Carmel | English</title>
-<meta name="description" content="Darca School of Arts &amp; Sciences in Tirat Carmel, Israel – a six-year middle and high school (grades 7–12) in the Darca network. About the school, our vision, a message from the leadership and our majors in the arts, sciences and leadership.">
+<title>Darca School of Arts &amp; Sciences – Tirat Carmel, Israel</title>
+<meta name="description" content="Darca School of Arts &amp; Sciences in Tirat Carmel, Israel – a fast-growing six-year school (grades 7–12) where art, science and leadership meet. Discover our vision, our leadership and our majors.">
 <link rel="canonical" href="https://www.darca-art-sc.co.il/en.html">
 <link rel="alternate" hreflang="he" href="https://www.darca-art-sc.co.il/">
 <link rel="alternate" hreflang="en" href="https://www.darca-art-sc.co.il/en.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Darca School of Arts &amp; Sciences – Tirat Carmel">
-<meta property="og:description" content="A six-year school (grades 7–12) where art and science meet. See the person. Shape the path. Create meaning.">
+<meta property="og:title" content="Darca School of Arts &amp; Sciences – Tirat Carmel, Israel">
+<meta property="og:description" content="A six-year school where art and science meet. See the person. Shape the path. Create meaning.">
 <meta property="og:image" content="https://www.darca-art-sc.co.il/og-image.jpg">
 <meta property="og:url" content="https://www.darca-art-sc.co.il/en.html">
 <meta name="theme-color" content="#9e1243">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
-  :root{--wine:#9e1243;--wine-dark:#7a0d33;--pink:#ec6a2c;--coral:#f28a5b;--peach:#ffe9d6;--cream:#fff8f3;--ink:#2b2b2e;--gray:#5d5e61;--line:#ece6e8;--amber:#d8811a}
+  :root{--wine:#9e1243;--wine-dark:#6e0b2e;--pink:#ec6a2c;--coral:#f28a5b;--peach:#ffe9d6;--cream:#fff8f3;--sand:#fbf1e7;--ink:#24242a;--gray:#5d5e61;--line:#ece6e8;--amber:#d8811a;--gold:#c99a4b;
+    --sunset:linear-gradient(90deg,#9e1243,#d6336c 35%,#ec6a2c 70%,#f6b04a);--serif:"Playfair Display",Georgia,"Times New Roman",serif}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;scroll-padding-top:84px}
-  body{margin:0;font-family:Heebo,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.65;font-size:17px}
+  body{margin:0;font-family:Heebo,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
   img{max-width:100%;height:auto;display:block}
   a{color:var(--wine)}
-  .container{width:min(1160px,92%);margin-inline:auto}
+  .container{width:min(1180px,92%);margin-inline:auto}
   .skip{position:absolute;left:-999px;top:8px;background:var(--wine);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
   .skip:focus{left:12px}
+  .serif{font-family:var(--serif)}
 
-  /* header */
-  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;gap:22px;height:76px}
-  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--wine);flex:none}
-  .brand img{width:52px;height:52px;border-radius:50%}
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+  header.scrolled{border-color:var(--line);box-shadow:0 8px 24px rgba(122,13,51,.06)}
+  .progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--sunset)}
+  .nav{display:flex;align-items:center;gap:22px;height:78px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--wine);flex:none;min-width:0}
+  .brand img{width:52px;height:52px;border-radius:50%;transition:transform .4s}
+  .brand:hover img{transform:rotate(-8deg) scale(1.05)}
+  .brand div{min-width:0}
   .brand b{display:block;font-size:1.02rem;line-height:1.2}
   .brand span{display:block;font-size:.8rem;color:var(--gray)}
-  .menu{display:flex;gap:6px;list-style:none;margin:0 0 0 auto;padding:0}
-  .menu a{display:block;padding:8px 12px;border-radius:99px;text-decoration:none;color:var(--ink);font-weight:500;font-size:.95rem}
-  .menu a:hover{background:var(--peach);color:var(--wine)}
+  .menu{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
+  .menu a{position:relative;display:block;padding:8px 12px;text-decoration:none;color:var(--ink);font-weight:500;font-size:.95rem}
+  .menu a::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;background:var(--sunset);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  .menu a:hover::after,.menu a.active::after{transform:scaleX(1)}
+  .menu a.cta-link{background:var(--wine);color:#fff;border-radius:99px;padding:8px 18px;margin-left:6px}
+  .menu a.cta-link::after{display:none}
+  .menu a.cta-link:hover{background:var(--wine-dark)}
   .lang{display:flex;border:1.5px solid var(--coral);border-radius:99px;overflow:hidden;flex:none}
-  .lang a,.lang span{padding:6px 13px;font-size:.88rem;font-weight:700;text-decoration:none}
+  .lang a,.lang span{padding:6px 13px;font-size:.88rem;font-weight:700;text-decoration:none;line-height:1.4}
   .lang span{background:var(--wine);color:#fff}
   .lang a{color:var(--wine)}
   .lang a:hover{background:var(--peach)}
-  @media (max-width:900px){.menu{display:none}.nav{justify-content:space-between}}
-  @media (max-width:560px){.nav{gap:10px}.brand{min-width:0}.brand b{font-size:.86rem}.brand span{font-size:.74rem}.brand img{width:42px;height:42px}.lang a,.lang span{padding:5px 9px;font-size:.8rem}.brand div{min-width:0}.brand b{white-space:normal}.lang span{display:none}.lang a{border-radius:99px}}
+  @media (max-width:1000px){.menu{display:none}.nav{justify-content:space-between}}
+  @media (max-width:560px){.nav{gap:10px;height:68px}.brand b{font-size:.86rem;white-space:normal}.brand span{font-size:.74rem}.brand img{width:42px;height:42px}.lang span{display:none}.lang a{padding:5px 11px;font-size:.82rem}}
 
-  /* hero */
-  .hero{position:relative;background:linear-gradient(180deg,#fff 0%,var(--cream) 100%);overflow:hidden;padding:64px 0 150px}
-  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-  .eyebrow{display:inline-block;background:var(--peach);color:var(--wine);font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:99px;letter-spacing:.02em}
-  .hero h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.08;margin:18px 0 8px;color:var(--wine);font-weight:800}
-  .hero h1 small{display:block;font-size:.42em;color:var(--gray);font-weight:400;margin-top:10px}
-  .quote{margin:26px 0 0;color:var(--wine-dark);font-size:1.22rem;font-weight:500;font-style:italic}
-  .quote cite{display:block;font-style:normal;font-size:.8rem;color:var(--gray);font-weight:400;margin-top:4px}
-  .tagline{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:20px 0 30px;font-size:1.12rem;font-weight:500;color:var(--wine)}
+  /* ---------- hero ---------- */
+  .hero{position:relative;background:radial-gradient(1200px 500px at 85% 0%,#ffe3cf 0%,rgba(255,227,207,0) 60%),linear-gradient(180deg,#fff 0%,var(--cream) 100%);overflow:hidden;padding:70px 0 190px;min-height:calc(100svh - 78px);display:flex;align-items:center}
+  .hero .container{position:relative;z-index:2}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--peach);color:var(--wine);font-weight:700;font-size:.82rem;padding:6px 14px;border-radius:99px;letter-spacing:.06em;text-transform:uppercase}
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink)}
+  .hero h1{font-family:var(--serif);font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:1.04;margin:20px 0 6px;color:var(--wine);font-weight:700;letter-spacing:-.01em}
+  .hero h1 em{font-style:italic;font-weight:500;color:var(--pink)}
+  .hero .place{color:var(--gray);font-size:1.1rem;margin:0}
+  .quote{margin:28px 0 0;color:var(--wine-dark);font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.45}
+  .quote cite{display:block;font-family:Heebo,Arial,sans-serif;font-style:normal;font-size:.8rem;color:var(--gray);margin-top:6px;letter-spacing:.02em}
+  .tagline{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:22px 0 34px;font-size:1.15rem;font-weight:500;color:var(--wine)}
   .tagline i{color:var(--coral);font-style:normal}
+  .tagline span{display:inline-block;transition:color .5s,transform .5s}
+  .tagline span.on{color:var(--amber);transform:translateY(-4px)}
   .btns{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:12px 26px;border-radius:99px;text-decoration:none;font-weight:500;transition:.2s}
-  .btn-primary{background:var(--wine);color:#fff}
-  .btn-primary:hover{background:var(--wine-dark);transform:translateY(-2px)}
-  .btn-ghost{border:2px solid var(--coral);color:var(--orange,#c4521b);background:#fff}
-  .btn-ghost:hover{background:var(--peach)}
-  .hero-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .hero-photos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;box-shadow:0 16px 40px rgba(122,13,51,.14)}
-  .hero-photos img:nth-child(2){margin-top:44px}
-  .wave{position:absolute;left:0;right:0;bottom:-1px;height:130px;width:100%}
-  @media (max-width:900px){.hero{padding:40px 0 120px}.hero-grid{grid-template-columns:1fr;gap:34px}.hero-photos img{aspect-ratio:1}.hero-photos img:nth-child(2){margin-top:0}}
+  .btn{position:relative;display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:99px;text-decoration:none;font-weight:500;transition:transform .25s,box-shadow .25s,background .25s;overflow:hidden}
+  .btn-primary{background:var(--wine);color:#fff;box-shadow:0 10px 24px rgba(158,18,67,.25)}
+  .btn-primary:hover{background:var(--wine-dark);transform:translateY(-3px);box-shadow:0 16px 30px rgba(158,18,67,.32)}
+  .btn-ghost{border:2px solid var(--coral);color:#b84a16;background:#fff}
+  .btn-ghost:hover{background:var(--peach);transform:translateY(-3px)}
+  .btn-gold{background:linear-gradient(135deg,#f6b04a,var(--pink));color:#fff;box-shadow:0 10px 24px rgba(236,106,44,.3)}
+  .btn-gold:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(236,106,44,.4)}
+  .btn .arr{transition:transform .25s}
+  .btn:hover .arr{transform:translateX(4px)}
+  .collage{position:relative;height:540px}
+  .collage figure{position:absolute;margin:0;border-radius:26px;overflow:hidden;box-shadow:0 24px 50px rgba(122,13,51,.18);background:#eee}
+  .collage img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.75,.2,1)}
+  .collage figure:hover img{transform:scale(1.06)}
+  .collage .c1{width:58%;height:68%;left:0;top:4%}
+  .collage .c2{width:46%;height:52%;right:0;top:0}
+  .collage .c3{width:52%;height:42%;right:4%;bottom:0}
+  .collage .badge{position:absolute;left:6%;bottom:6%;background:#fff;border-radius:20px;padding:14px 20px;box-shadow:0 16px 36px rgba(122,13,51,.18);z-index:3}
+  .collage .badge b{display:block;font-family:var(--serif);font-size:2rem;color:var(--wine);line-height:1}
+  .collage .badge span{font-size:.85rem;color:var(--gray)}
+  .dots i{position:absolute;border-radius:50%;z-index:1}
+  .dots i:nth-child(1){width:16px;height:16px;background:#d6336c;left:46%;top:14%;animation:bob 6s ease-in-out infinite}
+  .dots i:nth-child(2){width:28px;height:28px;background:#e57fa5;left:4%;top:58%;animation:bob 7s ease-in-out infinite reverse}
+  .dots i:nth-child(3){width:12px;height:12px;background:#f6b04a;right:8%;top:10%;animation:bob 5s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-14px)}}
+  .scroll-cue{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);z-index:3;width:28px;height:44px;border:2px solid rgba(158,18,67,.45);border-radius:20px}
+  .scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--wine);animation:cue 1.8s ease-in-out infinite}
+  @keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+  .wave{position:absolute;left:0;bottom:-1px;width:100%;height:160px;overflow:hidden;pointer-events:none;z-index:1}
+  .wave svg{position:absolute;left:0;top:0;width:200%;height:100%;display:block}
+  .wave .w1{animation:slide 26s linear infinite}.wave .w2{animation:slide 18s linear infinite reverse}.wave .w3{animation:slide 13s linear infinite}
+  @keyframes slide{to{transform:translate3d(-50%,0,0)}}
+  @media (max-width:980px){.hero{padding:44px 0 170px;min-height:0}.hero-grid{grid-template-columns:1fr;gap:40px}.collage{height:420px}.scroll-cue{display:none}}
+  @media (max-width:560px){.dots{display:none}.collage{height:330px}.collage .badge b{font-size:1.6rem}.wave svg{width:400%}}
 
-  /* sections */
-  section{padding:84px 0}
-  .sec-head{max-width:760px;margin-bottom:38px}
-  .sec-head .eyebrow{margin-bottom:12px}
-  h2{font-size:clamp(1.8rem,3.4vw,2.5rem);line-height:1.15;margin:0 0 14px;color:var(--wine)}
+  /* ---------- sections ---------- */
+  section{position:relative;padding:100px 0}
+  .sec-head{max-width:780px;margin-bottom:44px}
+  .sec-head.center{text-align:center;margin-inline:auto}
+  .sec-head .eyebrow{margin-bottom:14px}
+  h2{font-family:var(--serif);font-size:clamp(2rem,3.8vw,3rem);line-height:1.12;margin:0 0 16px;color:var(--wine);font-weight:700;letter-spacing:-.01em}
+  h2 em{font-style:italic;font-weight:500;color:var(--pink)}
   h3{color:var(--ink);margin:0 0 8px;font-size:1.2rem;line-height:1.3}
-  .lead{font-size:1.1rem;color:var(--gray);margin:0}
+  .lead{font-size:1.14rem;color:var(--gray);margin:0}
   .alt{background:var(--cream)}
 
-  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
   .about-grid p{margin:0 0 16px}
-  .stats{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px}
-  .stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 22px;min-width:140px}
-  .stat b{display:block;font-size:1.9rem;color:var(--wine);line-height:1.1}
+  .about-photo{position:relative}
+  .about-photo img{border-radius:28px;width:100%;aspect-ratio:4/3;object-fit:cover;box-shadow:0 24px 50px rgba(122,13,51,.16)}
+  .about-photo::before{content:"";position:absolute;inset:22px -22px -22px 22px;border:2px solid var(--coral);border-radius:28px;z-index:-1}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px;transition:transform .3s,box-shadow .3s}
+  .stat:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(122,13,51,.1)}
+  .stat b{display:block;font-family:var(--serif);font-size:2.4rem;color:var(--wine);line-height:1.05}
   .stat span{color:var(--gray);font-size:.92rem}
-  .about-img{border-radius:24px;width:100%;aspect-ratio:3/2;object-fit:cover;box-shadow:0 16px 40px rgba(122,13,51,.12)}
-  @media (max-width:900px){.about-grid{grid-template-columns:1fr}}
+  @media (max-width:980px){.about-grid{grid-template-columns:1fr;gap:44px}.about-photo::before{inset:14px -10px -14px 14px}}
 
-  .journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
-  .step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
-  .step .n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--wine),var(--pink));color:#fff;font-weight:800;margin-bottom:12px}
-  .step small{display:block;color:var(--coral);font-weight:700;margin-bottom:6px}
+  .journey{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:70px}
+  .journey::before{content:"";position:absolute;left:4%;right:4%;top:24px;height:3px;background:var(--sunset);border-radius:3px;opacity:.35}
+  .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;transition:transform .3s,box-shadow .3s}
+  .step:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(122,13,51,.12)}
+  .step .n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--wine),var(--pink));color:#fff;font-weight:800;font-size:1.1rem;margin:-48px 0 14px;box-shadow:0 0 0 6px #fff}
+  .step small{display:block;color:var(--pink);font-weight:700;margin-bottom:6px;letter-spacing:.03em;text-transform:uppercase;font-size:.76rem}
   .step p{margin:0;color:var(--gray);font-size:.95rem}
-  @media (max-width:900px){.journey{grid-template-columns:1fr 1fr}}
-  @media (max-width:520px){.journey{grid-template-columns:1fr}}
+  @media (max-width:980px){.journey{grid-template-columns:1fr 1fr;row-gap:46px}.journey::before{display:none}}
+  @media (max-width:560px){.journey{grid-template-columns:1fr}}
 
-  .vision-motto{font-size:clamp(1.5rem,3.2vw,2.2rem);font-weight:800;color:var(--wine);line-height:1.25;margin:0 0 30px}
-  .vision-motto span{display:inline-block;margin-right:.35em}
-  .vision-motto span:nth-child(2){color:var(--pink)}
-  .vision-motto span:nth-child(3){color:var(--amber)}
-  .principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .pr{background:#fff;border-radius:20px;padding:22px 24px;border:1px solid var(--line);border-top:4px solid var(--coral)}
-  .pr:nth-child(odd){border-top-color:var(--wine)}
-  .pr p{margin:0;color:var(--gray)}
-  .values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 6px}
-  .val{background:var(--cream);border-radius:16px;padding:16px}
+  /* vision */
+  .vision{background:linear-gradient(135deg,var(--wine-dark),var(--wine) 55%,#c2185b);color:#fff;overflow:hidden}
+  .vision h2,.vision .eyebrow{color:#fff}
+  .vision .eyebrow{background:rgba(255,255,255,.14)}
+  .vision .eyebrow::before{background:#f6b04a}
+  .vision .lead{color:rgba(255,255,255,.85)}
+  .motto{font-family:var(--serif);font-size:clamp(2rem,5vw,3.8rem);line-height:1.12;margin:10px 0 50px;font-weight:700}
+  .motto span{display:block}
+  .motto span:nth-child(2){color:#ffc7a3;font-style:italic;font-weight:500}
+  .motto span:nth-child(3){color:#f6b04a}
+  .principles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .pr{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:24px;backdrop-filter:blur(4px);transition:background .3s,transform .3s}
+  .pr:hover{background:rgba(255,255,255,.14);transform:translateY(-5px)}
+  .pr .pi{font-size:1.6rem;margin-bottom:10px}
+  .pr h3{color:#fff}
+  .pr p{margin:0;color:rgba(255,255,255,.82);font-size:.96rem}
+  .vision .glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(246,176,74,.35),transparent 65%);right:-160px;top:-160px;pointer-events:none}
+  @media (max-width:980px){.principles{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.principles{grid-template-columns:1fr}}
+
+  /* leadership */
+  .leaders{display:grid;gap:34px}
+  .letter{display:grid;grid-template-columns:320px 1fr;gap:48px;background:#fff;border-radius:30px;padding:44px;border:1px solid var(--line);box-shadow:0 14px 40px rgba(122,13,51,.07)}
+  .portrait{position:sticky;top:110px;align-self:start}
+  .portrait figure{margin:0;border-radius:26px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 22px 46px rgba(122,13,51,.18);position:relative}
+  .portrait figure::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--sunset)}
+  .portrait img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform 1s}
+  .letter:hover .portrait img{transform:scale(1.03)}
+  .portrait b{display:block;margin-top:18px;font-family:var(--serif);font-size:1.5rem;color:var(--wine)}
+  .portrait span{color:var(--gray);font-size:.95rem}
+  .letter p{margin:0 0 15px}
+  .letter .greet{font-weight:700;color:var(--wine);font-size:1.08rem}
+  .letter blockquote{margin:0 0 20px;padding:18px 24px;border-left:4px solid var(--coral);background:var(--cream);border-radius:0 18px 18px 0;font-family:var(--serif);font-size:1.35rem;font-style:italic;color:var(--wine-dark)}
+  .letter blockquote cite{display:block;font-family:Heebo,Arial,sans-serif;font-style:normal;font-size:.85rem;color:var(--gray);margin-top:6px}
+  .pull{font-family:var(--serif);font-size:1.4rem;line-height:1.35;color:var(--wine);border-top:2px solid var(--peach);border-bottom:2px solid var(--peach);padding:16px 0;margin:6px 0 20px;font-style:italic}
+  .values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 20px}
+  .val{background:var(--cream);border-radius:18px;padding:16px 18px;border:1px solid var(--line);transition:transform .3s}
+  .val:hover{transform:translateY(-3px)}
   .val b{display:block;color:var(--wine);margin-bottom:4px}
-  .val span{font-size:.93rem;color:var(--gray)}
-  @media (max-width:900px){.principles{grid-template-columns:1fr}.values{grid-template-columns:1fr 1fr}}
-  @media (max-width:520px){.values{grid-template-columns:1fr}}
+  .val span{font-size:.94rem;color:var(--gray)}
+  .sign{margin-top:22px}
+  .sign small{display:block;color:var(--gray)}
+  .sign b{font-family:var(--serif);font-size:1.35rem;color:var(--wine);font-style:italic}
+  .more{display:none}
+  .letter.open .more{display:block}
+  .toggle{background:none;border:0;padding:0;color:var(--wine);font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-top:4px}
+  .toggle::after{content:"↓";transition:transform .3s}
+  .letter.open .toggle::after{transform:rotate(180deg)}
+  @media (max-width:900px){.letter{grid-template-columns:1fr;padding:26px 22px;gap:24px}.portrait{position:static;max-width:300px}.values{grid-template-columns:1fr}}
 
-  .leaders-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
-  .leaders-tabs a{display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border-radius:99px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500}
-  .leaders-tabs img{width:40px;height:40px;border-radius:50%;object-fit:cover}
-  .letter{display:grid;grid-template-columns:260px 1fr;gap:40px;background:#fff;border-radius:26px;padding:38px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(122,13,51,.06);margin-bottom:28px}
-  .letter aside{text-align:center}
-  .letter aside img{width:200px;height:200px;border-radius:50%;object-fit:cover;margin:0 auto 14px;border:5px solid #fff;box-shadow:0 10px 26px rgba(122,13,51,.18);background:#ecdac4}
-  .letter aside b{display:block;font-size:1.15rem;color:var(--wine)}
-  .letter aside span{color:var(--gray);font-size:.93rem}
-  .letter p{margin:0 0 14px}
-  .letter .greet{font-weight:700;color:var(--wine)}
-  .letter blockquote{margin:0 0 18px;padding:14px 20px;border-left:4px solid var(--coral);background:var(--cream);border-radius:0 14px 14px 0;font-size:1.15rem;font-style:italic;color:var(--wine-dark)}
-  .letter blockquote cite{display:block;font-style:normal;font-size:.85rem;color:var(--gray);margin-top:4px}
-  .sign{margin-top:18px;font-weight:500}
-  .sign b{display:block;color:var(--wine)}
-  @media (max-width:820px){.letter{grid-template-columns:1fr;padding:26px 22px;gap:18px}.letter aside img{width:150px;height:150px}}
-
-  .majors-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:34px}
-  .cluster{border-radius:20px;padding:22px;color:#fff}
-  .cluster b{display:block;font-size:1.15rem;margin-bottom:4px}
-  .cluster span{opacity:.92;font-size:.95rem}
+  /* majors */
+  .clusters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:34px}
+  .cluster{position:relative;border-radius:24px;padding:26px;color:#fff;overflow:hidden;cursor:pointer;border:0;text-align:left;font:inherit;transition:transform .3s,box-shadow .3s}
+  .cluster:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(122,13,51,.2)}
+  .cluster b{display:block;font-family:var(--serif);font-size:1.45rem;margin-bottom:6px}
+  .cluster span{opacity:.92;font-size:.96rem}
+  .cluster .big{position:absolute;right:-6px;bottom:-14px;font-size:5rem;opacity:.18}
   .c-arts{background:linear-gradient(135deg,var(--wine),#c2185b)}
   .c-sci{background:linear-gradient(135deg,#b3471a,var(--pink))}
   .c-lead{background:linear-gradient(135deg,#a8661a,var(--amber))}
-  @media (max-width:820px){.majors-intro{grid-template-columns:1fr}}
-  .group-title{display:flex;align-items:center;gap:12px;margin:34px 0 16px;color:var(--wine);font-size:1.35rem;font-weight:800}
-  .group-title::after{content:"";flex:1;height:1px;background:var(--line)}
-  .majors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-  .major{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column}
-  .major-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:10px}
-  .ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:var(--peach)}
-  .major-head h3{margin:2px 0 2px}
-  .tag{color:var(--coral);font-weight:700;font-size:.88rem}
-  .major>p{margin:0 0 12px;color:var(--gray)}
-  .major ul{margin:0 0 12px;padding-left:20px;color:var(--ink)}
-  .major li{margin-bottom:4px}
-  .facts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
-  .facts span{background:var(--cream);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:.85rem;color:var(--wine-dark)}
-  .admit{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-size:.92rem;color:var(--gray)}
-  .admit b{color:var(--ink)}
-  .led{display:flex;align-items:center;gap:10px;margin:2px 0 12px;font-size:.92rem;color:var(--gray)}
-  .led img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#ecdac4}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .filters button{border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:8px 18px;border-radius:99px;font:inherit;font-weight:500;cursor:pointer;transition:.25s}
+  .filters button:hover{border-color:var(--coral)}
+  .filters button[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff}
+  @media (max-width:820px){.clusters{grid-template-columns:1fr}}
+  .majors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .major{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s,opacity .35s}
+  .major:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(122,13,51,.12)}
+  .major::before{content:"";position:absolute;left:24px;right:24px;top:0;height:4px;border-radius:0 0 4px 4px;background:var(--wine)}
+  .major[data-cat="sci"]::before{background:var(--pink)}
+  .major[data-cat="lead"]::before{background:var(--amber)}
+  .major.hide{display:none}
+  .major-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:12px}
+  .ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;background:var(--peach);transition:transform .4s}
+  .major:hover .ic{transform:rotate(-8deg) scale(1.08)}
+  .major-head h3{margin:3px 0 2px}
+  .tag{color:#b84a16;font-weight:700;font-size:.84rem;line-height:1.35}
+  .major>p{margin:0 0 12px;color:var(--gray);font-size:.97rem}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0;padding-top:8px}
+  .facts span{background:var(--cream);border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:.8rem;color:var(--wine-dark)}
+  .led{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:.9rem;color:var(--gray)}
+  .led img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center top;background:#ecdac4}
   .led b{color:var(--ink)}
-  .major blockquote{margin:0 0 12px;font-style:italic;color:var(--wine-dark);font-size:.97rem}
-  @media (max-width:820px){.majors{grid-template-columns:1fr}}
+  details.det{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+  details.det summary{cursor:pointer;color:var(--wine);font-weight:700;font-size:.92rem;list-style:none;display:flex;align-items:center;gap:6px}
+  details.det summary::-webkit-details-marker{display:none}
+  details.det summary::after{content:"+";font-size:1.1rem;transition:transform .3s}
+  details.det[open] summary::after{transform:rotate(45deg)}
+  details.det ul{margin:10px 0 8px;padding-left:20px;font-size:.93rem}
+  details.det li{margin-bottom:3px}
+  details.det p{margin:6px 0 0;font-size:.9rem;color:var(--gray)}
+  details.det blockquote{margin:8px 0;font-family:var(--serif);font-style:italic;color:var(--wine-dark)}
+  @media (max-width:980px){.majors{grid-template-columns:1fr 1fr}}
+  @media (max-width:620px){.majors{grid-template-columns:1fr}}
 
-  .gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-  .gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}
-  @media (max-width:820px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.gallery img:nth-child(n+4){display:none}}
+  /* gallery marquee */
+  .marquee{overflow:hidden;padding:10px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .track{display:flex;gap:16px;width:max-content;animation:marq 40s linear infinite}
+  .marquee:hover .track{animation-play-state:paused}
+  .track img{height:280px;width:auto;aspect-ratio:4/3;object-fit:cover;border-radius:22px}
+  @keyframes marq{to{transform:translateX(-50%)}}
+  @media (max-width:560px){.track img{height:200px}}
 
+  /* contact & footer */
   .contact{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-  .c-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
-  .c-card p{margin:0 0 10px}
+  .c-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px}
+  .c-card p{margin:0 0 12px}
   .c-card b{color:var(--wine)}
   @media (max-width:820px){.contact{grid-template-columns:1fr}}
-  footer{background:var(--wine);color:#fff;padding:28px 0;font-size:.92rem}
+  footer{background:var(--wine-dark);color:#fff;padding:30px 0;font-size:.92rem;position:relative}
+  footer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--sunset)}
   footer .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-  footer a{color:#fff}
-  .back-he{font-weight:700}
-  .note-he{font-size:.85rem;color:var(--gray);margin-top:6px}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+  footer a{color:#fff;font-weight:700}
+  .to-top{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--wine);color:#fff;font-size:1.2rem;cursor:pointer;box-shadow:0 10px 24px rgba(158,18,67,.3);opacity:0;transform:translateY(20px);transition:.3s;z-index:40}
+  .to-top.show{opacity:1;transform:none}
+
+  /* reveal animations (same feel as the Hebrew site) */
+  html.anim [data-reveal]{opacity:0;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.75,.2,1);transition-delay:var(--d,0s)}
+  html.anim [data-reveal="up"]{transform:translateY(44px)}
+  html.anim [data-reveal="left"]{transform:translateX(-70px)}
+  html.anim [data-reveal="right"]{transform:translateX(70px)}
+  html.anim [data-reveal="zoom"]{transform:scale(.86)}
+  html.anim [data-reveal="pop"]{transform:scale(.5);transition-timing-function:ease,cubic-bezier(.3,1.6,.5,1)}
+  html.anim [data-reveal].in{opacity:1;transform:none}
+  html.anim .hero [data-hero]{opacity:0;transform:translateY(30px);animation:heroUp .9s cubic-bezier(.2,.75,.2,1) forwards;animation-delay:var(--d,0s)}
+  @keyframes heroUp{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wave svg,.track,.dots i,.scroll-cue::after{animation:none!important}html.anim [data-reveal],html.anim .hero [data-hero]{opacity:1!important;transform:none!important;animation:none!important}}
 </style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('anim')</script>
 <script async data-goatcounter="https://darca-art-sc.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header>
+<header id="hdr">
   <div class="container nav">
     <a class="brand" href="#top" aria-label="Back to top">
-      <img src="logo.png" alt="Darca School of Arts &amp; Sciences logo">
-      <div><b>Darca School of Arts &amp; Sciences</b><span>Tirat Carmel</span></div>
+      <img src="logo.png" alt="Darca School of Arts &amp; Sciences logo" width="52" height="52">
+      <div><b>Darca School of Arts &amp; Sciences</b><span>Tirat Carmel, Israel</span></div>
     </a>
     <ul class="menu">
       <li><a href="#about">About</a></li>
@@ -195,320 +294,307 @@
       <span aria-current="true">English</span>
     </nav>
   </div>
+  <div class="progress" id="progress"></div>
 </header>
 
 <main id="main">
+  <!-- ===== HERO ===== -->
   <div class="hero" id="top">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">Six-year school · Grades 7–12 · Darca network</span>
-        <h1>Darca School of Arts &amp; Sciences<small>Tirat Carmel, Israel</small></h1>
-        <p class="quote">“In a place where there are no people, strive to be a person.”<cite>Ethics of the Fathers (Pirkei Avot) 2:5</cite></p>
-        <p class="tagline"><span>See the person</span><i>•</i><span>Shape the path</span><i>•</i><span>Create meaning</span></p>
-        <div class="btns">
-          <a class="btn btn-primary" href="#majors">Explore our majors</a>
-          <a class="btn btn-ghost" href="#about">About the school</a>
+        <span class="eyebrow" data-hero style="--d:.05s">A six-year school · Grades 7–12</span>
+        <h1 data-hero style="--d:.15s">Where <em>art</em> and <em>science</em> meet</h1>
+        <p class="place" data-hero style="--d:.25s">Darca School of Arts &amp; Sciences · Tirat Carmel, Israel</p>
+        <p class="quote" data-hero style="--d:.35s">“In a place where there are no people, strive to be a person.”<cite>Ethics of the Fathers (Pirkei Avot) 2:5</cite></p>
+        <p class="tagline" data-hero style="--d:.45s"><span>See the person</span><i>•</i><span>Shape the path</span><i>•</i><span>Create meaning</span></p>
+        <div class="btns" data-hero style="--d:.55s">
+          <a class="btn btn-primary" href="#about">Discover our story <span class="arr">→</span></a>
+          <a class="btn btn-ghost" href="#majors">Explore our majors</a>
         </div>
       </div>
-      <div class="hero-photos">
-        <img src="home-1.jpg" alt="Students during a dance class" width="600" height="750">
-        <img src="home-3.jpg" alt="The school music ensemble performing" width="600" height="750">
+      <div class="collage" data-hero style="--d:.3s">
+        <figure class="c1" data-parallax="0.06"><img src="home-1.jpg" alt="Students in a dance class" width="900" height="600"></figure>
+        <figure class="c2" data-parallax="-0.05"><img src="home-3.jpg" alt="The school music ensemble performing" width="900" height="600"></figure>
+        <figure class="c3" data-parallax="0.04"><img src="home-4.jpg" alt="Students performing on stage" width="900" height="600"></figure>
+        <div class="badge"><b data-count="573">573</b><span>students and growing</span></div>
       </div>
     </div>
-    <svg class="wave" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,60 C240,20 480,20 720,48 C960,76 1200,80 1440,52 L1440,130 L0,130 Z" fill="#ffe7bf"/>
-      <path d="M0,96 C260,70 520,64 760,84 C1000,104 1220,104 1440,88 L1440,130 L0,130 Z" fill="#ffc98f" opacity=".9"/>
-      <path d="M0,112 C300,100 560,96 820,108 C1060,118 1260,118 1440,110 L1440,130 L0,130 Z" fill="#fff"/>
-    </svg>
+    <a class="scroll-cue" href="#about" aria-label="Scroll down"></a>
+    <div class="wave" aria-hidden="true">
+      <svg class="w1" viewBox="0 0 2880 160" preserveAspectRatio="none"><path d="M0,72 C240,32 480,32 720,58 C960,86 1200,92 1440,72 C1680,32 1920,32 2160,58 C2400,86 2640,92 2880,72 L2880,160 L0,160 Z" fill="#ffe7bf"/></svg>
+      <svg class="w2" viewBox="0 0 2880 160" preserveAspectRatio="none"><path d="M0,112 C260,84 520,74 760,92 C1000,110 1220,120 1440,112 C1700,84 1960,74 2200,92 C2440,110 2660,120 2880,112 L2880,160 L0,160 Z" fill="#ffc98f" opacity=".9"/></svg>
+      <svg class="w3" viewBox="0 0 2880 160" preserveAspectRatio="none"><path d="M0,136 C300,124 560,118 820,130 C1060,140 1260,142 1440,136 C1740,124 2000,118 2260,130 C2500,140 2700,142 2880,136 L2880,160 L0,160 Z" fill="#fff"/></svg>
+    </div>
   </div>
 
+  <!-- ===== ABOUT ===== -->
   <section id="about">
     <div class="container about-grid">
       <div>
-        <span class="eyebrow">About us</span>
-        <h2>Not only growing taller – deepening our roots</h2>
-        <p>Darca School of Arts &amp; Sciences in Tirat Carmel is a six-year school in the Darca network, comprising a middle school and a high school, from 7th through 12th grade. In recent years the school has grown at an exceptional pace, with new classes, physical and organizational expansion, and a steadily growing educational staff.</p>
-        <p>Alongside this growth, we take care to deepen our roots: a shared educational language, a culture of trust and a clear six-year identity. We do not only teach – we nurture. Our way is to <b>see, accompany, develop and help every student grow.</b></p>
+        <span class="eyebrow" data-reveal="up">About us</span>
+        <h2 data-reveal="up" style="--d:.08s">Not only growing taller – <em>deepening our roots</em></h2>
+        <p data-reveal="up" style="--d:.16s">Darca School of Arts &amp; Sciences in Tirat Carmel is a six-year school in the Darca network, comprising a middle school and a high school, from 7th through 12th grade. In recent years the school has grown at an exceptional pace, with new classes, physical and organizational expansion, and a steadily growing educational staff.</p>
+        <p data-reveal="up" style="--d:.24s">Alongside this growth, we take care to deepen our roots: a shared educational language, a culture of trust and a clear six-year identity. We do not only teach – we nurture. Our way is to <b>see, accompany, develop and help every student grow.</b></p>
         <div class="stats">
-          <div class="stat"><b>573</b><span>students</span></div>
-          <div class="stat"><b>62</b><span>educators</span></div>
-          <div class="stat"><b>7–12</b><span>grades</span></div>
+          <div class="stat" data-reveal="pop" style="--d:.1s"><b data-count="573">573</b><span>students</span></div>
+          <div class="stat" data-reveal="pop" style="--d:.2s"><b data-count="62">62</b><span>educators</span></div>
+          <div class="stat" data-reveal="pop" style="--d:.3s"><b>6</b><span>years, grades 7–12</span></div>
         </div>
       </div>
-      <img class="about-img" src="home-2.jpg" alt="Students painting a mural at the school" width="900" height="600" loading="lazy">
+      <div class="about-photo" data-reveal="right"><img src="home-2.jpg" alt="Students painting a mural at the school" width="900" height="675" loading="lazy"></div>
     </div>
     <div class="container">
+      <div class="sec-head center" style="margin:90px auto 0" data-reveal="up">
+        <h2>The six-year <em>journey</em></h2>
+        <p class="lead">One continuous culture and pedagogy from 7th through 12th grade – each stage builds on the one before.</p>
+      </div>
       <div class="journey" aria-label="The six-year pedagogical journey">
-        <div class="step"><div class="n">1</div><small>Exposure · Grades 7–8</small><h3>Opening doors</h3><p>Exposure to diverse fields of knowledge, bridging programs and stronger technological literacy.</p></div>
-        <div class="step"><div class="n">2</div><small>Exploration · Grades 7–9</small><h3>Learning by doing</h3><p>Elective tracks on Mondays that foster active learning, curiosity and student voice.</p></div>
-        <div class="step"><div class="n">3</div><small>Choice · Grade 9</small><h3>Finding direction</h3><p>Shaping personal identity, self-efficacy and areas of interest ahead of the move to high school.</p></div>
-        <div class="step"><div class="n">4</div><small>Specialization · Grades 10–12</small><h3>Going deeper</h3><p>Entry into majors and academic tracks leading to the Israeli matriculation (Bagrut) exams.</p></div>
+        <div class="step" data-reveal="up" style="--d:0s"><div class="n">1</div><small>Exposure · Grades 7–8</small><h3>Opening doors</h3><p>Exposure to diverse fields of knowledge, bridging programs and stronger technological literacy.</p></div>
+        <div class="step" data-reveal="up" style="--d:.12s"><div class="n">2</div><small>Exploration · Grades 7–9</small><h3>Learning by doing</h3><p>Elective tracks on Mondays that foster active learning, curiosity and student voice.</p></div>
+        <div class="step" data-reveal="up" style="--d:.24s"><div class="n">3</div><small>Choice · Grade 9</small><h3>Finding direction</h3><p>Shaping personal identity, self-efficacy and areas of interest ahead of the move to high school.</p></div>
+        <div class="step" data-reveal="up" style="--d:.36s"><div class="n">4</div><small>Specialization · Grades 10–12</small><h3>Going deeper</h3><p>Entry into majors and academic tracks leading to the Israeli matriculation (Bagrut) exams.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="vision" class="alt">
+  <!-- ===== VISION ===== -->
+  <section id="vision" class="vision">
+    <div class="glow" aria-hidden="true"></div>
     <div class="container">
-      <div class="sec-head">
-        <span class="eyebrow">Vision &amp; core principles</span>
-        <h2>Our vision</h2>
-      </div>
-      <p class="vision-motto"><span>See the person.</span> <span>Shape the path.</span> <span>Create meaning.</span></p>
+      <span class="eyebrow" data-reveal="up">Our vision</span>
+      <p class="motto"><span data-reveal="left">See the person.</span><span data-reveal="left" style="--d:.15s">Shape the path.</span><span data-reveal="left" style="--d:.3s">Create meaning.</span></p>
       <div class="principles">
-        <div class="pr"><h3>Partnership and dialogue</h3><p>Students and parents are full partners in the educational process, through ongoing dialogue built on mutual appreciation and transparency.</p></div>
-        <div class="pr"><h3>Safety and personal security</h3><p>The physical, emotional and mental well-being of our students and staff is a paramount value.</p></div>
-        <div class="pr"><h3>Clear and consistent rules</h3><p>An organized daily routine, pedagogical continuity and peace of mind in the learning environment.</p></div>
-        <div class="pr"><h3>A growth-oriented educational response</h3><p>Every incident is an opportunity for learning, taking responsibility and making amends, while upholding human dignity.</p></div>
+        <div class="pr" data-reveal="up" style="--d:0s"><div class="pi" aria-hidden="true">🤝</div><h3>Partnership and dialogue</h3><p>Students and parents are full partners in the educational process, through ongoing dialogue built on mutual appreciation and transparency.</p></div>
+        <div class="pr" data-reveal="up" style="--d:.1s"><div class="pi" aria-hidden="true">🛡️</div><h3>Safety and well-being</h3><p>The physical, emotional and mental well-being of our students and staff is a paramount value.</p></div>
+        <div class="pr" data-reveal="up" style="--d:.2s"><div class="pi" aria-hidden="true">🧭</div><h3>Clear and consistent rules</h3><p>An organized daily routine, pedagogical continuity and peace of mind in the learning environment.</p></div>
+        <div class="pr" data-reveal="up" style="--d:.3s"><div class="pi" aria-hidden="true">🌱</div><h3>Growth-oriented education</h3><p>Every incident is an opportunity for learning, taking responsibility and making amends, while upholding human dignity.</p></div>
       </div>
     </div>
   </section>
 
+  <!-- ===== LEADERSHIP ===== -->
   <section id="leadership">
     <div class="container">
-      <div class="sec-head">
+      <div class="sec-head" data-reveal="up">
         <span class="eyebrow">A message from the leadership</span>
-        <h2>Words from our principals</h2>
+        <h2>Words from our <em>principals</em></h2>
       </div>
-      <div class="leaders-tabs">
-        <a href="#ran"><img src="ran-sabag.jpg?v=8" alt="">Ran Sabag – Principal</a>
-        <a href="#kochi"><img src="kochi-sulimarsky.jpg?v=8" alt="">Kochi Sulimarsky – Middle School Principal</a>
-      </div>
-
-      <article class="letter" id="ran">
-        <aside>
-          <img src="ran-sabag.jpg?v=8" alt="Ran Sabag" width="200" height="200" loading="lazy">
-          <b>Ran Sabag</b>
-          <span>Principal of the six-year school and of the high school</span>
-        </aside>
-        <div>
-          <p class="greet">Dear community – students, parents and educational staff,</p>
-          <p>Our school is in the midst of an exciting process of growth. As a growing school, we have both the privilege and the responsibility to build, together, an educational culture that is deep, empowering and suited to the challenges of our time.</p>
-          <p>When we look at education in the 21st century, we understand that every child has a rich inner world, different talents and a unique pace of development. Our overarching goal is simple yet profound: that every student finds their own place in the school. We do not believe in a one-size-fits-all model; rather, we believe in building an environment in which everyone feels seen, valued and given room to grow.</p>
-          <p>As a school of arts and sciences, we see the connection between these two worlds as a unique engine of growth. Art and science are not opposing poles, but two complementary ways of understanding the world, exploring it and creating within it. We are committed to enabling every student to benefit from both worlds – to experience the depth of scientific inquiry alongside the freedom of creative expression, and to develop critical, complex and original thinking.</p>
-          <p>Our vision is to nurture the personal potential of every student, and our goal is to find the “spark” – the field that each student loves and is uniquely drawn to (in the arts, the sciences or leadership), which becomes a lever for their growth.</p>
-          <p>The graduate we aspire to shape is defined by four core values:</p>
-          <div class="values">
-            <div class="val"><b>Values and awareness</b><span>A graduate who sees others and acts with social sensitivity, mutual responsibility and a sense of duty toward the environment and the community.</span></div>
-            <div class="val"><b>Intellectual flexibility</b><span>The ability to embrace new ideas, adapt to a changing world and keep learning throughout life.</span></div>
-            <div class="val"><b>Initiative and creativity</b><span>The drive and courage to initiate, lead, influence and bring about change – in the arts, in science and in every area of life.</span></div>
-            <div class="val"><b>Meaning and identity</b><span>A graduate who recognizes their strengths, understands their purpose and acts out of curiosity and inner passion.</span></div>
+      <div class="leaders">
+        <article class="letter" id="ran" data-reveal="up">
+          <div class="portrait">
+            <figure><img src="ran-sabag.jpg?v=8" alt="Ran Sabag" width="600" height="750" loading="lazy"></figure>
+            <b>Ran Sabag</b>
+            <span>Principal of the six-year school and the high school</span>
           </div>
-          <p>I invite you to be our partners on this journey – to dream, create and grow together with us.</p>
-          <p class="sign">With best wishes for a fruitful year,<b>Ran Sabag, Principal</b></p>
-        </div>
-      </article>
+          <div>
+            <p class="greet">Dear community – students, parents and educational staff,</p>
+            <p>Our school is in the midst of an exciting process of growth. As a growing school, we have both the privilege and the responsibility to build, together, an educational culture that is deep, empowering and suited to the challenges of our time.</p>
+            <p class="pull">“Our overarching goal is simple yet profound: that every student finds their own place in the school.”</p>
+            <p>When we look at education in the 21st century, we understand that every child has a rich inner world, different talents and a unique pace of development. We do not believe in a one-size-fits-all model; rather, we believe in building an environment in which everyone feels seen, valued and given room to grow.</p>
+            <div class="more">
+              <p>As a school of arts and sciences, we see the connection between these two worlds as a unique engine of growth. Art and science are not opposing poles, but two complementary ways of understanding the world, exploring it and creating within it. We are committed to enabling every student to benefit from both worlds – to experience the depth of scientific inquiry alongside the freedom of creative expression, and to develop critical, complex and original thinking.</p>
+              <p>Our vision is to nurture the personal potential of every student, and our goal is to find the “spark” – the field that each student loves and is uniquely drawn to (in the arts, the sciences or leadership), which becomes a lever for their growth.</p>
+              <p>The graduate we aspire to shape is defined by four core values:</p>
+              <div class="values">
+                <div class="val"><b>Values and awareness</b><span>A graduate who sees others and acts with social sensitivity, mutual responsibility and a sense of duty toward the environment and the community.</span></div>
+                <div class="val"><b>Intellectual flexibility</b><span>The ability to embrace new ideas, adapt to a changing world and keep learning throughout life.</span></div>
+                <div class="val"><b>Initiative and creativity</b><span>The drive and courage to initiate, lead, influence and bring about change – in the arts, in science and in every area of life.</span></div>
+                <div class="val"><b>Meaning and identity</b><span>A graduate who recognizes their strengths, understands their purpose and acts out of curiosity and inner passion.</span></div>
+              </div>
+              <p>I invite you to be our partners on this journey – to dream, create and grow together with us.</p>
+              <p class="sign"><small>With best wishes for a fruitful year,</small><b>Ran Sabag</b></p>
+            </div>
+            <button class="toggle" type="button" aria-expanded="false">Read the full letter</button>
+          </div>
+        </article>
 
-      <article class="letter" id="kochi">
-        <aside>
-          <img src="kochi-sulimarsky.jpg?v=8" alt="Kochi Sulimarsky" width="200" height="200" loading="lazy">
-          <b>Kochi Sulimarsky</b>
-          <span>Principal of the Middle School (Grades 7–9)</span>
-        </aside>
-        <div>
-          <blockquote>“Education is the path; the human being is the goal.”<cite>A. D. Gordon</cite></blockquote>
-          <p>I took on this role with a clear outlook built on three ideas: the person, the path and meaning. To me, “the person” means treating every individual as we would want to be treated – with respect, fairness and sensitivity. “The path” means teaching to a high standard, encouraging excellence and upholding courtesy and respect toward others. Meaning is created when students connect what they have learned to their own lives, take responsibility and discover that they have the power to contribute and make a difference.</p>
-          <p>Since taking on this role, my encounters with students, staff and parents have reinforced my belief that we build this path together. As a principal, I see my role as an opportunity to listen, to ask, to refine, to dare – and sometimes to pause and recalculate the route.</p>
-          <p>It is important to me that every student feels they belong in the middle school and finds an adult there who knows them, believes in them and supports them. In my view, equal opportunity begins with this personal connection. It allows us to give each student the right combination of support and challenge to help them progress and succeed.</p>
-          <p>Together with our educational staff, I strive to lead a pedagogy that sets a high bar, deepens knowledge and develops curiosity and independent thinking. Academic, personal and social excellence is built through effort, perseverance and learning from mistakes. Respect for others is reflected in the way we listen to one another and treat each other with courtesy, even when we disagree. To give these values real expression in the classroom, I place my trust in the staff, give them room for initiative and promote shared professional learning.</p>
-          <p>In partnership with our students, parents and the community, we will connect learning to life. We will foster a love of the land by getting to know its landscapes, its heritage and the place where we live, and we will create opportunities to initiate, lead and contribute to the community.</p>
-          <p>When I think of the students who join us in 7th grade, I also think of the graduates they will become by the end of 12th grade. The sense of belonging, the learning habits and the belief in their own abilities that are built in the middle school are the foundation on which we will continue to build together with the high school staff. Throughout these six years, we will accompany them as they discover what sparks their curiosity, choose where to delve deeper and learn to take responsibility. Our aspiration is that our graduates complete 12th grade with knowledge, values and confidence in their ability to contribute to and influence the society of which they are a part.</p>
-          <p class="sign"><b>Kochi Sulimarsky, Middle School Principal</b></p>
-        </div>
-      </article>
+        <article class="letter" id="kochi" data-reveal="up">
+          <div class="portrait">
+            <figure><img src="kochi-sulimarsky.jpg?v=8" alt="Kochi Sulimarsky" width="600" height="750" loading="lazy"></figure>
+            <b>Kochi Sulimarsky</b>
+            <span>Principal of the Middle School (Grades 7–9)</span>
+          </div>
+          <div>
+            <blockquote>“Education is the path; the human being is the goal.”<cite>A. D. Gordon</cite></blockquote>
+            <p>I took on this role with a clear outlook built on three ideas: the person, the path and meaning. To me, “the person” means treating every individual as we would want to be treated – with respect, fairness and sensitivity. “The path” means teaching to a high standard, encouraging excellence and upholding courtesy and respect toward others. Meaning is created when students connect what they have learned to their own lives, take responsibility and discover that they have the power to contribute and make a difference.</p>
+            <p class="pull">“Equal opportunity begins with knowing every student personally.”</p>
+            <div class="more">
+              <p>Since taking on this role, my encounters with students, staff and parents have reinforced my belief that we build this path together. As a principal, I see my role as an opportunity to listen, to ask, to refine, to dare – and sometimes to pause and recalculate the route.</p>
+              <p>It is important to me that every student feels they belong in the middle school and finds an adult there who knows them, believes in them and supports them. In my view, equal opportunity begins with this personal connection. It allows us to give each student the right combination of support and challenge to help them progress and succeed.</p>
+              <p>Together with our educational staff, I strive to lead a pedagogy that sets a high bar, deepens knowledge and develops curiosity and independent thinking. Academic, personal and social excellence is built through effort, perseverance and learning from mistakes. Respect for others is reflected in the way we listen to one another and treat each other with courtesy, even when we disagree. To give these values real expression in the classroom, I place my trust in the staff, give them room for initiative and promote shared professional learning.</p>
+              <p>In partnership with our students, parents and the community, we will connect learning to life. We will foster a love of the land by getting to know its landscapes, its heritage and the place where we live, and we will create opportunities to initiate, lead and contribute to the community.</p>
+              <p>When I think of the students who join us in 7th grade, I also think of the graduates they will become by the end of 12th grade. The sense of belonging, the learning habits and the belief in their own abilities that are built in the middle school are the foundation on which we will continue to build together with the high school staff. Throughout these six years, we will accompany them as they discover what sparks their curiosity, choose where to delve deeper and learn to take responsibility. Our aspiration is that our graduates complete 12th grade with knowledge, values and confidence in their ability to contribute to and influence the society of which they are a part.</p>
+              <p class="sign"><b>Kochi Sulimarsky</b></p>
+            </div>
+            <button class="toggle" type="button" aria-expanded="false">Read the full letter</button>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
+  <!-- ===== MAJORS ===== -->
   <section id="majors" class="alt">
     <div class="container">
-      <div class="sec-head">
+      <div class="sec-head" data-reveal="up">
         <span class="eyebrow">High school majors · Grades 10–12</span>
-        <h2>Where art and science meet</h2>
+        <h2>Two worlds, <em>one graduate</em></h2>
         <p class="lead">In high school, every student chooses two majors studied at the 5-unit level, the highest level in the Israeli matriculation (Bagrut) system. Art and science are not opposing poles – both meet in students who know how to think, create and lead.</p>
       </div>
-      <div class="majors-intro">
-        <div class="cluster c-arts"><b>Arts &amp; Creativity</b><span>A space for creation, personal expression and developing an artistic voice.</span></div>
-        <div class="cluster c-sci"><b>Sciences &amp; Logic</b><span>Learning through inquiry, experimentation and problem solving.</span></div>
-        <div class="cluster c-lead"><b>Leadership</b><span>Developing educational leaders who believe in education as the basis for a better society.</span></div>
+      <div class="clusters">
+        <button class="cluster c-arts" type="button" data-f="arts" data-reveal="up"><b>Arts &amp; Creativity</b><span>A space for creation, personal expression and developing an artistic voice.</span><i class="big" aria-hidden="true">🎨</i></button>
+        <button class="cluster c-sci" type="button" data-f="sci" data-reveal="up" style="--d:.1s"><b>Sciences &amp; Logic</b><span>Learning through inquiry, experimentation and problem solving.</span><i class="big" aria-hidden="true">🔬</i></button>
+        <button class="cluster c-lead" type="button" data-f="lead" data-reveal="up" style="--d:.2s"><b>Leadership</b><span>Developing educational leaders who believe in education as the basis for a better society.</span><i class="big" aria-hidden="true">🧭</i></button>
+      </div>
+      <div class="filters" role="group" aria-label="Filter majors">
+        <button type="button" data-f="all" aria-pressed="true">All majors</button>
+        <button type="button" data-f="arts" aria-pressed="false">Arts</button>
+        <button type="button" data-f="sci" aria-pressed="false">Sciences</button>
+        <button type="button" data-f="lead" aria-pressed="false">Leadership</button>
       </div>
 
-      <div class="group-title">Arts &amp; Creativity</div>
-      <div class="majors">
-        <article class="major">
+      <div class="majors" id="majorsGrid">
+        <article class="major" data-cat="arts" data-reveal="up">
           <div class="major-head"><div class="ic" aria-hidden="true">🎭</div><div><h3>Theater</h3><div class="tag">Six-year track · Grades 7–12</div></div></div>
           <div class="led"><img src="efrat-ifergan.jpg?v=5" alt="" loading="lazy"><span>Led by <b>Efrat Ifergan</b></span></div>
-          <p>Theater is much more than a stage, sets and a script – it is a living space for self-discovery, courage, listening and teamwork, where young people learn to find their own voice and stand confidently before an audience and before life itself.</p>
-          <ul>
-            <li>Improvisation and movement theater</li>
-            <li>Acting, directing and stage creation</li>
-            <li>Costume design, makeup and lighting</li>
-            <li>Productions, performances and master classes</li>
-          </ul>
-          <div class="facts"><span>5 units in high school</span><span>50% theory · 50% practice</span><span>Final production in 12th grade</span></div>
-          <div class="admit"><b>Admission:</b> personal interview and a short audition (monologue).</div>
+          <p>A living space for self-discovery, courage, listening and teamwork, where young people find their own voice and stand confidently before an audience – and before life itself.</p>
+          <div class="facts"><span>5 units</span><span>50% theory · 50% practice</span></div>
+          <details class="det"><summary>Learn more</summary>
+            <ul><li>Improvisation and movement theater</li><li>Acting, directing and stage creation</li><li>Costume design, makeup and lighting</li><li>Productions, theater visits and master classes</li><li>A full-length final production in 12th grade</li></ul>
+            <p><b>Admission:</b> personal interview and a short audition (monologue).</p>
+          </details>
         </article>
 
-        <article class="major">
-          <div class="major-head"><div class="ic" aria-hidden="true">🎬</div><div><h3>Film</h3><div class="tag">5 units · Art, technology and the human story</div></div></div>
-          <blockquote>“Cinema is the spectacular meeting point of technology and art, but at its core it is always a story about people.” – Francis Ford Coppola</blockquote>
-          <p>Our film major is a creative incubator where imagination takes shape, color and sound. Students move from being passive viewers to active creators, learning the most influential visual language of the 21st century.</p>
-          <ul>
-            <li>Foundations of film language (10th grade)</li>
-            <li>Film art and film history (11th–12th grade)</li>
-            <li>Production: scriptwriting, cinematography, lighting, editing and sound</li>
-          </ul>
-          <div class="facts"><span>50% theory · 50% practice</span><span>Final project: a short narrative film of up to 15 minutes</span></div>
-          <div class="admit"><b>Admission:</b> teamwork, a high level of personal responsibility, meeting deadlines, curiosity and creativity.</div>
+        <article class="major" data-cat="arts" data-reveal="up" style="--d:.08s">
+          <div class="major-head"><div class="ic" aria-hidden="true">🎬</div><div><h3>Film</h3><div class="tag">Art, technology and the human story</div></div></div>
+          <p>A creative incubator where imagination takes shape, color and sound. Students move from being passive viewers to active creators of the most influential visual language of the 21st century.</p>
+          <div class="facts"><span>5 units</span><span>Final project: a short film</span></div>
+          <details class="det"><summary>Learn more</summary>
+            <blockquote>“Cinema is the spectacular meeting point of technology and art, but at its core it is always a story about people.” – Francis Ford Coppola</blockquote>
+            <ul><li>Foundations of film language (10th grade)</li><li>Film art and film history (11th–12th grade)</li><li>Scriptwriting, cinematography, lighting, editing and sound</li><li>A short narrative film of up to 15 minutes in 12th grade</li></ul>
+            <p><b>Admission:</b> teamwork, personal responsibility, meeting deadlines, curiosity and creativity.</p>
+          </details>
         </article>
 
-        <article class="major">
-          <div class="major-head"><div class="ic" aria-hidden="true">🎨</div><div><h3>Visual Arts</h3><div class="tag">5–10 units · Creation, observation and personal expression</div></div></div>
-          <div class="led"><span>Led by <b>Galia Goldstein</b>, a multidisciplinary artist with a BA and MA in art and education from the University of Haifa</span></div>
-          <p>A space of inspiration, inquiry, discovery and personal expression, where students develop a unique artistic language and learn to see the world in new ways. The program combines theory and practice: drawing, painting, sculpture, photography, printmaking, collage, installation and contemporary art.</p>
-          <ul>
-            <li>Studio practice and art history (60% studio · 40% art history)</li>
-            <li>Museum and gallery visits, exhibitions and joint projects</li>
-            <li>Final project: a solo exhibition on a personal theme</li>
-            <li>Optional 5 additional units as an “open studio” (photography, graphic design, video art or digital media)</li>
-          </ul>
-          <blockquote>“In a world where technology can produce almost anything, the ability to give it meaning is one of the most important human skills.”</blockquote>
-          <div class="admit"><b>Admission:</b> a portfolio of 3–5 works (a willingness to learn matters more than proven talent) and a personal interview.</div>
+        <article class="major" data-cat="arts" data-reveal="up" style="--d:.16s">
+          <div class="major-head"><div class="ic" aria-hidden="true">🎨</div><div><h3>Visual Arts</h3><div class="tag">Creation, observation and personal expression</div></div></div>
+          <div class="led"><span>Led by <b>Galia Goldstein</b>, multidisciplinary artist</span></div>
+          <p>A space of inspiration, inquiry and personal expression – from drawing, painting and sculpture to photography, printmaking, installation and contemporary art.</p>
+          <div class="facts"><span>5–10 units</span><span>Final project: a solo exhibition</span></div>
+          <details class="det"><summary>Learn more</summary>
+            <blockquote>“In a world where technology can produce almost anything, the ability to give it meaning is one of the most important human skills.”</blockquote>
+            <ul><li>Studio practice and art history (60% studio · 40% art history)</li><li>Museum and gallery visits, exhibitions and joint projects</li><li>Optional 5 additional units as an “open studio” – photography, graphic design, video art or digital media</li></ul>
+            <p>Galia Goldstein holds a BA and an MA in art and education from the University of Haifa.</p>
+            <p><b>Admission:</b> a portfolio of 3–5 works (a willingness to learn matters more than proven talent) and a personal interview.</p>
+          </details>
         </article>
 
-        <article class="major">
-          <div class="major-head"><div class="ic" aria-hidden="true">🎵</div><div><h3>Music</h3><div class="tag">5–10 units · Performance, creation and the stage</div></div></div>
-          <p>A journey of listening, creating and performing. Whether students are singers, instrumentalists or composers at heart, the major gives them professional tools to understand the language of music in depth, refine their performance and find their own voice within an ensemble.</p>
-          <ul>
-            <li>Music literature and history – from the Baroque to jazz, pop and Israeli music</li>
-            <li>Theory, harmony and ear training</li>
-            <li>Ensemble work: jazz, pop, rock and improvisation</li>
-            <li>Instrumental teaching and the fundamentals of conducting</li>
-          </ul>
-          <div class="facts"><span>Optional recital: 5 additional units</span><span>Concerts and showcase evenings</span></div>
-          <div class="admit"><b>Admission:</b> good level of playing or singing, a personal audition (two pieces) and a basic theory and ear-training test.</div>
+        <article class="major" data-cat="arts" data-reveal="up">
+          <div class="major-head"><div class="ic" aria-hidden="true">🎵</div><div><h3>Music</h3><div class="tag">Performance, creation and the stage</div></div></div>
+          <p>A journey of listening, creating and performing that gives singers, instrumentalists and composers professional tools – and helps each student find their own voice within an ensemble.</p>
+          <div class="facts"><span>5–10 units</span><span>Optional solo recital</span></div>
+          <details class="det"><summary>Learn more</summary>
+            <ul><li>Music literature and history – from the Baroque to jazz, pop and Israeli music</li><li>Theory, harmony and ear training</li><li>Ensemble work: jazz, pop, rock and improvisation</li><li>Instrumental teaching and the fundamentals of conducting</li></ul>
+            <p><b>Admission:</b> a personal audition (two pieces) and a basic theory and ear-training test.</p>
+          </details>
         </article>
 
-        <article class="major">
+        <article class="major" data-cat="arts" data-reveal="up" style="--d:.08s">
           <div class="major-head"><div class="ic" aria-hidden="true">💃</div><div><h3>Dance</h3><div class="tag">Technique, creation and performance</div></div></div>
           <p>The dance major combines technique, creation and personal expression through movement.</p>
-          <ul>
-            <li>Technique classes</li>
-            <li>Creation and choreography</li>
-            <li>Performances and shows</li>
-          </ul>
+          <div class="facts"><span>Technique</span><span>Choreography</span><span>Performances</span></div>
         </article>
 
-        <article class="major">
+        <article class="major" data-cat="arts" data-reveal="up" style="--d:.16s">
           <div class="major-head"><div class="ic" aria-hidden="true">🎙️</div><div><h3>Media Studies</h3><div class="tag">Critical thinking and content creation</div></div></div>
           <p>The media major develops critical thinking about the media and teaches students to create content of their own.</p>
-          <ul>
-            <li>Journalism and content</li>
-            <li>Digital media</li>
-            <li>Critical thinking</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="group-title">Sciences &amp; Logic</div>
-      <div class="majors">
-        <article class="major">
-          <div class="major-head"><div class="ic" aria-hidden="true">⚛️</div><div><h3>Physics</h3><div class="tag">5 units · Exploring the universe and analytical thinking</div></div></div>
-          <p>Physics is the foundation of all the sciences and of modern technology. Students learn to analyze complex natural phenomena and to think logically and systematically – from the smartphone in their pocket to the motion of the planets.</p>
-          <p>The major is taught at the Hadera campus of the <b>Schwartz/Reisman Center for Science Education</b>, founded in partnership with the Weizmann Institute of Science, within the school timetable and with organized transportation.</p>
-          <ul>
-            <li>Mechanics: motion, forces, energy and momentum</li>
-            <li>Electricity and magnetism</li>
-            <li>Radiation and matter, with an introduction to quantum physics and relativity</li>
-          </ul>
-          <div class="facts"><span>70% theory · 30% research lab</span><span>Academic visits to research institutes</span></div>
-          <div class="admit"><b>Admission:</b> 5-unit mathematics (required).</div>
+          <div class="facts"><span>Journalism</span><span>Digital media</span><span>Critical thinking</span></div>
         </article>
 
-        <article class="major">
-          <div class="major-head"><div class="ic" aria-hidden="true">💻</div><div><h3>Computer Science</h3><div class="tag">5 units · Algorithmic thinking and programming</div></div></div>
-          <p>Computer science is the “language” of the 21st century. Students learn to break complex problems into smaller ones, develop smart algorithms and implement them in advanced programming languages.</p>
-          <ul>
-            <li>Programming fundamentals (10th grade)</li>
-            <li>Object-oriented programming (11th–12th grade)</li>
-            <li>Computational models and automata</li>
-            <li>Final project: building an app or software system from scratch</li>
-          </ul>
-          <div class="facts"><span>Hackathons and competitions</span><span>A springboard to technology units in the IDF</span></div>
-          <div class="admit"><b>Admission:</b> a science grade of 80 or above at the end of 9th grade, and 4- or 5-unit mathematics (required).</div>
+        <article class="major" data-cat="sci" data-reveal="up">
+          <div class="major-head"><div class="ic" aria-hidden="true">⚛️</div><div><h3>Physics</h3><div class="tag">Exploring the universe</div></div></div>
+          <p>Taught at the Hadera campus of the Schwartz/Reisman Center for Science Education, founded in partnership with the Weizmann Institute of Science – a taste of the academic world already in high school.</p>
+          <div class="facts"><span>5 units</span><span>70% theory · 30% research lab</span></div>
+          <details class="det"><summary>Learn more</summary>
+            <ul><li>Mechanics: motion, forces, energy and momentum</li><li>Electricity and magnetism</li><li>Radiation and matter, with an introduction to quantum physics and relativity</li><li>Academic visits to research institutes</li></ul>
+            <p><b>Admission:</b> 5-unit mathematics (required).</p>
+          </details>
         </article>
 
-        <article class="major">
-          <div class="major-head"><div class="ic" aria-hidden="true">🧬</div><div><h3>Biology</h3><div class="tag">5 units · The science of life, curiosity and innovation</div></div></div>
+        <article class="major" data-cat="sci" data-reveal="up" style="--d:.08s">
+          <div class="major-head"><div class="ic" aria-hidden="true">💻</div><div><h3>Computer Science</h3><div class="tag">Algorithmic thinking and programming</div></div></div>
+          <p>The “language” of the 21st century: breaking complex problems into smaller ones, designing smart algorithms and implementing them in advanced programming languages.</p>
+          <div class="facts"><span>5 units</span><span>Final software project</span></div>
+          <details class="det"><summary>Learn more</summary>
+            <ul><li>Programming fundamentals (10th grade)</li><li>Object-oriented programming (11th–12th grade)</li><li>Computational models and automata</li><li>Hackathons and competitions</li></ul>
+            <p><b>Admission:</b> a science grade of 80 or above at the end of 9th grade, and 4- or 5-unit mathematics.</p>
+          </details>
+        </article>
+
+        <article class="major" data-cat="sci" data-reveal="up" style="--d:.16s">
+          <div class="major-head"><div class="ic" aria-hidden="true">🧬</div><div><h3>Biology</h3><div class="tag">The science of life</div></div></div>
           <div class="led"><img src="daria-fattal-teplov.jpg?v=5" alt="" loading="lazy"><span>Led by <b>Daria Fattal Teplov</b></span></div>
-          <p>A three-year program (10th–12th grade) offering a fascinating journey into the world of living things – from the tiny cell to the complex ecosystems of our planet – combining in-depth scientific knowledge, hands-on experience, critical thinking and innovation.</p>
-          <ul>
-            <li>The cell, human body systems, heredity and genetics</li>
-            <li>Ecology, evolution, bacteria and viruses</li>
-            <li>Laboratory experiments, an independent research project and ecological field trips</li>
-          </ul>
-          <div class="facts"><span>55% theory</span><span>30% alternative assessment</span><span>15% laboratory</span></div>
-          <div class="admit"><b>Admission:</b> an average of 80 or above in science and mathematics in middle school.</div>
+          <p>A journey from the tiny cell to the complex ecosystems of our planet, combining in-depth knowledge, laboratory work and an independent research project.</p>
+          <div class="facts"><span>5 units</span><span>Lab and field research</span></div>
+          <details class="det"><summary>Learn more</summary>
+            <ul><li>The cell, human body systems, heredity and genetics</li><li>Ecology, evolution, bacteria and viruses</li><li>55% theory · 30% alternative assessment · 15% laboratory</li><li>Ecological field trips and meetings with academic researchers</li></ul>
+            <p><b>Admission:</b> an average of 80 or above in science and mathematics in middle school.</p>
+          </details>
         </article>
 
-        <article class="major">
-          <div class="major-head"><div class="ic" aria-hidden="true">🛰️</div><div><h3>Cyber Geography</h3><div class="tag">5 units · Technology, strategy and the environment</div></div></div>
-          <p>Where political science, environmental studies and information technology meet. Students explore the deep processes that shape our world: why wars break out over resources, how smart cities are changing our lives and how satellite technology helps manage the climate crisis.</p>
-          <ul>
-            <li>The world in the age of globalization (10th grade)</li>
-            <li>Geographic information systems (GIS) and satellite imagery (11th–12th grade)</li>
-            <li>Geopolitics and strategy</li>
-          </ul>
-          <div class="facts"><span>60% theory · 40% research and technology</span></div>
-          <div class="admit"><b>Admission:</b> an average of 70 or above in the humanities.</div>
+        <article class="major" data-cat="sci" data-reveal="up">
+          <div class="major-head"><div class="ic" aria-hidden="true">🛰️</div><div><h3>Cyber Geography</h3><div class="tag">Technology, strategy and the environment</div></div></div>
+          <p>Where political science, environmental studies and information technology meet – from resource conflicts and smart cities to satellite technology and the climate crisis.</p>
+          <div class="facts"><span>5 units</span><span>GIS and satellite imagery</span></div>
+          <details class="det"><summary>Learn more</summary>
+            <ul><li>The world in the age of globalization (10th grade)</li><li>Geographic information systems (GIS) (11th–12th grade)</li><li>Geopolitics and strategy</li><li>60% theory · 40% research and technology</li></ul>
+            <p><b>Admission:</b> an average of 70 or above in the humanities.</p>
+          </details>
         </article>
-      </div>
 
-      <div class="group-title">Leadership</div>
-      <div class="majors">
-        <article class="major">
-          <div class="major-head"><div class="ic" aria-hidden="true">🧭</div><div><h3>Educational Leadership – “Rakafot”</h3><div class="tag">5 units · Educational leadership and social change</div></div></div>
+        <article class="major" data-cat="lead" data-reveal="up" style="--d:.08s">
+          <div class="major-head"><div class="ic" aria-hidden="true">🧭</div><div><h3>Educational Leadership</h3><div class="tag">“Rakafot” · Leadership and social change</div></div></div>
           <div class="led"><img src="moti-moskovich.jpg?v=2" alt="" loading="lazy"><span>Led by <b>Moti Moskovich</b></span></div>
-          <p>Known as the “officers’ course” of education and society in Israel, the program seeks out outstanding young people – “cyclamens among the rocks” – and gives them the tools to become tomorrow’s leaders. In an age when artificial intelligence is replacing many professions, there is one thing it can never replace: human leadership, creativity and genuine connection between people.</p>
-          <ul>
-            <li>Theoretical studies in psychology, sociology and political science</li>
-            <li>Developing and leading social initiatives</li>
-            <li>Seminars, meetings with leaders in education and field work</li>
-          </ul>
-          <div class="admit"><b>Admission:</b> leadership potential (not necessarily a perfect record), a grade of 80 or above in the humanities, a letter of recommendation, and preferably experience in youth movements, youth organizations or community volunteering.</div>
-        </article>
-        <article class="major" style="justify-content:center;background:linear-gradient(135deg,var(--cream),#fff)">
-          <p style="font-size:1.35rem;font-weight:800;color:var(--wine);margin:0 0 10px">“Let us raise a generation that believes, leads and makes a difference.”</p>
-          <p style="margin:0">Leadership is where both worlds meet: students who know how to think, create and lead.</p>
+          <p>The “officers’ course” of education and society in Israel: discovering outstanding young people – “cyclamens among the rocks” – and giving them the tools to become tomorrow’s leaders.</p>
+          <div class="facts"><span>5 units</span><span>Social initiatives</span></div>
+          <details class="det"><summary>Learn more</summary>
+            <p>In an age when artificial intelligence is replacing many professions, there is one thing it can never replace: human leadership, creativity and genuine connection between people.</p>
+            <ul><li>Psychology, sociology and political science</li><li>Developing and leading social initiatives</li><li>Seminars and meetings with leaders in education</li></ul>
+            <p><b>Admission:</b> leadership potential, a grade of 80 or above in the humanities and a letter of recommendation.</p>
+          </details>
         </article>
       </div>
     </div>
   </section>
 
-  <section aria-label="Photo gallery">
-    <div class="container gallery">
-      <img src="home-1.jpg" alt="Dance class" loading="lazy">
-      <img src="home-2.jpg" alt="Students painting a mural" loading="lazy">
-      <img src="home-3.jpg" alt="Music ensemble" loading="lazy">
-      <img src="home-4.jpg" alt="Students on stage" loading="lazy">
-      <img src="home-5.jpg" alt="School life" loading="lazy">
+  <!-- ===== GALLERY ===== -->
+  <section style="padding:70px 0" aria-label="Life at Darca">
+    <div class="container"><div class="sec-head center" data-reveal="up"><span class="eyebrow">Life at Darca</span><h2>Creating, exploring, <em>performing</em></h2></div></div>
+    <div class="marquee" data-reveal="zoom">
+      <div class="track">
+        <img src="home-1.jpg" alt="Dance class" loading="lazy"><img src="home-2.jpg" alt="Students painting a mural" loading="lazy"><img src="home-3.jpg" alt="Music ensemble" loading="lazy"><img src="home-4.jpg" alt="Students on stage" loading="lazy"><img src="home-5.jpg" alt="School life" loading="lazy">
+        <img src="home-1.jpg" alt="" aria-hidden="true" loading="lazy"><img src="home-2.jpg" alt="" aria-hidden="true" loading="lazy"><img src="home-3.jpg" alt="" aria-hidden="true" loading="lazy"><img src="home-4.jpg" alt="" aria-hidden="true" loading="lazy"><img src="home-5.jpg" alt="" aria-hidden="true" loading="lazy">
+      </div>
     </div>
   </section>
 
-  <section id="contact" class="alt">
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
     <div class="container contact">
-      <div>
+      <div data-reveal="up">
         <span class="eyebrow">Contact us</span>
-        <h2>We would love to hear from you</h2>
-        <p class="lead">Registration for the next school year and most school information are available on our main website in Hebrew.</p>
-        <div class="btns" style="margin-top:22px">
+        <h2>We would love to <em>hear from you</em></h2>
+        <p class="lead">Registration and most school information are available on our main website in Hebrew.</p>
+        <div class="btns" style="margin-top:24px">
           <a class="btn btn-primary" href="index.html" lang="he">לאתר בעברית · Hebrew website</a>
-          <a class="btn btn-ghost" href="join.html">Registration (Hebrew)</a>
         </div>
       </div>
-      <div class="c-card">
+      <div class="c-card" data-reveal="right">
         <p><b>Address:</b> 9 Dolphin St., Tirat Carmel, Israel</p>
         <p><b>Phone:</b> <a href="tel:+97246928060">+972-4-692-8060</a></p>
         <p><b>Email:</b> <a href="mailto:arts-sc-tc@darcaschools.co.il">arts-sc-tc@darcaschools.co.il</a></p>
-        <p><b>Office hours:</b> Sunday–Thursday, 8:00–16:00</p>
+        <p><b>Office hours:</b> Sunday–Thursday, 8:00 AM – 4:00 PM (Israel time)</p>
         <p style="margin:0"><a href="https://www.facebook.com/share/1Fn1AuiCTk/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/darca.art.science/" target="_blank" rel="noopener">Instagram</a></p>
       </div>
     </div>
@@ -518,8 +604,48 @@
 <footer>
   <div class="container">
     <span>© Darca School of Arts &amp; Sciences, Tirat Carmel · Part of the Darca network</span>
-    <a class="back-he" href="index.html" lang="he">חזרה לאתר בעברית</a>
+    <a href="index.html" lang="he">חזרה לאתר בעברית</a>
   </div>
 </footer>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+<script>
+(function(){
+  var anim=document.documentElement.classList.contains('anim');
+  // header shadow + progress + to-top
+  var hdr=document.getElementById('hdr'),bar=document.getElementById('progress'),tt=document.getElementById('toTop');
+  function onScroll(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;hdr.classList.toggle('scrolled',y>10);bar.style.width=(h>0?y/h*100:0)+'%';tt.classList.toggle('show',y>700)}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  tt.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
+  // active menu link
+  var links=[].slice.call(document.querySelectorAll('.menu a[href^="#"]'));
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+    ['about','vision','leadership','majors','contact'].forEach(function(id){var el=document.getElementById(id);if(el)so.observe(el)});
+  }
+  // reveal on scroll
+  if(anim){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el)});
+    // count-up
+    var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var el=e.target,to=+el.dataset.count,t0=null;
+      function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1600);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}el.textContent='0';requestAnimationFrame(step)})},{threshold:.6});
+    document.querySelectorAll('[data-count]').forEach(function(el){co.observe(el)});
+    // tagline highlight cycle
+    var tg=[].slice.call(document.querySelectorAll('.tagline span')),k=0;
+    setTimeout(function(){setInterval(function(){tg.forEach(function(s,i){s.classList.toggle('on',i===k%3)});k++},2000)},1400);
+    // gentle parallax on hero collage
+    var par=[].slice.call(document.querySelectorAll('[data-parallax]'));
+    addEventListener('scroll',function(){var y=scrollY;if(y>innerHeight)return;par.forEach(function(f){f.style.transform='translateY('+(y*+f.dataset.parallax)+'px)'})},{passive:true});
+  }
+  // read more letters
+  document.querySelectorAll('.letter .toggle').forEach(function(b){b.addEventListener('click',function(){var l=b.closest('.letter'),o=l.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Show less':'Read the full letter';if(!o)l.scrollIntoView({behavior:anim?'smooth':'auto',block:'start'})})});
+  // majors filter
+  var grid=document.getElementById('majorsGrid'),fb=[].slice.call(document.querySelectorAll('.filters button'));
+  function filter(f){fb.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});grid.querySelectorAll('.major').forEach(function(m){m.classList.toggle('hide',f!=='all'&&m.dataset.cat!==f);m.classList.add('in')})}
+  fb.forEach(function(b){b.addEventListener('click',function(){filter(b.dataset.f)})});
+  document.querySelectorAll('.cluster').forEach(function(c){c.addEventListener('click',function(){filter(c.dataset.f);document.querySelector('.filters').scrollIntoView({behavior:anim?'smooth':'auto',block:'start'})})});
+})();
+</script>
 </body>
 </html>
