@@ -192,6 +192,56 @@
     .stats{gap:8px}.stat{padding:12px 6px}.stat b{font-size:1.5rem}
   }
   @media (prefers-reduced-motion:reduce){.hv,.hd,.sprout .sway,.sprout .leafL,.sprout .leafR{animation:none}}
+  /* ===== שאלון המגמות ===== */
+  .quiz-cta{display:flex;align-items:center;gap:16px;margin:34px auto 0;max-width:760px;padding:18px 22px;border-radius:22px;background:linear-gradient(120deg,#fff 0%,#fff3e6 100%);border:2px solid #f6c9a8;box-shadow:0 10px 30px -18px rgba(158,18,67,.45);color:var(--wine);text-decoration:none;transition:transform .25s,box-shadow .25s}
+  .quiz-cta:hover{transform:translateY(-3px);box-shadow:0 16px 34px -18px rgba(158,18,67,.55)}
+  .qc-ic{font-size:2.2rem;line-height:1;animation:qcSpin 6s ease-in-out infinite}
+  @keyframes qcSpin{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-25deg)}88%{transform:rotate(18deg)}}
+  .qc-t{flex:1;display:flex;flex-direction:column;gap:3px}.qc-t b{font-size:1.15rem}.qc-t small{color:#7a5a52;font-size:.92rem}
+  .qc-go{background:var(--wine);color:#fff;border-radius:999px;padding:10px 20px;font-weight:700;white-space:nowrap}
+    @media (max-width:560px){.quiz-cta{flex-wrap:wrap;gap:10px 12px;padding:16px}.qc-go{width:100%;text-align:center}}
+
+  .qz{max-width:760px;margin:0 auto 40px}
+  .qz-card{background:#fff;border-radius:26px;box-shadow:0 18px 50px -28px rgba(158,18,67,.45);padding:28px clamp(18px,4vw,40px) 30px;position:relative;overflow:hidden}
+  .qz-top{display:flex;align-items:center;gap:12px;margin-bottom:18px;color:#8a6a60;font-size:.92rem}
+  .qz-bar{flex:1;height:8px;border-radius:9px;background:#f6e6da;overflow:hidden}.qz-bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--wine),#ec6a2c);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+  .qz-back{background:none;border:0;color:var(--wine);font:inherit;font-weight:700;cursor:pointer;padding:4px 6px;border-radius:8px}
+  .qz-back[disabled]{opacity:0;pointer-events:none}
+  .qz-q{font-size:clamp(1.3rem,3.6vw,1.75rem);color:var(--wine);margin:6px 0 22px;line-height:1.35}
+  .qz-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .qz-opt{display:flex;align-items:center;gap:12px;text-align:right;background:#fffaf6;border:2px solid #f3dccb;border-radius:18px;padding:14px 16px;font:inherit;font-size:1.02rem;color:#3a2a26;cursor:pointer;transition:transform .18s,border-color .18s,background .18s;min-height:76px}
+  .qz-opt:hover{border-color:#ec6a2c;transform:translateY(-2px)}
+  .qz-opt.sel{border-color:var(--wine);background:#fdeef3}
+  .qz-opt .e{font-size:1.9rem;line-height:1;flex:none}
+  .qz-anim{animation:qzIn .4s cubic-bezier(.2,.8,.2,1)}
+  @keyframes qzIn{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+  .qz-note{font-size:.86rem;color:#8a6a60;margin:16px 0 0;text-align:center}
+  @media (max-width:560px){.qz-opts{grid-template-columns:1fr}.qz-opt{min-height:0}}
+
+  .qz-res{text-align:center}
+  .qz-res .kick{color:#8a6a60;font-weight:500;margin:0}
+  .qz-big{font-size:4rem;line-height:1;margin:10px 0 4px;animation:qzPop .7s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes qzPop{from{transform:scale(.2) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+  .qz-res h2{font-size:clamp(1.7rem,5vw,2.4rem);color:var(--wine);margin:0 0 8px}
+  .qz-res .why{max-width:520px;margin:0 auto 22px;color:#4a3a36;line-height:1.6}
+  .qz-blocks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 22px}
+  .qz-blocks a{display:block;background:#fff7f0;border:2px solid #f3dccb;border-radius:18px;padding:14px;text-decoration:none;color:#3a2a26;transition:transform .2s,border-color .2s}
+  .qz-blocks a:hover{transform:translateY(-2px);border-color:#ec6a2c}
+  .qz-blocks small{display:block;color:#8a6a60;font-size:.82rem}.qz-blocks b{font-size:1.15rem;color:var(--wine)}
+  .qz-list{text-align:right;margin:0 0 24px;display:flex;flex-direction:column;gap:9px}
+  .qz-row{display:grid;grid-template-columns:150px 1fr 46px;align-items:center;gap:10px;font-size:.95rem;color:#3a2a26;text-decoration:none}
+  .qz-row .t{height:12px;border-radius:9px;background:#f6e6da;overflow:hidden}.qz-row .t i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--wine),#ec6a2c);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+  .qz-row .p{font-weight:700;color:var(--wine);text-align:left}
+  .qz-act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .qz-act .btn{cursor:pointer}
+  .qz-wa{background:#25d366!important;color:#fff!important;border-color:#25d366!important}
+  .qz-conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .qz-conf i{position:absolute;top:-14px;width:9px;height:14px;border-radius:3px;animation:qzFall linear forwards}
+  @keyframes qzFall{to{transform:translate3d(var(--x),640px,0) rotate(var(--r));opacity:0}}
+  @media (max-width:560px){.qz-blocks{grid-template-columns:1fr}.qz-row{grid-template-columns:104px 1fr 40px;font-size:.88rem}}
+  @media (prefers-reduced-motion:reduce){.qz-anim,.qz-big,.qc-ic{animation:none}.qz-conf{display:none}}
+  #quiz{background:linear-gradient(180deg,#fff 0%,var(--blush) 100%)}
+  #quiz .qz{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -214,7 +264,7 @@
         <span class="eyebrow">הרישום לשנה הבאה פתוח</span>
         <h1>בית ספר דרכא<br>לאמנויות ולמדעים<small>טירת כרמל</small></h1>
         <p class="lead">בית ספר שש-שנתי ברשת דרכא, מכיתה ז׳ ועד י״ב – המקום שבו מדע, טכנולוגיה, אמנות ויצירה נפגשים.</p>
-        <p class="slogan-q">וּבְמָקוֹם שֶׁאֵין אֲנָשִׁים, הִשְׁתַּדֵּל לִהְיוֹת אִישׁ<small>פרקי אבות, פרק ב׳, משנה ה׳</small></p>
+        <p class="slogan-q">וּבְמָקוֹם שֶׁאֵין אֲנָשִׁים, הִשְׁתַּדֵּל לִהְיוֹת אִישׁ</p>
         <p class="tagline"><span>רואים את האדם</span><i>•</i><span>מעצבים דרך</span><i>•</i><span>יוצרים משמעות</span></p>
         <div class="btns">
           <a class="btn btn-primary" href="#register">השאירו פרטים</a>
@@ -294,11 +344,18 @@
             <a class="mitem" href="./#sci-physics"><span class="ring"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="9"/><ellipse cx="100" cy="100" rx="72" ry="28"/><ellipse cx="100" cy="100" rx="72" ry="28" transform="rotate(60 100 100)"/><ellipse cx="100" cy="100" rx="72" ry="28" transform="rotate(-60 100 100)"/></svg></span>פיזיקה</a>
             <a class="mitem" href="./#sci-cs"><span class="ring"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true"><path d="M74,58 L36,100 L74,142"/><path d="M126,58 L164,100 L126,142"/><path d="M114,46 L86,154"/></svg></span>מדעי המחשב</a>
             <a class="mitem" href="./#sci-biology"><span class="ring"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true"><path d="M70,28 C70,68 130,68 130,100 C130,132 70,132 70,172"/><path d="M130,28 C130,68 70,68 70,100 C70,132 130,132 130,172"/><path d="M78,44 H122 M84,74 H116 M84,126 H116 M78,156 H122"/></svg></span>ביולוגיה</a>
-            <a class="mitem" href="./#sci-environment"><span class="ring"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="112" r="56"/><path d="M44,112 H156"/><ellipse cx="100" cy="112" rx="24" ry="56"/><path d="M100,56 C100,40 112,26 134,22 C136,42 122,54 100,56 Z"/></svg></span>אדם וסביבה</a>
+            <a class="mitem" href="./#sci-cybergeo"><span class="ring"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="108" r="58"/><path d="M42,108 H158"/><ellipse cx="100" cy="108" rx="24" ry="58"/><path d="M138,30 L170,62 M150,42 L136,56 M158,50 L144,64"/></svg></span>סייבר גאוגרפיה</a>
           </div>
         </div>
       </div>
       <div class="unite"><b>התוצר המאחד: מנהיגות</b>שני העולמות נפגשים בתלמידים שיודעים לחשוב, ליצור ולהוביל.</div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="container">
+      <div class="sec-head"><h2>איזו מגמה מתאימה לי?</h2><p>שמונה שאלות קצרות, דקה וחצי, ותגלו אילו מגמות הכי מתאימות לכם.</p></div>
+      <div class="qz"><div class="qz-card" id="qzCard"></div></div>
     </div>
   </section>
 
@@ -392,6 +449,80 @@
   // הכפתור הצף בנייד נעלם כשהטופס על המסך
   const cta=document.getElementById('floatCta');
   new IntersectionObserver(es=>es.forEach(x=>cta.classList.toggle('hide',x.isIntersecting))).observe(document.getElementById('register'));
+</script>
+<script>
+(function(){
+  const QZ_M={
+    music:{t:'מוזיקה',e:'🎵',b:'א',h:'./#art-music',w:'יש לכם אוזן, רגש וקצב. במגמה תנגנו בהרכבים, תלמדו תיאוריה ותולדות המוזיקה, ואולי תגיעו לרסיטל משלכם.'},
+    film:{t:'קולנוע',e:'🎬',b:'א',h:'./#art-film',w:'אתם רואים את העולם כמו סיפור. במגמה תכתבו, תצלמו, תביימו ותערכו, עד סרט קצר משלכם בי״ב.'},
+    cs:{t:'מדעי המחשב',e:'💻',b:'א',h:'./#sci-cs',w:'אתם אוהבים היגיון, אתגרים ולבנות דברים שעובדים. במגמה תלמדו לתכנת ולחשוב כמו מפתחים.'},
+    bio:{t:'ביולוגיה',e:'🧬',b:'א',h:'./#sci-biology',w:'החיים עצמם מסקרנים אתכם, מהתא הקטן ועד הגוף כולו. במגמה תחקרו, תעבדו במעבדה ותשאלו שאלות גדולות.'},
+    cyber:{t:'סייבר גאוגרפיה',e:'🛰️',b:'א',h:'./#sci-cybergeo',w:'אתם מבינים שמפה היא הרבה יותר מקווים. במגמה תשלבו טכנולוגיה, מערכות מידע ואסטרטגיה כדי להבין את העולם.'},
+    rakefet:{t:'מנהיגות חינוכית "רקפות"',e:'🌸',b:'ב',h:'./#lead-rakefet',w:'אכפת לכם מאנשים ואתם יודעים להוביל. במגמה תפתחו מנהיגות, תיזמו ותשנו דברים בקהילה.'},
+    visual:{t:'אמנות חזותית',e:'🎨',b:'ב',h:'./#art-visual',w:'אתם חושבים בצורות, בצבעים ובחומרים. במגמה תציירו, תפסלו ותבנו שפה אמנותית משלכם, עד תערוכת יחיד.'},
+    physics:{t:'פיזיקה',e:'⚛️',b:'ב',h:'./#sci-physics',w:'אתם רוצים לדעת למה דברים קורים. במגמה תפצחו את חוקי היקום ותפתחו חשיבה אנליטית חדה.'},
+    theater:{t:'תיאטרון',e:'🎭',b:'ב',h:'./#art-theater',w:'הבמה קוראת לכם. במגמה תשחקו, תאלתרו, תביימו ותעלו הפקות אמיתיות מול קהל.'}
+  };
+  const QZ_Q=[
+    {q:'יום חופשי לגמרי. מה הכי סביר שתעשו?',o:[['🎧','מנגנים או שומעים מוזיקה שעות',{music:2,film:1}],['🖌️','מציירים, מפסלים או יוצרים משהו בידיים',{visual:2,film:1}],['🧩','בונים משהו במחשב או פותרים חידה',{cs:2,physics:1,cyber:1}],['🤝','מארגנים מפגש לחברים או מתנדבים',{rakefet:2,theater:1}]]},
+    {q:'בעבודה קבוצתית, אתם בדרך כלל…',o:[['🎤','אלה שמציגים מול כולם',{theater:2,rakefet:1}],['🧭','אלה שמובילים ודואגים שכולם ירגישו חלק',{rakefet:2,cyber:1}],['🔍','אלה שבודקים עובדות ומחפשים הסבר',{bio:2,physics:1}],['✨','אלה שדואגים שהתוצר ייראה מדהים',{visual:2,film:1}]]},
+    {q:'איזה סרטון הייתם רואים עד הסוף?',o:[['🌍','איך מפות, משאבים וטכנולוגיה משפיעים על העולם',{cyber:2,rakefet:1}],['🫀','מה קורה בתוך הגוף שלנו כשאנחנו ישנים',{bio:2}],['🚀','איך רקטה מצליחה להגיע לחלל',{physics:2,cs:1}],['🎥','מאחורי הקלעים של סרט שאהבתם',{film:2,theater:1}]]},
+    {q:'מה הכי מספק אתכם?',o:[['🏆','לפתור בעיה קשה שאף אחד לא הצליח',{physics:2,cs:1}],['👏','מחיאות כפיים בסוף הופעה',{theater:2,music:1}],['💛','לראות שעזרתי למישהו ושיניתי לו את היום',{rakefet:2,bio:1}],['🖼️','להסתכל על משהו שיצרתי ולהגיד "זה אני"',{visual:2,music:1}]]},
+    {q:'לאיזה חדר בבית הספר הייתם נכנסים ראשונים?',o:[['🔬','למעבדה',{bio:2,physics:1}],['🎭','לאולם עם הבמה',{theater:2,music:1}],['🎞️','לחדר העריכה',{film:2,cs:1}],['🗺️','לחדר מלא מסכים, מפות ונתונים',{cyber:2,cs:1}]]},
+    {q:'מה הכי מתאר אתכם?',o:[['🎶','שומעים מנגינה פעם אחת והיא נתקעת בראש',{music:2}],['🧠','אוהבים חוקים, היגיון וסדר',{cs:2,physics:2}],['🫶','שמים לב איך אחרים מרגישים',{rakefet:2,theater:1}],['👀','קולטים פרטים קטנים שאחרים מפספסים',{visual:1,bio:1,film:1}]]},
+    {q:'קיבלתם תקציב לפרויקט חלומי. מה תעשו?',o:[['📱','מפתחים אפליקציה',{cs:2,cyber:1}],['🎬','מפיקים סרט קצר',{film:2}],['🌱','מקימים יוזמה שתשנה משהו בשכונה',{rakefet:2,cyber:1}],['🎸','מקליטים שיר או מעלים מופע',{music:2,theater:1}]]},
+    {q:'בעוד עשר שנים, איפה הייתם רוצים להיות?',o:[['🩺','ברפואה, במחקר או בטבע',{bio:2}],['🛰️','בהייטק, בהנדסה או במודיעין',{cs:1,physics:2,cyber:1}],['🎨','בעולם היצירה: אמנות, קולנוע, במה או מוזיקה',{visual:1,film:1,theater:1,music:1}],['📣','בחינוך, בציבור או בהובלת אנשים',{rakefet:2,theater:1}]]}
+  ];
+  const QZ_MAX=(()=>{const m={};Object.keys(QZ_M).forEach(k=>m[k]=0);QZ_Q.forEach(q=>Object.keys(QZ_M).forEach(k=>{m[k]+=Math.max(0,...q.o.map(o=>o[2][k]||0))}));return m})();
+  function renderQuiz(){
+    let step=0; const ans=[];
+    const card=document.getElementById('qzCard'); if(!card) return;
+    const draw=()=>{
+      if(step>=QZ_Q.length) return result();
+      const q=QZ_Q[step];
+      card.innerHTML=`<div class="qz-top"><button class="qz-back" type="button" ${step?'':'disabled'}>→ חזרה</button><div class="qz-bar"><i></i></div><span>${step+1} מתוך ${QZ_Q.length}</span></div>
+        <div class="qz-anim"><h2 class="qz-q">${q.q}</h2><div class="qz-opts">${q.o.map((o,i)=>`<button type="button" class="qz-opt${ans[step]===i?' sel':''}" data-i="${i}"><span class="e" aria-hidden="true">${o[0]}</span><span>${o[1]}</span></button>`).join('')}</div></div>
+        ${step?'':'<p class="qz-note">אין תשובות נכונות או לא נכונות. בחרו מה שהכי מרגיש כמוכם.</p>'}`;
+      requestAnimationFrame(()=>{card.querySelector('.qz-bar i').style.width=(step/QZ_Q.length*100)+'%'});
+      card.querySelector('.qz-back').onclick=()=>{step--;draw()};
+      card.querySelectorAll('.qz-opt').forEach(b=>b.onclick=()=>{
+        ans[step]=+b.dataset.i; b.classList.add('sel');
+        setTimeout(()=>{step++;draw();card.scrollIntoView({behavior:'smooth',block:'nearest'})},260);
+      });
+    };
+    const result=()=>{
+      const sc={}; Object.keys(QZ_M).forEach(k=>sc[k]=0);
+      ans.forEach((a,i)=>{const w=QZ_Q[i].o[a][2]; for(const k in w) sc[k]+=w[k];});
+      const pct=k=>Math.round(sc[k]/QZ_MAX[k]*100);
+      const rank=Object.keys(QZ_M).sort((a,b)=>pct(b)-pct(a)||sc[b]-sc[a]);
+      const top=rank[0], m=QZ_M[top];
+      const bestIn=b=>rank.find(k=>QZ_M[k].b===b);
+      const A=QZ_M[bestIn('א')], B=QZ_M[bestIn('ב')];
+      const url='https://www.darca-art-sc.co.il/join.html#quiz';
+      const wa='https://wa.me/?text='+encodeURIComponent(`עשיתי את השאלון של דרכא טירת כרמל ויצא לי ${m.e} ${m.t}! מה יוצא לכם? ${url}`);
+      try{ if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'join-quiz-result-'+top,title:'תוצאת שאלון: '+m.t,event:true}); }catch(e){}
+      card.innerHTML=`<div class="qz-conf" aria-hidden="true"></div><div class="qz-res qz-anim">
+        <p class="kick">המגמה שהכי מתאימה לכם היא</p>
+        <div class="qz-big" aria-hidden="true">${m.e}</div>
+        <h2>${m.t}</h2>
+        <p class="why">${m.w}</p>
+        <p class="kick" style="margin-bottom:10px">בוחרים מגמה אחת מכל גוש. ההתאמה הכי גבוהה שלכם:</p>
+        <div class="qz-blocks"><a href="${A.h}"><small>גוש א</small><b>${A.e} ${A.t}</b></a><a href="${B.h}"><small>גוש ב</small><b>${B.e} ${B.t}</b></a></div>
+        <div class="qz-list">${rank.slice(0,5).map(k=>`<a class="qz-row" href="${QZ_M[k].h}"><span>${QZ_M[k].e} ${QZ_M[k].t}</span><span class="t"><i data-w="${pct(k)}"></i></span><span class="p">${pct(k)}%</span></a>`).join('')}</div>
+        <div class="qz-act"><a class="btn btn-primary" href="${m.h}">לדף המגמה</a><a class="btn btn-ghost" href="#register">להרשמה</a><a class="btn btn-ghost qz-wa" href="${wa}" target="_blank" rel="noopener">שתפו בוואטסאפ</a><button type="button" class="btn btn-ghost qz-again">שוב מההתחלה</button></div>
+        <p class="qz-note">השאלון נועד לתת כיוון והשראה. הבחירה בפועל נעשית לפי תנאי הקבלה ובהתייעצות עם המחנכת, היועצת והמורים. <a href="./#majors">כל המגמות ואיך בוחרים</a></p>
+      </div>`;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>card.querySelectorAll('.qz-row i').forEach(i=>i.style.width=i.dataset.w+'%')));
+      card.querySelector('.qz-again').onclick=()=>{step=0;ans.length=0;draw();card.scrollIntoView({behavior:'smooth',block:'start'})};
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        const cf=card.querySelector('.qz-conf'), cols=['#9e1243','#ec6a2c','#d81b60','#f6b48a','#ffc98f'];
+        for(let i=0;i<46;i++){const e=document.createElement('i');e.style.cssText=`left:${Math.random()*100}%;background:${cols[i%5]};--x:${(Math.random()*120-60).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg;animation-duration:${(1.8+Math.random()*1.6).toFixed(2)}s;animation-delay:${(Math.random()*.5).toFixed(2)}s`;cf.appendChild(e);}
+      }
+    };
+    draw();
+  }
+  renderQuiz();
+})();
 </script>
 </body>
 </html>
