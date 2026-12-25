@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>הרישום לשנה הבאה | בית ספר דרכא לאמנויות ולמדעים טירת כרמל</title>
-<meta name="description" content="רוצים לשמוע עוד על בית ספר דרכא לאמנויות ולמדעים בטירת כרמל? בית ספר שש-שנתי, ז׳–י״ב, עם 10 מגמות באמנויות ובמדעים. השאירו פרטים ונחזור אליכם.">
+<meta name="description" content="רוצים לשמוע עוד על בית ספר דרכא לאמנויות ולמדעים בטירת כרמל? בית ספר שש-שנתי, ז׳–י״ב, עם 11 מגמות באמנויות, במדעים ובמנהיגות. השאירו פרטים ונחזור אליכם.">
 <link rel="canonical" href="https://www.darca-art-sc.co.il/join.html">
 <link rel="icon" href="favicon.png">
 <meta property="og:type" content="website">
@@ -118,7 +118,8 @@
 
   /* מגמות */
   .mgroups{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  .mgroup{background:#fff;border-radius:var(--radius);border:1px solid var(--line);padding:28px}
+  .mg-lead{grid-column:1/-1;display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap}.mg-lead>div:first-child{flex:1 1 240px}.mg-lead .mlist{flex:0 1 220px;grid-template-columns:1fr}
+.mgroup{background:#fff;border-radius:var(--radius);border:1px solid var(--line);padding:28px}
   .mgroup h3{margin:0 0 4px;color:var(--wine);font-size:1.4rem}
   .mgroup > p{margin:0 0 18px;color:var(--gray)}
   .mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
@@ -326,7 +327,7 @@
 
   <section id="majors">
     <div class="container">
-      <div class="sec-head"><h2>זהות כפולה של מצוינות</h2><p>עשר מגמות באמנויות ובמדעים. לחצו על מגמה כדי לקרוא עליה באתר.</p></div>
+      <div class="sec-head"><h2>זהות כפולה של מצוינות</h2><p>11 מגמות באמנויות, במדעים ובמנהיגות. לחצו על מגמה כדי לקרוא עליה באתר.</p></div>
       <div class="mgroups">
         <div class="mgroup">
           <h3>אמנויות ויצירה</h3><p>במה לקול האישי, לדמיון וליצירה.</p>
@@ -346,6 +347,12 @@
             <a class="mitem" href="./#sci-cs"><span class="ring"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true"><path d="M74,58 L36,100 L74,142"/><path d="M126,58 L164,100 L126,142"/><path d="M114,46 L86,154"/></svg></span>מדעי המחשב</a>
             <a class="mitem" href="./#sci-biology"><span class="ring"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true"><path d="M70,28 C70,68 130,68 130,100 C130,132 70,132 70,172"/><path d="M130,28 C130,68 70,68 70,100 C70,132 130,132 130,172"/><path d="M78,44 H122 M84,74 H116 M84,126 H116 M78,156 H122"/></svg></span>ביולוגיה</a>
             <a class="mitem" href="./#sci-cybergeo"><span class="ring"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="108" r="58"/><path d="M42,108 H158"/><ellipse cx="100" cy="108" rx="24" ry="58"/><path d="M138,30 L170,62 M150,42 L136,56 M158,50 L144,64"/></svg></span>סייבר גאוגרפיה</a>
+          </div>
+        </div>
+        <div class="mgroup mg-lead">
+          <div><h3>מנהיגות</h3><p>לראות את האחר, להוביל ולהשפיע על הקהילה.</p></div>
+          <div class="mlist">
+            <a class="mitem" href="./#lead-rakefet"><span class="ring"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="62"/><path d="M100,38 V58 M100,142 V162 M38,100 H58 M142,100 H162"/><path d="M122,78 L108,108 L78,122 L92,92 Z"/></svg></span>מנהיגות חינוכית "רקפות"</a>
           </div>
         </div>
       </div>
