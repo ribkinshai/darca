@@ -742,7 +742,7 @@
   /* צופן */
   .cz-lbl{font-size:.82rem;color:rgba(255,217,194,.65);text-align:center;margin:4px 0}
   .cz-enc,.cz-dec{text-align:center;font-size:clamp(1.3rem,5vw,1.9rem);font-weight:700;letter-spacing:.06em;min-height:1.5em}
-  .cz-enc{color:#ff9a6b;font-family:monospace,Heebo}.cz-dec{color:#ffe9dc;transition:color .3s}.cz-dec.ok{color:#7ee0c3}.cz-dec small{display:block;font-size:.9rem;color:#ffc98f;letter-spacing:0;margin-top:6px}
+  .cz-enc{color:#ff9a6b;font-family:monospace,Heebo}.cz-dec{color:#ffe9dc;transition:color .3s}.cz-dec.ok{color:#7ee0c3}.cz-dec.no{animation:rbB .35s;color:#ff9a6b}.cz-dec small{display:block;font-size:.9rem;color:#ffc98f;letter-spacing:0;margin-top:6px}
   .cz-ab{overflow-x:auto;margin:12px 0;padding-bottom:4px}
   .cz-row{display:grid;grid-template-columns:repeat(22,minmax(20px,1fr));gap:2px;min-width:480px}
   .cz-row span{text-align:center;font-size:.9rem;padding:3px 0;border-radius:5px}.cz-a span{background:#4a2534;color:#ff9a6b}.cz-b span{background:#1f0e17;color:#ffe9dc}
@@ -2186,12 +2186,12 @@
         }));
         $('.lab-go').onclick=()=>{q=0;score=0;$('.cell-score').textContent='ניקוד: 0';$('.lab-go').textContent='🔍 האתגר התחיל';el.querySelectorAll('.cell .sel').forEach(x=>x.classList.remove('sel'));ask()};
       }},
-    'sci-cybergeo':{html:`<section class="lab" aria-label="מעבדה: פצחו את הצופן"><span class="lab-tag">🧪 נסו בעצמכם</span><h2>פצחו את הצופן</h2><p class="lab-sub">יירטנו הודעה מוצפנת. כל אות בה הוזזה באותו מספר מקומות באלף־בית. הזיזו את המחוון עד שההודעה תהפוך למשפט שיש בו היגיון.</p>
+    'sci-cybergeo':{html:`<section class="lab" aria-label="מעבדה: פצחו את הצופן"><span class="lab-tag">🧪 נסו בעצמכם</span><h2>פצחו את הצופן</h2><p class="lab-sub">יירטנו הודעה מוצפנת. כל אות בה הוזזה באותו מספר מקומות באלף־בית. הזיזו את המחוון עד שנראה לכם שההודעה הפכה למשפט שיש בו היגיון, ולחצו "פיצחתי!". שימו לב: כל ניסיון שגוי נספר.</p>
       <div class="lab-panel"><div class="cz-lbl">ההודעה המוצפנת</div><div class="cz-enc"></div>
       <div class="cz-ab"><div class="cz-row cz-a"></div><div class="cz-row cz-b"></div></div>
       <label class="cz-sl">הזזה <input type="range" class="cz-k" min="0" max="21" value="0"><b class="cz-kv">0</b></label>
       <div class="cz-lbl">הפענוח שלכם</div><div class="cz-dec"></div><div class="lab-msg"></div></div>
-      <div class="lab-ctrl"><span class="cz-lv"></span><button type="button" class="lp-sec cz-hint">רמז</button><button type="button" class="lab-go cz-next" hidden>להודעה הבאה ←</button></div>
+      <div class="lab-ctrl"><button type="button" class="lab-go cz-ok">🔓 פיצחתי!</button><button type="button" class="lab-go cz-next" hidden>להודעה הבאה ←</button><button type="button" class="lp-sec cz-hint">רמז</button></div><div class="lab-stats"><span class="cz-lv"></span><span>ניסיונות: <b class="cz-tr">0</b></span></div>
       <p class="lab-learn">זה צופן קיסר, אחד הצפנים העתיקים בעולם. היום ההצפנה מסובכת הרבה יותר, אבל הרעיון זהה. במגמה משלבים סייבר, מערכות מידע גאוגרפיות ואסטרטגיה, ולומדים איך מידע, מפות וטכנולוגיה מעצבים את העולם.</p></section>`,
       init(el){
         const AB='אבגדהוזחטיכלמנסעפצקרשת',FIN={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'},TOF={'כ':'ך','מ':'ם','נ':'ן','פ':'ף','צ':'ץ'};
@@ -2202,9 +2202,13 @@
         const say=(t,ok)=>{msg.textContent=t;msg.classList.toggle('ok',!!ok);msg.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>msg.classList.remove('show'),2400)};
         const enc=()=>sh(M[lv][0],M[lv][1]);
         function upd(){const v=+k.value;$('.cz-kv').textContent=v;$('.cz-a').innerHTML=[...AB].map(c=>`<span>${c}</span>`).join('');$('.cz-b').innerHTML=[...AB].map(c=>`<span>${AB[(AB.indexOf(c)-v+22)%22]}</span>`).join('');
-          const d=fin(sh(enc(),-v));$('.cz-dec').textContent=d;const ok=norm(d)===norm(M[lv][0]);$('.cz-dec').classList.toggle('ok',ok);
-          if(ok&&!done){done=true;if(lv<M.length-1){say('פוצח! 🔓',1);$('.cz-next').hidden=false}else{say('פיצחתם את כל ההודעות! 🏆',1);$('.cz-dec').innerHTML=d+'<small>📍 32.76° צפון, 34.97° מזרח · טירת כרמל</small>'}}}
-        function load(){done=false;k.value=0;$('.cz-enc').textContent=fin(enc());$('.cz-lv').textContent=`הודעה ${lv+1} מתוך ${M.length}`;$('.cz-next').hidden=true;upd()}
+          if(done)return;$('.cz-dec').textContent=fin(sh(enc(),-v));$('.cz-dec').classList.remove('ok','no')}
+        let tries=0;
+        $('.cz-ok').onclick=()=>{if(done)return;tries++;$('.cz-tr').textContent=tries;const d=fin(sh(enc(),-(+k.value)));
+          if(norm(d)===norm(M[lv][0])){done=true;$('.cz-dec').classList.add('ok');$('.cz-ok').hidden=true;k.disabled=true;
+            if(lv<M.length-1){say('נכון! פיצחתם 🔓',1);$('.cz-next').hidden=false}else{say('פיצחתם את כל ההודעות! 🏆',1);$('.cz-dec').innerHTML=d+`<small>📍 32.76° צפון, 34.97° מזרח · טירת כרמל<br>פיצחתם 3 הודעות ב־${tries} ניסיונות${tries<=3?'. ממש כמו אנשי מודיעין! 🕵️':''}</small>`}}
+          else{$('.cz-dec').classList.remove('no');void $('.cz-dec').offsetWidth;$('.cz-dec').classList.add('no');say('עדיין לא. זה לא משפט הגיוני, נסו הזזה אחרת')}};
+        function load(){done=false;k.value=0;k.disabled=false;$('.cz-ok').hidden=false;$('.cz-enc').textContent=fin(enc());$('.cz-lv').textContent=`הודעה ${lv+1} מתוך ${M.length}`;$('.cz-next').hidden=true;upd()}
         k.oninput=upd;$('.cz-next').onclick=()=>{lv++;load()};
         $('.cz-hint').onclick=()=>say(`רמז: האות הראשונה בהודעה היא "${M[lv][0][0]}"`);
         load();
@@ -2286,18 +2290,19 @@
         show();
       }},
     'art-dance':{html:`<section class="lab" aria-label="מעבדה: צרו כוריאוגרפיה"><span class="lab-tag">🧪 נסו בעצמכם</span><h2>צרו כוריאוגרפיה</h2><p class="lab-sub">בחרו ארבע תנועות לפי הסדר, ולחצו "רקדו". הרקדנית תבצע את הרצף שיצרתם. לחיצה על תנועה ברצף מוחקת אותה.</p>
-      <div class="lab-panel"><div class="dn-wrap"><svg class="dn" viewBox="0 0 200 230" aria-hidden="true"><ellipse cx="100" cy="218" rx="46" ry="6" fill="rgba(255,217,194,.15)" class="dn-sh"/><g class="dn-fig" stroke="#ffd9c2" stroke-width="7" stroke-linecap="round" fill="none"><path class="dn-l"/><circle class="dn-h" r="13" fill="#ffd9c2" stroke="none"/></g></svg><div class="dn-count"></div></div>
+      <div class="lab-panel"><div class="dn-wrap"><svg class="dn" viewBox="0 -24 200 254" aria-hidden="true"><ellipse cx="100" cy="218" rx="46" ry="6" fill="rgba(255,217,194,.15)" class="dn-sh"/><g class="dn-fig" stroke="#ffd9c2" stroke-width="7" stroke-linecap="round" fill="none"><path class="dn-l"/><circle class="dn-h" r="13" fill="#ffd9c2" stroke="none"/></g></svg><div class="dn-count"></div></div>
       <div class="dn-slots"></div><div class="dn-moves"></div></div>
       <div class="lab-ctrl"><button type="button" class="lab-go">💃 רקדו</button><button type="button" class="lp-sec dn-clr">ניקוי</button></div>
       <p class="lab-learn">כוריאוגרפיה היא בדיוק זה: בחירה של תנועות, סדר וקצב, כך שהגוף מספר סיפור. במגמת המחול משלבים טכניקה, יצירה וביטוי אישי, ומעלים מופעים.</p></section>`,
       init(el){
-        const P={st:{y:0,ln:0,sp:1,a:[15,10,15,10],l:[6,0,6,0]},jump:{y:-34,ln:0,sp:1,a:[165,170,165,170],l:[25,-20,25,-20]},up:{y:0,ln:0,sp:1,a:[175,180,100,175],l:[6,0,6,0]},plie:{y:22,ln:0,sp:1,a:[95,100,95,100],l:[45,-10,45,-10]},kick:{y:0,ln:-12,sp:1,a:[120,140,60,80],l:[4,0,95,95]},tilt:{y:4,ln:28,sp:1,a:[170,175,40,20],l:[20,0,4,0]},spin:{y:-6,ln:0,sp:-1,a:[90,90,90,90],l:[6,0,6,0]}};
+        const P={st:{y:0,ln:0,sp:1,a:[18,8,18,8],l:[9,3,9,3]},jump:{y:-38,ln:0,sp:1,a:[160,170,160,170],l:[38,-35,38,-35]},up:{y:0,ln:0,sp:1,a:[170,178,95,170],l:[20,14,20,14]},plie:{y:24,ln:0,sp:1,a:[92,100,92,100],l:[62,-8,62,-8]},kick:{y:0,ln:-12,sp:1,a:[125,140,60,80],l:[6,2,100,100]},tilt:{y:4,ln:26,sp:1,a:[165,175,40,20],l:[28,16,6,2]},spin:{y:-6,ln:0,sp:-1,a:[90,90,90,90],l:[16,8,16,8]}};
         const MV=[['jump','🦘 קפיצה'],['up','🙌 ידיים למעלה'],['plie','🧎 פלייה'],['kick','🦵 בעיטה'],['tilt','🌙 הטיה'],['spin','🌀 סיבוב']];
         const $=q=>el.querySelector(q),seqv=[];let cur=JSON.parse(JSON.stringify(P.st)),busy=false;
         const rad=d=>d*Math.PI/180;
         function render(p){const hip=[100,150+p.y],tl=58,lr=rad(p.ln),neck=[hip[0]+Math.sin(lr)*tl,hip[1]-Math.cos(lr)*tl],sx=p.sp;
           const limb=(o,side,u,lo,L1,L2)=>{const a1=rad(u)*side*sx,a2=rad(lo)*side*sx;const k=[o[0]-Math.sin(a1)*L1,o[1]+Math.cos(a1)*L1];const e=[k[0]-Math.sin(a2)*L2,k[1]+Math.cos(a2)*L2];return `M${o[0].toFixed(1)} ${o[1].toFixed(1)}L${k[0].toFixed(1)} ${k[1].toFixed(1)}L${e[0].toFixed(1)} ${e[1].toFixed(1)}`};
-          const d=`M${hip[0]} ${hip[1]}L${neck[0].toFixed(1)} ${neck[1].toFixed(1)}`+limb(neck,1,p.a[0],p.a[1],30,28)+limb(neck,-1,p.a[2],p.a[3],30,28)+limb(hip,1,p.l[0],p.l[1],34,32)+limb(hip,-1,p.l[2],p.l[3],34,32);
+          const off=(o,dx)=>[o[0]+Math.cos(lr)*dx*sx,o[1]+Math.sin(lr)*dx*sx];const sh=[off(neck,-16),off(neck,16)],hp=[off(hip,-11),off(hip,11)];
+          const d=`M${hip[0]} ${hip[1]}L${neck[0].toFixed(1)} ${neck[1].toFixed(1)}M${sh[0][0].toFixed(1)} ${sh[0][1].toFixed(1)}L${sh[1][0].toFixed(1)} ${sh[1][1].toFixed(1)}M${hp[0][0].toFixed(1)} ${hp[0][1].toFixed(1)}L${hp[1][0].toFixed(1)} ${hp[1][1].toFixed(1)}`+limb(sh[0],1,p.a[0],p.a[1],28,26)+limb(sh[1],-1,p.a[2],p.a[3],28,26)+limb(hp[0],1,p.l[0],p.l[1],34,32)+limb(hp[1],-1,p.l[2],p.l[3],34,32);
           $('.dn-l').setAttribute('d',d);const h=$('.dn-h');h.setAttribute('cx',(neck[0]+Math.sin(lr)*17).toFixed(1));h.setAttribute('cy',(neck[1]-Math.cos(lr)*17).toFixed(1));$('.dn-sh').setAttribute('rx',(46-Math.max(0,-p.y)*.6).toFixed(1))}
         const mix=(a,b,t)=>({y:a.y+(b.y-a.y)*t,ln:a.ln+(b.ln-a.ln)*t,sp:a.sp+(b.sp-a.sp)*t,a:a.a.map((v,i)=>v+(b.a[i]-v)*t),l:a.l.map((v,i)=>v+(b.l[i]-v)*t)});
         const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
