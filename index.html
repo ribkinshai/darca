@@ -1806,11 +1806,10 @@
           ${p.team?`<h2>הצוות</h2><div class="st-grid st-mini">${p.team.map(([n,r])=>staffCard(n,r)).join('')}</div>`:''}
           ${p.items?`<h2>${p.itemsTitle||'מה תמצאו כאן'}</h2><ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>`:''}
           ${p.todo&&DRAFT?`<div class="todo">${p.todo}</div>`:''}
-          ${LABS[id]?LABS[id].html:''}
-          ${backTo(id)}
+          ${LABS[id]?'':backTo(id)}
         </div>
         ${p.img?`<img class="sp-img" src="${p.img}" alt="${p.title}">`:`<div class="sp-art" aria-hidden="true"><img src="logo.png" alt=""></div>`}
-      </div>`+siblings(id);
+      </div>${LABS[id]?`<div class="container gr-wrap">${LABS[id].html}${backTo(id)}</div>`:''}`+siblings(id);
     if(LABS[id]) LABS[id].init(sub.querySelector('.lab'));
   }
   // צרו קשר: מעבירים את אזור הטופס מהעמוד הראשי לעמוד המשנה, ומחזירים כשחוזרים לבית
@@ -2471,7 +2470,7 @@
     const vis=g.sections.filter(x=>x.vision), rest=g.sections.filter(x=>!x.vision);
     const team=g.team?`<div class="gr-team">${g.team.map(([n,r])=>`<span class="sig"><span class="sig-av">${PHOTOS[n]?`<img src="${PHOTOS[n]}" alt="${n}">`:ini(n)}</span><span class="sig-tx"><b>${n}</b><small>${r}</small></span></span>`).join('')}</div>`:'';
     const gal=g.gallery?galH(g.gallery):'';
-    sub.innerHTML=head(id)+`<div class="container gr-wrap">${LABS[id]?'<button type="button" class="lab-jump">🧪 יש בדף מעבדה קטנה. נסו בעצמכם ↓</button>':''}${mk(vis)}${org}${mk(rest)}${LABS[id]?LABS[id].html:''}${gal}${team}${backTo(id)}</div>`+siblings(id);
+    sub.innerHTML=head(id)+`<div class="container gr-wrap">${LABS[id]?'<button type="button" class="lab-jump">🧪 יש בדף מעבדה קטנה. נסו בעצמכם ↓</button>':''}${mk(vis)}${org}${mk(rest)}${gal}${team}${LABS[id]?LABS[id].html:''}${backTo(id)}</div>`+siblings(id);
     if(LABS[id]){ LABS[id].init(sub.querySelector('.lab')); sub.querySelector('.lab-jump').onclick=()=>sub.querySelector('.lab').scrollIntoView({behavior:'smooth',block:'start'}); }
     sub.querySelectorAll('.gr-gal img,.gr-card-img').forEach(i=>i.onclick=()=>{const d=document.createElement('div');d.className='lb';d.innerHTML=`<img src="${i.src}" alt="">`;d.onclick=()=>d.remove();document.body.appendChild(d)});
   }
