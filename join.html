@@ -5,14 +5,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>הרישום לשנה הבאה | בית ספר דרכא לאמנויות ולמדעים טירת כרמל</title>
-<meta name="description" content="רוצים לשמוע עוד על בית ספר דרכא לאמנויות ולמדעים בטירת כרמל? בית ספר שש-שנתי, ז׳–י״ב, עם 11 מגמות באמנויות, במדעים ובמנהיגות. השאירו פרטים ונחזור אליכם.">
+<meta name="description" content="רוצים לשמוע עוד על בית ספר דרכא לאמנויות ולמדעים בטירת כרמל? בית ספר שש-שנתי, ז׳–י״ב, עם 11 מגמות באמנויות, במדעים ובמנהיגות. הרשמה לכיתת אמנויות ולכיתה מדעית.">
 <link rel="canonical" href="https://www.darca-art-sc.co.il/join.html">
 <link rel="icon" href="favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="דרכא לאמנויות ולמדעים טירת כרמל">
 <meta property="og:title" content="הרישום לשנה הבאה – בית ספר דרכא לאמנויות ולמדעים, טירת כרמל">
-<meta property="og:description" content="בית ספר שש-שנתי שבו אמנות ומדע נפגשים. השאירו פרטים ונחזור אליכם.">
+<meta property="og:description" content="בית ספר שש-שנתי שבו אמנות ומדע נפגשים. הרשמה לכיתת אמנויות ולכיתה מדעית.">
 <meta property="og:url" content="https://www.darca-art-sc.co.il/join.html">
 <meta property="og:image" content="https://www.darca-art-sc.co.il/og-image.jpg">
 <meta name="theme-color" content="#9e1243">
@@ -153,6 +153,37 @@
   .done-box{display:none;text-align:center;padding:20px 0}
   .done-box .big{font-size:3rem;line-height:1}
   .done-box h3{margin:10px 0 6px}
+  .regf{max-width:760px;margin:0 auto}
+  .stp{display:flex;align-items:center;gap:10px;margin:22px 0 12px!important;font-size:1.2rem!important}
+  .stp:first-of-type{margin-top:4px!important}
+  .stp span{width:30px;height:30px;border-radius:50%;background:var(--sunset);color:#fff;display:grid;place-items:center;font-size:.95rem;flex:none}
+  .trks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .trk,.fld{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;border:2px solid var(--line);border-radius:16px;padding:18px 14px;cursor:pointer;background:#fff;transition:border-color .2s,box-shadow .2s,transform .2s;margin:0;font-weight:400}
+  .trk:hover,.fld:hover{border-color:var(--coral);transform:translateY(-2px)}
+  .trk input,.fld input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+  .trk .ti{font-size:2rem;line-height:1.2}
+  .trk b{font-size:1.15rem;color:var(--wine)}
+  .trk small{color:var(--gray);font-size:.9rem;line-height:1.45}
+  .trk:has(input:checked),.fld:has(input:checked){border-color:var(--wine);background:var(--blush);box-shadow:0 0 0 3px var(--pink-light)}
+  .trk:has(input:checked)::after,.fld:has(input:checked)::after{content:"✓";position:absolute;top:8px;left:10px;width:24px;height:24px;border-radius:50%;background:var(--wine);color:#fff;font-size:.8rem;display:grid;place-items:center;font-weight:800}
+  .trk:has(input:focus-visible),.fld:has(input:focus-visible){outline:3px solid var(--pink);outline-offset:2px}
+  .note{margin:-4px 0 12px;color:var(--gray);font-size:.92rem}
+  .flds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .fld b{font-size:1.1rem;color:var(--wine)}
+  .fld .when{color:var(--ink);font-size:.9rem;line-height:1.45}
+  .hr{display:inline-block;margin-top:4px;padding:2px 12px;border-radius:999px;background:var(--peach);color:var(--orange-dark);font-weight:700;font-size:.9rem;direction:ltr}
+  .tl{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:t}
+  .tl li{position:relative;padding:14px 58px 14px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;display:flex;flex-direction:column;gap:2px}
+  .tl li::before{counter-increment:t;content:counter(t);position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-weight:700}
+  .tl li:not(:last-child)::after{content:"";position:absolute;right:28px;top:46px;bottom:-14px;width:2px;background:var(--line)}
+  .tl b{color:var(--wine)}
+  .tl .hr{align-self:flex-start}
+  .pane{animation:pIn .35s ease}
+  @keyframes pIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .sumr{background:var(--blush);border-radius:12px;padding:12px 14px;margin:4px 0 14px;color:var(--wine);font-weight:500;line-height:1.5}
+  .sumr:empty{display:none}
+  @media (max-width:560px){.trks{grid-template-columns:1fr}.flds{grid-template-columns:1fr}.fld{flex-direction:row;flex-wrap:wrap;justify-content:space-between;text-align:right;padding:14px 16px}.fld .when br{display:none}.fld .when{flex-basis:100%;order:3}.fld:has(input:checked)::after{top:50%;transform:translateY(-50%)}.fld .hr{margin:0 0 0 30px}}
+  @media (prefers-reduced-motion:reduce){.pane{animation:none}}
   form.sent .fields{display:none} form.sent .done-box{display:block}
 
   /* Footer – כמו באתר */
@@ -269,7 +300,7 @@
         <p class="slogan-q">וּבְמָקוֹם שֶׁאֵין אֲנָשִׁים, הִשְׁתַּדֵּל לִהְיוֹת אִישׁ</p>
         <p class="tagline"><span>רואים את האדם</span><i>•</i><span>מעצבים דרך</span><i>•</i><span>יוצרים משמעות</span></p>
         <div class="btns">
-          <a class="btn btn-primary" href="#register">השאירו פרטים</a>
+          <a class="btn btn-primary" href="#register">להרשמה</a>
           <a class="btn btn-ghost" href="#majors">הכירו את המגמות</a>
         </div>
       </div>
@@ -368,35 +399,56 @@
   </section>
 
   <section class="alt" id="register">
-    <div class="container join">
-      <div class="join-side">
-        <div class="sec-head"><h2>רוצים לשמוע עוד?</h2><p>השאירו פרטים, ונחזור אליכם עם כל המידע על הרישום לשנה הבאה.</p></div>
-        <ul class="checks">
-          <li>מידע על תהליך הרישום והמועדים</li>
-          <li>היכרות עם המגמות והמסלולים</li>
-          <li>מענה לכל שאלה שלכם</li>
-        </ul>
-      </div>
-      <form id="leadForm" novalidate>
+    <div class="container">
+      <div class="sec-head"><h2>הרשמה למצטרפים חדשים</h2><p>בחרו את הכיתה שאליה נרשמים, ונציג לכם את המועדים הרלוונטיים.</p></div>
+      <form id="leadForm" class="regf" novalidate>
         <div class="fields">
-          <h3>השאירו פרטים</h3>
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label for="parent">שם מלא של ההורה</label>
-          <input id="parent" name="parent" autocomplete="name" required>
-          <label for="child">שם הילד/ה</label>
-          <input id="child" name="child" required>
-          <div class="row2">
-            <div><label for="school">בית הספר הנוכחי</label><input id="school" name="school" required></div>
-            <div><label for="phone">טלפון</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required></div>
+
+          <h3 class="stp"><span>1</span>לאיזו כיתה נרשמים?</h3>
+          <div class="trks" role="radiogroup" aria-label="בחירת כיתה">
+            <label class="trk art"><input type="radio" name="track" value="art"><span class="ti" aria-hidden="true">🎨</span><b>כיתת אמנויות</b><small>מבחן קבלה בתחום אחד לבחירה: אמנות, מוזיקה או מחול</small></label>
+            <label class="trk sci"><input type="radio" name="track" value="sci"><span class="ti" aria-hidden="true">🔬</span><b>כיתה מדעית</b><small>קורס הכנה בן שלושה ימים, ואחריו מבחן והצגת תוצר</small></label>
           </div>
-          <button class="btn btn-primary send" type="submit">שליחה</button>
-          <p class="fine">הפרטים ישמשו רק כדי לחזור אליכם בנושא הרישום.</p>
+
+          <div class="pane" id="paneArt" hidden>
+            <h3 class="stp"><span>2</span>באיזה תחום תיבחנו?</h3>
+            <p class="note">כל תלמיד/ה נבחנים בתחום אחד בלבד, לפי הבחירה.</p>
+            <div class="flds" role="radiogroup" aria-label="בחירת תחום המבחן">
+              <label class="fld"><input type="radio" name="field" value="אמנות" data-when="יום רביעי, 3.2.2027, בשעה 14:00"><b>אמנות</b><span class="when">יום רביעי<br> <span dir="ltr">3.2.2027</span></span><span class="hr">14:00</span></label>
+              <label class="fld"><input type="radio" name="field" value="מוזיקה" data-when="ימים שני–שלישי, ⁦8–9.2.2027⁩, בשעה 15:00"><b>מוזיקה</b><span class="when">ימים שני–שלישי<br> <span dir="ltr">8–9.2.2027</span></span><span class="hr">15:00</span></label>
+              <label class="fld"><input type="radio" name="field" value="מחול" data-when="יום שלישי, 9.2.2027, בשעה 16:00"><b>מחול</b><span class="when">יום שלישי<br> <span dir="ltr">9.2.2027</span></span><span class="hr">16:00</span></label>
+            </div>
+          </div>
+
+          <div class="pane" id="paneSci" hidden>
+            <h3 class="stp"><span>2</span>מה מחכה לכם</h3>
+            <ol class="tl">
+              <li><b>קורס הכנה · שלושה ימים</b><span>ימים ראשון–שלישי, <span dir="ltr">14–16.2.2027</span></span><span class="hr">13:30–15:45</span></li>
+              <li><b>מבחן והצגת תוצר</b><span>יום רביעי, <span dir="ltr">17.2.2027</span></span></li>
+            </ol>
+          </div>
+
+          <div class="pane" id="paneDet" hidden>
+            <h3 class="stp"><span>3</span>פרטים ליצירת קשר</h3>
+            <label for="parent">שם מלא של ההורה</label>
+            <input id="parent" name="parent" autocomplete="name" required>
+            <label for="child">שם התלמיד/ה</label>
+            <input id="child" name="child" required>
+            <div class="row2">
+              <div><label for="school">בית הספר הנוכחי</label><input id="school" name="school" required></div>
+              <div><label for="phone">טלפון</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required></div>
+            </div>
+            <div class="sumr" id="regSum"></div>
+            <button class="btn btn-primary send" type="submit">שליחת הרשמה</button>
+            <p class="fine">הפרטים ישמשו רק לתהליך הרישום.</p>
+          </div>
           <div class="thanks" id="formMsg" role="status"></div>
         </div>
         <div class="done-box" role="status" aria-live="polite">
           <div class="big">🌱</div>
-          <h3>תודה! הפרטים התקבלו</h3>
-          <p>נחזור אליכם בהקדם עם כל המידע על הרישום.</p>
+          <h3>תודה! ההרשמה התקבלה</h3>
+          <p id="doneWhen">נחזור אליכם בהקדם עם כל הפרטים.</p>
           <a class="btn btn-ghost" href="./">בינתיים, לאתר בית הספר</a>
         </div>
       </form>
@@ -419,7 +471,7 @@
   </div>
 </footer>
 
-<a class="btn btn-primary float-cta" id="floatCta" href="#register">השאירו פרטים לרישום</a>
+<a class="btn btn-primary float-cta" id="floatCta" href="#register">להרשמה</a>
 
 <script>
   // ===== לאן נשלחים הרישומים – להחליף לכתובת המייל שתקבל את הפניות =====
@@ -429,24 +481,52 @@
   const SRC=new URLSearchParams(location.search).get('src')||'אתר';
 
   const f=document.getElementById('leadForm'), msg=document.getElementById('formMsg');
+  const pA=document.getElementById('paneArt'), pS=document.getElementById('paneSci'), pD=document.getElementById('paneDet'), sum=document.getElementById('regSum');
+  const SCI_WHEN='קורס הכנה: ימים ראשון–שלישי, ⁦14–16.2.2027⁩, בשעות ⁦13:30–15:45⁩. מבחן והצגת תוצר: יום רביעי, 17.2.2027';
+  const sel=n=>{const x=f.querySelector('input[name='+n+']:checked');return x||null;};
+  function regInfo(){
+    const t=sel('track'); if(!t) return null;
+    if(t.value==='sci') return {track:'כיתה מדעית',field:'',when:SCI_WHEN};
+    const fl=sel('field'); return {track:'כיתת אמנויות',field:fl?fl.value:'',when:fl?fl.dataset.when:''};
+  }
+  function upd(){
+    const t=sel('track');
+    pA.hidden=!(t&&t.value==='art'); pS.hidden=!(t&&t.value==='sci');
+    const ready=t&&(t.value==='sci'||sel('field'));
+    pD.hidden=!ready;
+    const i=regInfo();
+    sum.textContent=ready&&i?('נרשמים ל'+i.track+(i.field?' · מבחן ב'+i.field+': '+i.when:'')):'';
+    msg.style.display='none';
+  }
+  f.addEventListener('change',e=>{
+    if(e.target.name==='track'){ f.querySelectorAll('input[name=field]').forEach(x=>x.checked=false); upd(); (sel('track').value==='art'?pA:pS).scrollIntoView({behavior:'smooth',block:'nearest'}); }
+    else if(e.target.name==='field'){ upd(); pD.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+  });
   const phoneOk=p=>/^0\d{8,9}$/.test(p.replace(/[\s\-()]/g,'').replace(/^\+?972/,'0'));
+  const err=t=>{msg.textContent=t; msg.classList.add('err'); msg.style.display='block';};
   f.addEventListener('submit',async e=>{
     e.preventDefault();
     const v=n=>f.elements[n].value.trim(), btn=f.querySelector('button[type=submit]');
     if(v('_honey')) return;
     msg.style.display='none'; msg.classList.remove('err');
+    const i=regInfo();
+    if(!i) return err('נא לבחור לאיזו כיתה נרשמים.');
+    if(i.track==='כיתת אמנויות'&&!i.field) return err('נא לבחור את תחום המבחן.');
     const miss=['parent','child','school','phone'].find(n=>!v(n));
-    if(miss){ f.elements[miss].focus(); msg.textContent='נא למלא את כל השדות.'; msg.classList.add('err'); msg.style.display='block'; return; }
-    if(!phoneOk(v('phone'))){ f.elements.phone.focus(); msg.textContent='נראה שמספר הטלפון לא תקין.'; msg.classList.add('err'); msg.style.display='block'; return; }
+    if(miss){ f.elements[miss].focus(); return err('נא למלא את כל השדות.'); }
+    if(!phoneOk(v('phone'))){ f.elements.phone.focus(); return err('נראה שמספר הטלפון לא תקין.'); }
     btn.disabled=true; const lbl=btn.textContent; btn.textContent='שולח…';
     try{
       const r=await fetch('https://formsubmit.co/ajax/'+LEADS_TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({'שם ההורה':v('parent'),'שם הילד/ה':v('child'),'בית ספר נוכחי':v('school'),'טלפון':v('phone'),'מקור':SRC,
-          _subject:'נרשם/ת חדש/ה – '+v('child')+' ('+v('school')+')',_template:'table',_captcha:'false'})});
+        body:JSON.stringify({'כיתה':i.track,'תחום מבחן':i.field||'—','מועדים':i.when,'שם ההורה':v('parent'),'שם התלמיד/ה':v('child'),'בית ספר נוכחי':v('school'),'טלפון':v('phone'),'מקור':SRC,
+          _subject:'הרשמה – '+i.track+(i.field?' ('+i.field+')':'')+' – '+v('child'),_template:'table',_captcha:'false'})});
       const d=await r.json().catch(()=>({}));
-      if(r.ok && String(d.success)==='true'){ f.classList.add('sent'); f.scrollIntoView({behavior:'smooth',block:'center'}); }
+      if(r.ok && String(d.success)==='true'){
+        document.getElementById('doneWhen').textContent=(i.field?'מבחן ב'+i.field+': '+i.when:i.when)+'. נשמח לראותכם!';
+        f.classList.add('sent'); f.scrollIntoView({behavior:'smooth',block:'center'});
+      }
       else throw new Error(d.message||r.status);
-    }catch(err){
+    }catch(x){
       msg.classList.add('err');
       msg.innerHTML='לא הצלחנו לשלוח כרגע. אפשר להתקשר ל-<a href="tel:+97246928060">04-6928060</a> או לכתוב ל-<a href="mailto:'+LEADS_TO+'">'+LEADS_TO+'</a>.';
       msg.style.display='block';
