@@ -187,6 +187,33 @@
   .sumr:empty{display:none}
   @media (max-width:560px){.trks{grid-template-columns:1fr}.flds{grid-template-columns:1fr}.fld{flex-direction:row;flex-wrap:wrap;justify-content:space-between;text-align:right;padding:14px 16px}.fld .when br{display:none}.fld .when{flex-basis:100%;order:3}.fld:has(input:checked)::after{top:50%;transform:translateY(-50%)}.fld .hr{margin:0 0 0 30px}}
   @media (prefers-reduced-motion:reduce){.pane{animation:none}}
+  .reg-band{position:relative;overflow:hidden;background:linear-gradient(140deg,var(--wine) 0%,#c2185b 48%,var(--pink) 100%);padding-block:72px 80px}
+  .reg-band::before,.reg-band::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+  .reg-band::before{width:520px;height:520px;top:-260px;right:-160px}
+  .reg-band::after{width:380px;height:380px;bottom:-200px;left:-120px}
+  .reg-band .container{position:relative;z-index:1}
+  .reg-head{text-align:center}
+  .reg-head h2{color:#fff!important;font-size:clamp(2.1rem,4.4vw,3.1rem)!important}
+  .reg-head p{color:#ffe7ee!important;margin-inline:auto!important;font-size:1.08rem}
+  .reg-head::after{background:#fff!important;margin-inline:auto}
+  .reg-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;padding:6px 16px;border-radius:99px;font-weight:700;font-size:.92rem;margin-bottom:14px}
+  .reg-badge::before{content:"";width:9px;height:9px;border-radius:50%;background:#ffe08a;animation:regPulse 1.8s infinite}
+  @keyframes regPulse{0%{box-shadow:0 0 0 0 rgba(255,224,138,.75)}70%{box-shadow:0 0 0 10px rgba(255,224,138,0)}100%{box-shadow:0 0 0 0 rgba(255,224,138,0)}}
+  .reg-band form.regf{box-shadow:0 30px 70px rgba(60,0,20,.35);border:0;border-radius:24px;padding:34px}
+  .reg-band form.regf::before{height:7px}
+  .trk{padding:26px 16px 22px;border-width:2px;box-shadow:0 8px 22px rgba(122,13,51,.08)}
+  .trk.art{background:linear-gradient(160deg,#fff 0%,#fff1e6 100%);border-color:#f5c9a8}
+  .trk.sci{background:linear-gradient(160deg,#fff 0%,#e9f3ff 100%);border-color:#b9d3f2}
+  .trk .ti{font-size:2.8rem;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.08);margin-bottom:6px}
+  .trk b{font-size:1.4rem}
+  .trk small{font-size:.95rem}
+  .trk::before{content:"בחירה ←";position:absolute;bottom:-1px;left:50%;transform:translate(-50%,50%);background:var(--wine);color:#fff;font-size:.8rem;font-weight:700;padding:3px 14px;border-radius:99px;opacity:0;transition:opacity .2s}
+  .trk:hover::before{opacity:1}
+  .trk:hover{box-shadow:0 14px 30px rgba(122,13,51,.16)}
+  .trk:has(input:checked){background:linear-gradient(160deg,#fff 0%,var(--blush) 100%)}
+  .trks{gap:18px;margin-bottom:8px}
+  @media (max-width:560px){.reg-band{padding-block:52px 56px}.reg-band form.regf{padding:24px 18px}.trk .ti{width:62px;height:62px;font-size:2.2rem}}
+  @media (prefers-reduced-motion:reduce){.reg-badge::before{animation:none}}
   .pv-ok{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:.9rem;line-height:1.5;margin:0 0 14px;cursor:pointer}
   .pv-ok input{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:var(--wine)}
   form.sent .fields{display:none} form.sent .done-box{display:block}
@@ -403,9 +430,9 @@
     </div>
   </section>
 
-  <section class="alt" id="register">
+  <section class="reg-band" id="register">
     <div class="container">
-      <div class="sec-head"><h2>הרשמה למצטרפים חדשים</h2><p>בחרו את הכיתה שאליה נרשמים, ונציג לכם את המועדים הרלוונטיים.</p></div>
+      <div class="sec-head center reg-head"><span class="reg-badge">ההרשמה פתוחה · מבחנים בפברואר 2027</span><h2>הרשמה למצטרפים חדשים</h2><p>בחרו את הכיתה שאליה נרשמים, ונציג לכם את המועדים הרלוונטיים.</p></div>
       <form id="leadForm" class="regf" novalidate>
         <div class="fields">
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
