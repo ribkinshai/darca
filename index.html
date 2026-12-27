@@ -1326,7 +1326,7 @@
       <li><a href="#arts-sciences">אמנויות ומדעים</a></li>
       <li class="has-sub"><a href="#parents-info">להורים</a>
         <ul class="sub">
-          <li><a href="join.html#register">הרשמה לשנה הבאה</a></li>
+          <li><a href="join.html">הרשמה לשנה הבאה</a></li>
           <li><a href="#takanon">תקנון בית הספר</a></li>
           <li><a href="#procedures">עיקרי הנהלים</a></li>
           <li><a href="#exams">לוח מבחנים ואירועים</a></li>
@@ -1366,7 +1366,7 @@
         <h1>בית ספר דרכא<br>לאמנויות ולמדעים<small>טירת כרמל</small></h1>
         <p class="slogan-q">וּבְמָקוֹם שֶׁאֵין אֲנָשִׁים, הִשְׁתַּדֵּל לִהְיוֹת אִישׁ</p>
         <div class="btns">
-          <a class="btn btn-primary" href="join.html#register">הרשמה לשנה הבאה</a>
+          <a class="btn btn-primary" href="join.html">הרשמה לשנה הבאה</a>
           <a class="btn btn-ghost" href="#about">הכירו אותנו</a>
         </div>
       </div>
@@ -1399,17 +1399,17 @@
         <p>בוחרים כיתה, ונרשמים למבחן או לקורס ההכנה בפברואר 2027.</p>
       </div>
       <div class="rg-tracks">
-        <a class="rg-t" href="join.html#register"><span class="rg-ic" aria-hidden="true">🎨</span><b>כיתת אמנויות</b>
+        <a class="rg-t" href="join.html"><span class="rg-ic" aria-hidden="true">🎨</span><b>כיתת אמנויות</b>
           <span class="rg-l">מבחן קבלה בתחום אחד לבחירה:</span>
           <span class="rg-d">אמנות · יום רביעי <span dir="ltr">3.2</span></span>
           <span class="rg-d">מוזיקה · ימים שני–שלישי <span dir="ltr">8–9.2</span></span>
           <span class="rg-d">מחול · יום שלישי <span dir="ltr">9.2</span></span></a>
-        <a class="rg-t" href="join.html#register"><span class="rg-ic" aria-hidden="true">🔬</span><b>כיתה מדעית</b>
+        <a class="rg-t" href="join.html"><span class="rg-ic" aria-hidden="true">🔬</span><b>כיתה מדעית</b>
           <span class="rg-l">קורס הכנה, ואחריו מבחן:</span>
           <span class="rg-d">קורס הכנה · ימים ראשון–שלישי <span dir="ltr">14–16.2</span></span>
           <span class="rg-d">מבחן והצגת תוצר · יום רביעי <span dir="ltr">17.2</span></span></a>
       </div>
-      <a class="btn rg-go" href="join.html#register">להרשמה ←</a>
+      <a class="btn rg-go" href="join.html">להרשמה ←</a>
     </div></div>
   </section>
 
@@ -1547,7 +1547,7 @@
 <aside class="ql-drawer" id="qlDrawer" role="dialog" aria-label="קישורים מהירים" aria-hidden="true">
   <div class="ql-head"><h2>קישורים מהירים</h2><button class="ql-close" type="button" aria-label="סגירה">×</button></div>
   <ul class="ql-list">
-    <li><a href="join.html#register"><span class="ql-ic">✨</span><span><b>הרשמה לשנה הבאה</b><small>כיתת אמנויות וכיתה מדעית · מבחנים בפברואר</small></span></a></li>
+    <li><a href="join.html"><span class="ql-ic">✨</span><span><b>הרשמה לשנה הבאה</b><small>כיתת אמנויות וכיתה מדעית · מבחנים בפברואר</small></span></a></li>
     <li><a href="#exams" class="ql-int"><span class="ql-ic">🗓️</span><span><b>לוח מבחנים ואירועים</b><small>מבחנים, טיולים, טקסים ואירועים</small></span></a></li>
     <li><a href="https://web.mashov.info/" target="_blank" rel="noopener"><span class="ql-ic">📒</span><span><b>משו"ב</b><small>ציונים, נוכחות ומערכת שעות</small></span></a></li>
     <li><a href="https://classroom.google.com/" target="_blank" rel="noopener"><span class="ql-ic">🎓</span><span><b>Google Classroom</b><small>כיתות ומשימות</small></span></a></li>
@@ -2818,7 +2818,7 @@
     const RULES=[
       [q=>has(q,'שלום','היי','הי ','בוקר טוב','ערב טוב','אהלן'),()=>'שלום! 👋 אפשר לשאול אותי על שעות הלימודים, הצוות, המגמות, הרשמה, טפסים ודרכי קשר.'],
       [q=>has(q,'תודה'),()=>'בשמחה! 😊 אם יש עוד שאלה, אני כאן.'],
-      [q=>has(q,'הרשמ','להירשם','רישום','נרשמ','נרשם','מצטרפ','ערב חשיפה','ערב פתוח','להצטרף','קבלה לבית'),()=>'ההרשמה לשנה הבאה פתוחה! נרשמים ל<b>כיתת אמנויות</b> (מבחן קבלה באמנות, במוזיקה או במחול, 3–9 בפברואר 2027) או ל<b>כיתה מדעית</b> (קורס הכנה 14–16 בפברואר ומבחן ב־17 בפברואר 2027). כל הפרטים והטופס ב<a href="join.html#register">עמוד ההרשמה</a>. לשאלות אפשר להתקשר למזכירות: <a href="tel:+97246928060" dir="ltr">'+TEL+'</a>.'],
+      [q=>has(q,'הרשמ','להירשם','רישום','נרשמ','נרשם','מצטרפ','ערב חשיפה','ערב פתוח','להצטרף','קבלה לבית'),()=>'ההרשמה לשנה הבאה פתוחה! נרשמים ל<b>כיתת אמנויות</b> (מבחן קבלה באמנות, במוזיקה או במחול, 3–9 בפברואר 2027) או ל<b>כיתה מדעית</b> (קורס הכנה 14–16 בפברואר ומבחן ב־17 בפברואר 2027). כל הפרטים והטופס ב<a href="join.html">עמוד ההרשמה</a>. לשאלות אפשר להתקשר למזכירות: <a href="tel:+97246928060" dir="ltr">'+TEL+'</a>.'],
       [q=>has(q,'תקנון','נייד','פלאפון','סלולרי','תלבושת','לבוש','איחור','היעדרות','חיסור','משמעת','עונש'),()=>'כללי ההתנהגות של בית הספר, כולל שימוש בטלפון, תלבושת, איחורים והיעדרויות, מופיעים ב'+link('takanon','תקנון בית הספר')+'.'],
       [q=>has(q,'טלפון','להתקשר','מספר של','מייל','דואל','דוא ל','כתובת','איפה בית הספר','איך מגיעים','הגעה','וויז','ווייז','מזכירות','ליצור קשר','צור קשר','יצירת קשר'),()=>CONTACT],
       [q=>has(q,'צלצול','הפסק','מתי מתחיל','מתי נגמר','מתי מסתיים','שעות הלימוד','עד מתי','שיעור ','לוח זמנים','עכשיו'),bells],
