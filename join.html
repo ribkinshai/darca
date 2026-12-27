@@ -187,6 +187,8 @@
   .sumr:empty{display:none}
   @media (max-width:560px){.trks{grid-template-columns:1fr}.flds{grid-template-columns:1fr}.fld{flex-direction:row;flex-wrap:wrap;justify-content:space-between;text-align:right;padding:14px 16px}.fld .when br{display:none}.fld .when{flex-basis:100%;order:3}.fld:has(input:checked)::after{top:50%;transform:translateY(-50%)}.fld .hr{margin:0 0 0 30px}}
   @media (prefers-reduced-motion:reduce){.pane{animation:none}}
+  .pv-ok{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:.9rem;line-height:1.5;margin:0 0 14px;cursor:pointer}
+  .pv-ok input{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:var(--wine)}
   form.sent .fields{display:none} form.sent .done-box{display:block}
 
   /* Footer – כמו באתר */
@@ -443,8 +445,9 @@
               <div><label for="phone">טלפון</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required></div>
             </div>
             <div class="sumr" id="regSum"></div>
+            <label class="pv-ok"><input type="checkbox" name="consent"> קראתי את <a href="./#privacy" target="_blank" rel="noopener">מדיניות הפרטיות</a> ואני מסכים/ה שהפרטים ישמשו לתהליך ההרשמה והקבלה.</label>
             <button class="btn btn-primary send" type="submit">שליחת הרשמה</button>
-            <p class="fine">הפרטים ישמשו רק לתהליך הרישום.</p>
+            <p class="fine">הפרטים יישלחו למזכירות בית הספר וישמשו רק לתהליך הרישום. אין חובה חוקית למסור אותם, אך בלעדיהם לא נוכל לטפל בהרשמה.</p>
           </div>
           <div class="thanks" id="formMsg" role="status"></div>
         </div>
@@ -471,6 +474,7 @@
   <div class="container copy">
     <span dir="ltr">© m.s.r</span>
     <a href="./#accessibility">הצהרת נגישות</a>
+    <a href="./#privacy">מדיניות פרטיות</a>
   </div>
 </footer>
 
@@ -518,6 +522,7 @@
     const miss=['parent','child','school','phone'].find(n=>!v(n));
     if(miss){ f.elements[miss].focus(); return err('נא למלא את כל השדות.'); }
     if(!phoneOk(v('phone'))){ f.elements.phone.focus(); return err('נראה שמספר הטלפון לא תקין.'); }
+    if(!f.elements.consent.checked){ f.elements.consent.focus(); return err('נא לאשר את מדיניות הפרטיות.'); }
     btn.disabled=true; const lbl=btn.textContent; btn.textContent='שולח…';
     try{
       const r=await fetch('https://formsubmit.co/ajax/'+LEADS_TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},

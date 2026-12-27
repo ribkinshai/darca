@@ -182,7 +182,12 @@
   .hs img.hs-s{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 7s ease-out}
   .hs img.hs-s.on{opacity:1;transform:scale(1)}
   .hs::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to top,rgba(40,6,20,.45),transparent);pointer-events:none}
-  .hs-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:2}
+  .pv-ok{display:flex;gap:8px;align-items:flex-start;font-weight:400!important;font-size:.9rem;line-height:1.5;margin:2px 0 14px;cursor:pointer}
+  .pv-ok input{width:18px!important;height:18px;margin:3px 0 0!important;flex:none;accent-color:var(--wine,#9e1243)}
+  .pv-note{font-size:.85rem;color:#666;margin:6px 0 10px;text-align:center}
+  .hs-pp{width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:.75rem;line-height:1;cursor:pointer;display:grid;place-items:center;margin-inline-start:4px;padding:0}
+  .hs-pp:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .hs-dots{align-items:center;position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:2}
   .hs-dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.55);cursor:pointer;transition:width .35s,background .35s;-webkit-tap-highlight-color:transparent}
   .hs-dots button.on{width:22px;background:#fff}
   @media (prefers-reduced-motion:reduce){.hs img.hs-s{transition:opacity .6s;transform:none!important}}
@@ -1462,6 +1467,7 @@
         </div>
         <label for="email">דוא"ל</label><input id="email" name="email" type="email" required>
         <label for="msg">תוכן ההודעה</label><textarea id="msg" name="message" rows="5" required></textarea>
+        <label class="pv-ok"><input type="checkbox" name="consent" required> קראתי את <a href="#privacy" target="_blank" rel="noopener">מדיניות הפרטיות</a> ואני מסכים/ה שהפרטים ישמשו למענה על הפנייה.</label>
         <button class="btn btn-primary" type="submit">שליחה</button>
         <div class="thanks" id="thanks" role="status">תודה! ההודעה התקבלה ונחזור אליכם בהקדם.</div>
       </form>
@@ -1483,6 +1489,7 @@
   <div class="container copy">
     <span class="credit" dir="ltr">© m.s.r</span>
     <a href="#accessibility">הצהרת נגישות</a>
+    <a href="#privacy">מדיניות פרטיות ותנאי שימוש</a>
   </div>
 </footer>
 
@@ -1703,7 +1710,8 @@
     'exams-ms':{p:'middle-school',title:'לוח מבחנים ואירועים',special:'exams',grade:'ז',desc:"מבחנים ואירועים בשכבות ז'–ט'"},
     'exams-hs':{p:'high-school',title:'לוח מבחנים ואירועים',special:'exams',grade:'י',desc:'מבחנים ואירועים בשכבות י\'–י"ב'},
     'contact':{title:'צרו קשר',special:'contact'},
-    'accessibility':{title:'הצהרת נגישות',special:'statement'}
+    'accessibility':{title:'הצהרת נגישות',special:'statement'},
+    'privacy':{title:'מדיניות פרטיות ותנאי שימוש',special:'privacy'}
   };
   // עמודי השלבים והמגמות (מהאובייקט PAGES שלמעלה)
   Object.entries(PAGES).forEach(([k,v])=>{ NODES[k]=Object.assign({},v,{p:v.g==='journey'?'journey':'majors'}); });
@@ -1886,6 +1894,64 @@
   function renderContact(){ sub.innerHTML=head('contact')+'<div id="contactSlot"></div>'; document.getElementById('contactSlot').appendChild(contactSec); }
   function restoreContact(){ if(!home.contains(contactSec)) home.appendChild(contactSec); }
 
+  function renderPrivacy(){
+    const M='<a href="mailto:arts-sc-tc@darcaschools.co.il" dir="ltr">arts-sc-tc@darcaschools.co.il</a>', T='<a href="tel:+97246928060" dir="ltr">04-6928060</a>';
+    sub.innerHTML=`
+      <div class="sp-head"><div class="container">
+        <div class="crumbs"><a href="#top">דף הבית</a> › מדיניות פרטיות ותנאי שימוש</div>
+        <h1>מדיניות פרטיות ותנאי שימוש</h1>
+      </div></div>
+      <div class="container stmt-body">
+        <p>בית ספר דרכא לאמנויות ולמדעים, טירת כרמל (ברשת דרכא), מכבד את פרטיותם של התלמידים, ההורים וכל מי שגולש באתר. בעמוד זה מוסבר איזה מידע נאסף באתר, לשם מה, למי הוא מועבר ומה הזכויות שלכם. המדיניות נכתבה בהתאם לחוק הגנת הפרטיות, התשמ״א-1981, ותיקוניו.</p>
+
+        <h2>איזה מידע נאסף?</h2>
+        <ul>
+          <li><b>טופס "צרו קשר"</b> – שם, טלפון, כתובת דוא״ל ותוכן הפנייה.</li>
+          <li><b>טופס ההרשמה למצטרפים חדשים</b> – הכיתה ותחום המבחן שנבחרו, שם ההורה, שם התלמיד/ה, בית הספר הנוכחי ומספר טלפון.</li>
+          <li><b>טופסי אישורים להורים</b> (כגון אישור יציאה לפעילות) – פרטי התלמיד/ה וההורה, הצהרת ההורה וחתימה.</li>
+          <li><b>סטטיסטיקת כניסות</b> – האתר סופר כניסות לעמודים באמצעות שירות GoatCounter, ללא עוגיות (Cookies) וללא זיהוי אישי של הגולשים.</li>
+          <li><b>העדפות בדפדפן</b> – הגדרות תפריט הנגישות והשכבה שנבחרה בלוח המבחנים נשמרות בדפדפן שלכם בלבד, ואינן נשלחות אלינו.</li>
+        </ul>
+        <p>אין חובה חוקית למסור את הפרטים. עם זאת, בלי הפרטים לא נוכל לטפל בפנייה או בהרשמה. נא לא למסור באתר מידע רגיש שאינו נדרש.</p>
+
+        <h2>לשם מה המידע משמש?</h2>
+        <p>המידע משמש אך ורק למטרה שלשמה נמסר: מענה לפנייה, טיפול בתהליך ההרשמה והקבלה ותיאום המבחנים, או טיפול באישור שנשלח. המידע אינו נמכר, אינו משמש לפרסום או לדיוור שיווקי, ואינו מועבר לגורם אחר שלא לצורך המטרות האלה.</p>
+
+        <h2>למי המידע מועבר?</h2>
+        <ul>
+          <li>הפרטים שנשלחים בטפסים מגיעים לתיבת הדוא״ל של בית הספר באמצעות שירות שליחת הטפסים FormSubmit.</li>
+          <li>האתר מאוחסן בשירות GitHub Pages, והגופנים נטענים משירות Google Fonts. שירותים אלה עשויים לקבל נתונים טכניים כגון כתובת IP, כחלק מאופן הפעולה הרגיל של האינטרנט.</li>
+          <li>בתוך בית הספר, המידע נגיש רק לבעלי התפקידים שעוסקים בנושא (למשל מזכירות, הנהלה ורכזי הרישום).</li>
+        </ul>
+
+        <h2>כמה זמן נשמר המידע?</h2>
+        <p>המידע נשמר רק כל עוד הוא נדרש לטיפול בפנייה או בתהליך ההרשמה של אותה שנת לימודים, ולאחר מכן נמחק, אלא אם קיימת חובה על פי דין לשמור אותו.</p>
+
+        <h2>הזכויות שלכם</h2>
+        <p>על פי חוק הגנת הפרטיות, אתם רשאים לעיין במידע שנמסר עליכם או על ילדכם, ולבקש לתקן או למחוק מידע שאינו נכון, שלם, ברור או מעודכן. אפשר לפנות בכל בקשה בנושא למזכירות בית הספר: ${T} · ${M}.</p>
+
+        <h2>אבטחת מידע</h2>
+        <p>האתר פועל בחיבור מוצפן (HTTPS) ומשתמש באמצעי הגנה מקובלים. עם זאת, אין אפשרות להבטיח הגנה מוחלטת על מידע המועבר באינטרנט.</p>
+
+        <h2>תמונות באתר</h2>
+        <p>תמונות של תלמידים מתפרסמות באתר רק בהסכמת ההורים, ותמונות של אנשי צוות – בהסכמתם. מי שמבקש להסיר תמונה שבה הוא או ילדו מופיעים, מוזמן לפנות למזכירות, והתמונה תוסר בהקדם.</p>
+
+        <h2>תנאי שימוש באתר</h2>
+        <ul>
+          <li>המידע באתר נועד לתת מידע כללי לתלמידים, להורים ולקהל הרחב. אנו משתדלים שיהיה מדויק ועדכני, אך ייתכנו שינויים, טעויות או אי־התאמות.</li>
+          <li>במקרה של סתירה, הנוסח המחייב הוא זה שמופיע בתקנון בית הספר ובהודעות הרשמיות של בית הספר, של רשת דרכא ושל משרד החינוך.</li>
+          <li>מועדי מבחנים, אירועים והרשמה עשויים להשתנות. מומלץ לוודא מול בית הספר לפני הגעה.</li>
+          <li>האתר מכיל קישורים לאתרים חיצוניים שאינם בשליטת בית הספר, ובית הספר אינו אחראי לתוכנם או לאופן שבו הם מטפלים במידע.</li>
+          <li>התכנים, התמונות והעיצוב באתר שייכים לבית הספר או לבעלי הזכויות בהם. אין להעתיק, להפיץ או לעשות בהם שימוש מסחרי ללא אישור.</li>
+        </ul>
+
+        <h2>יצירת קשר</h2>
+        <p>לכל שאלה בנושא הפרטיות או השימוש באתר: מזכירות בית הספר, דולפין 9, טירת כרמל · ${T} · ${M}.</p>
+        <p>עדכון אחרון: 27 בדצמבר 2026</p>
+        <a class="btn btn-ghost back" href="#top">חזרה לדף הבית</a>
+      </div>`;
+    document.title='מדיניות פרטיות ותנאי שימוש | דרכא לאמנויות ולמדעים טירת כרמל';
+  }
   function renderStatement(){
     sub.innerHTML=`
       <div class="sp-head"><div class="container">
@@ -1895,7 +1961,7 @@
       <div class="container stmt-body">
         <p>בית ספר דרכא לאמנויות ולמדעים בטירת כרמל רואה חשיבות רבה במתן שירות שוויוני לכלל התלמידים, ההורים והקהילה, ופועל כדי שהאתר יהיה נגיש לאנשים עם מוגבלות.</p>
         <h2>רמת הנגישות באתר</h2>
-        <p>אנו פועלים להתאים את האתר לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ולתקן הישראלי ת"י 5568, המבוסס על הנחיות WCAG 2.0 ברמה AA. <span class="todo-inline">לפני פרסום רשמי מומלץ לבצע בדיקת נגישות על ידי מורשה/ית נגישות שירות.</span></p>
+        <p>אנו פועלים להתאים את האתר לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ולתקן הישראלי ת"י 5568, המבוסס על הנחיות WCAG 2.0 ברמה AA.</p>
         <h2>מה עשינו באתר</h2>
         <ul>
           <li>האתר מותאם לתצוגה בכל סוגי המסכים: מחשב, טאבלט וטלפון נייד.</li>
@@ -1904,15 +1970,23 @@
           <li>מבנה כותרות היררכי, שפת עמוד מוגדרת (עברית) וטקסט חלופי לתמונות.</li>
           <li>תפריט נגישות המאפשר הגדלת טקסט, ניגודיות גבוהה, גווני אפור, הדגשת קישורים, גופן קריא ועצירת אנימציות.</li>
           <li>האתר מכבד את הגדרת "הפחתת תנועה" של מערכת ההפעלה.</li>
+          <li>למצגת התמונות בדף הבית יש כפתור עצירה והפעלה, והיא אינה מתחלפת מעצמה כאשר מוגדרת "הפחתת תנועה".</li>
+          <li>טפסים עם תוויות ברורות, הודעות שגיאה כתובות וניווט מלא במקלדת.</li>
+        </ul>
+        <h2>מגבלות נגישות ידועות וחלופות</h2>
+        <ul>
+          <li>תקנון בית הספר מוצג באתר כתמונות של עמודי החוברת. גרסה טקסטואלית מלאה זמינה להורדה כקובץ PDF מאותו עמוד, וניתן לקבל אותה גם במייל לפי בקשה.</li>
+          <li>קישורים לאתרים חיצוניים (כגון מערכת משו״ב, מערכת התשלומים ורשתות חברתיות) מובילים לאתרים שאינם בשליטת בית הספר, ורמת הנגישות שלהם באחריות מפעיליהם.</li>
+          <li>ייתכן שחלק מהתמונות והמסמכים שהועלו בעבר טרם הונגשו במלואם. נשמח לספק כל מידע מהאתר בפורמט נגיש לפי בקשה.</li>
         </ul>
         <h2>הסדרי נגישות במבנה בית הספר</h2>
         <p>לפרטים על הסדרי הנגישות במבנה בית הספר ניתן לפנות למזכירות בית הספר.</p>
         <h2>נתקלתם בבעיה?</h2>
-        <p>אנו ממשיכים לשפר את נגישות האתר. אם נתקלתם בקושי, נשמח שתפנו אלינו ונטפל בפנייה בהקדם.</p>
-        <p>פניות בנושא נגישות: מזכירות בית הספר<br>
+        <p>אנו ממשיכים לשפר את נגישות האתר. אם נתקלתם בקושי, נשמח שתפנו אלינו. כדי שנוכל לטפל בפנייה, נא לציין את תיאור הבעיה, את העמוד שבו נתקלתם בה ואת דרך ההתקשרות המועדפת עליכם. פניות מטופלות בימים א׳–ה׳, ונשתדל להשיב תוך 5 ימי עבודה.</p>
+        <p>פניות בנושא נגישות מטופלות על ידי מזכירות בית הספר<br>
            טלפון: <a href="tel:+97246928060" dir="ltr">04-6928060</a><br>
            דוא"ל: <a href="mailto:arts-sc-tc@darcaschools.co.il" dir="ltr">arts-sc-tc@darcaschools.co.il</a></p>
-        <p>תאריך עדכון ההצהרה: דצמבר 2026</p>
+        <p>תאריך עדכון ההצהרה: 27 בדצמבר 2026</p>
         <a class="btn btn-ghost back" href="#top">חזרה לדף הבית</a>
       </div>`;
     document.title='הצהרת נגישות | דרכא לאמנויות ולמדעים טירת כרמל';
@@ -2199,11 +2273,13 @@
   (function(){
     const box=document.getElementById('homeSlides'); if(!box||!HOME_SLIDES.length) return;
     box.innerHTML=HOME_SLIDES.map(([f,a],k)=>`<img class="hs-s${k?'':' on'}" src="${f}" alt="${a}" ${k?'loading="lazy"':''}>`).join('')+
-      (HOME_SLIDES.length>1?`<div class="hs-dots">${HOME_SLIDES.map((_,k)=>`<button type="button" aria-label="תמונה ${k+1}"${k?'':' class="on"'}></button>`).join('')}</div>`:'');
-    const im=[...box.querySelectorAll('.hs-s')], dt=[...box.querySelectorAll('.hs-dots button')];
-    let i=0,t=null;
+      (HOME_SLIDES.length>1?`<div class="hs-dots">${HOME_SLIDES.map((_,k)=>`<button type="button" aria-label="תמונה ${k+1}"${k?'':' class="on"'}></button>`).join('')}<button type="button" class="hs-pp" aria-label="עצירת מצגת התמונות">❚❚</button></div>`:'');
+    const im=[...box.querySelectorAll('.hs-s')], dt=[...box.querySelectorAll('.hs-dots button:not(.hs-pp)')], pp=box.querySelector('.hs-pp');
+    let i=0,t=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const setPP=()=>{if(!pp)return;pp.textContent=paused?'▶':'❚❚';pp.setAttribute('aria-label',paused?'הפעלת מצגת התמונות':'עצירת מצגת התמונות')};
     const go=n=>{im[i].classList.remove('on');dt[i]&&dt[i].classList.remove('on');i=(n+im.length)%im.length;im[i].classList.add('on');dt[i]&&dt[i].classList.add('on')};
-    const play=()=>{clearInterval(t);if(im.length>1)t=setInterval(()=>go(i+1),5000)};
+    const play=()=>{clearInterval(t);if(im.length>1&&!paused&&!document.documentElement.classList.contains('a11y-nomotion'))t=setInterval(()=>go(i+1),5000)};
+    if(pp){pp.onclick=()=>{paused=!paused;setPP();paused?clearInterval(t):play()};setPP();}
     dt.forEach((b,k)=>b.onclick=()=>{go(k);play()});
     box.onmouseenter=()=>clearInterval(t); box.onmouseleave=play;
     let x0=null; box.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
@@ -2611,7 +2687,7 @@
         <div data-k="c2"><label class="fm-check"><input type="checkbox" id="fmC2"><span>אנו מאשרים בחתימתנו <b>לבננו / בתנו</b> השתתפות מלאה ופעילה בסיור. במידת הצורך אנו מתחייבים להגיע למקום הפעילות ולאסוף את בננו / בתנו.</span></label><span class="fm-err" style="margin:-4px 0 8px">יש לאשר את ההצהרה</span></div>
         <div class="fm-f" data-k="sig" style="margin-top:8px"><span class="fm-lbl">חתימת ההורה</span><div class="fm-sig"><canvas id="fmSig"></canvas><span class="fm-ph" id="fmSigPh">חתמו כאן עם האצבע או העכבר</span><button type="button" class="fm-sig-clear" id="fmSigClr">ניקוי</button></div><span class="fm-err">יש לחתום</span></div>
         <div class="fm-f"><span class="fm-lbl">תאריך</span><div>${today}</div></div>
-        <button class="fm-submit" type="submit">שליחת האישור</button>
+        <p class="pv-note">הפרטים ישמשו רק לטיפול באישור זה ויגיעו לרכז/ת השכבה. <a href="#privacy">מדיניות הפרטיות</a></p><button class="fm-submit" type="submit">שליחת האישור</button>
         <div class="fm-note">האישור יישלח ישירות לרכז/ת השכבה שנבחרה.</div>
       </form>
     </div>${backTo(id)}</div>`+siblings(id);
@@ -2886,7 +2962,7 @@
     if(n){
       if(n.special!=='contact') restoreContact();
       const sp=n.special;
-      sp==='quiz'?renderQuiz():sp==='statement'?renderStatement():sp==='takanon'?renderTakanon():sp==='contact'?renderContact():sp==='principal'?renderPrincipal():sp==='exams'?renderExams(id):sp==='news'?renderNews():sp==='bells'?renderBells():sp==='grade'?renderGrade(id):sp==='staff'?renderStaff():sp==='tripform'?renderTripForm(id):n.kind==='index'?renderIndex(id):renderPage(id);
+      sp==='quiz'?renderQuiz():sp==='statement'?renderStatement():sp==='privacy'?renderPrivacy():sp==='takanon'?renderTakanon():sp==='contact'?renderContact():sp==='principal'?renderPrincipal():sp==='exams'?renderExams(id):sp==='news'?renderNews():sp==='bells'?renderBells():sp==='grade'?renderGrade(id):sp==='staff'?renderStaff():sp==='tripform'?renderTripForm(id):n.kind==='index'?renderIndex(id):renderPage(id);
       initHeadArt();
       if(sp!=='takanon'&&sp!=='statement') document.title=n.title+' | דרכא לאמנויות ולמדעים טירת כרמל';
       home.hidden=true; sub.hidden=false; if(!keep) window.scrollTo(0,0);
