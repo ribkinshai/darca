@@ -202,6 +202,7 @@
   .reg-band form.regf{border:0;border-radius:20px;max-width:none}
   .reg-band form.regf::before{display:none}
   @media (max-width:560px){.reg-band{padding-block:44px 52px}.reg-frame{padding:8px;border-radius:22px}.reg-band form.regf{border-radius:16px;padding:22px 16px}.reg-badge{font-size:.8rem;padding:5px 12px}}
+  .why-err{display:block;margin-top:10px;font-size:.75rem;color:#8a6a60;direction:ltr;unicode-bidi:plaintext}
   .mail-fb{display:inline-block;margin:10px 0 8px;padding:10px 22px}
   .sec-head.center p{margin-inline:auto}.sec-head.center::after{margin-inline:auto}
   .pv-ok{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:.9rem;line-height:1.5;margin:0 0 14px;cursor:pointer}
@@ -459,7 +460,7 @@
       const body=Object.entries(data).map(([k,val])=>k+': '+val).join('\n');
       const mail='mailto:'+LEADS_TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
       msg.classList.add('err');
-      msg.innerHTML='השליחה האוטומטית לא הצליחה כרגע. אפשר להשלים את ההרשמה בלחיצה אחת דרך המייל – כל הפרטים כבר ימולאו:<br><a class="btn btn-primary mail-fb" href="'+mail+'">שליחת ההרשמה במייל</a><br>או להתקשר למזכירות: <a href="tel:+97246928060">04-6928060</a>';
+      msg.innerHTML='השליחה האוטומטית לא הצליחה כרגע. אפשר להשלים את ההרשמה בלחיצה אחת דרך המייל – כל הפרטים כבר ימולאו:<br><a class="btn btn-primary mail-fb" href="'+mail+'">שליחת ההרשמה במייל</a><br>או להתקשר למזכירות: <a href="tel:+97246928060">04-6928060</a><small class="why-err">פרטים טכניים: '+(x&&x.name==='AbortError'?'אין תשובה משירות השליחה (עברו 15 שניות)':String(x&&x.message||x).replace(/[<>&]/g,''))+'</small>';
       msg.style.display='block';
       const mb=msg.querySelector('.mail-fb'); if(mb) mb.addEventListener('click',()=>setTimeout(done,600));
     }finally{ clearTimeout(tm); }
