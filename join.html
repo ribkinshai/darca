@@ -202,6 +202,8 @@
   .reg-band form.regf{border:0;border-radius:20px;max-width:none}
   .reg-band form.regf::before{display:none}
   @media (max-width:560px){.reg-band{padding-block:44px 52px}.reg-frame{padding:8px;border-radius:22px}.reg-band form.regf{border-radius:16px;padding:22px 16px}.reg-badge{font-size:.8rem;padding:5px 12px}}
+  .mail-fb{display:inline-block;margin:10px 0 8px;padding:10px 22px}
+  .sec-head.center p{margin-inline:auto}.sec-head.center::after{margin-inline:auto}
   .pv-ok{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:.9rem;line-height:1.5;margin:0 0 14px;cursor:pointer}
   .pv-ok input{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:var(--wine)}
   form.sent .fields{display:none} form.sent .done-box{display:block}
@@ -310,117 +312,16 @@
 </header>
 
 <main>
-  <section class="hero" id="top">
-    <div class="hero-dots" aria-hidden="true"><i class="hd d1"></i><i class="hd d2"></i><i class="hd d3"></i><i class="hd d4"></i></div>
-    <div class="container hero-grid">
-      <div>
-        <span class="eyebrow">הרישום לשנה הבאה פתוח</span>
-        <h1>בית ספר דרכא<br>לאמנויות ולמדעים<small>טירת כרמל</small></h1>
-        <p class="lead">בית ספר שש-שנתי ברשת דרכא, מכיתה ז׳ ועד י״ב – המקום שבו מדע, טכנולוגיה, אמנות ויצירה נפגשים.</p>
-        <p class="slogan-q">וּבְמָקוֹם שֶׁאֵין אֲנָשִׁים, הִשְׁתַּדֵּל לִהְיוֹת אִישׁ</p>
-        <p class="tagline"><span>רואים את האדם</span><i>•</i><span>מעצבים דרך</span><i>•</i><span>יוצרים משמעות</span></p>
-        <div class="btns">
-          <a class="btn btn-primary" href="#register">להרשמה</a>
-          <a class="btn btn-ghost" href="#majors">הכירו את המגמות</a>
-        </div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg class="sprout" viewBox="0 0 300 400">
-          <g class="sway">
-            <path class="ln stem" d="M150,400 C150,330 150,270 152,215"/>
-            <path class="ln leafL" d="M151,262 C148,205 108,168 52,170 C50,222 88,262 151,262 Z"/>
-            <path class="ln leafR" d="M152,215 C150,140 190,92 258,86 C266,150 225,205 152,215 Z"/>
-          </g>
-        </svg>
-      </div>
-    </div>
-    <svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
-      <path class="hv hv-a" d="M0,73 L36,77 L72,80 L108,83 L144,85 L180,87 L216,88 L252,88 L288,88 L324,86 L360,85 L396,82 L432,79 L468,76 L504,72 L540,68 L576,64 L612,59 L648,55 L684,51 L720,47 L756,43 L792,40 L828,37 L864,35 L900,33 L936,32 L972,32 L1008,32 L1044,34 L1080,35 L1116,38 L1152,41 L1188,44 L1224,48 L1260,52 L1296,56 L1332,61 L1368,65 L1404,69 L1440,73 L1476,77 L1512,80 L1548,83 L1584,85 L1620,87 L1656,88 L1692,88 L1728,88 L1764,86 L1800,85 L1836,82 L1872,79 L1908,76 L1944,72 L1980,68 L2016,64 L2052,59 L2088,55 L2124,51 L2160,47 L2196,43 L2232,40 L2268,37 L2304,35 L2340,33 L2376,32 L2412,32 L2448,32 L2484,34 L2520,35 L2556,38 L2592,41 L2628,44 L2664,48 L2700,52 L2736,56 L2772,61 L2808,65 L2844,69 L2880,73 L2880,160 L0,160 Z" fill="#ffe7bf"/>
-      <path class="hv hv-b" d="M0,119 L36,119 L72,118 L108,116 L144,114 L180,111 L216,109 L252,105 L288,102 L324,98 L360,94 L396,91 L432,87 L468,83 L504,80 L540,78 L576,75 L612,73 L648,72 L684,71 L720,71 L756,71 L792,72 L828,74 L864,76 L900,79 L936,81 L972,85 L1008,88 L1044,92 L1080,96 L1116,99 L1152,103 L1188,107 L1224,110 L1260,112 L1296,115 L1332,117 L1368,118 L1404,119 L1440,119 L1476,119 L1512,118 L1548,116 L1584,114 L1620,111 L1656,109 L1692,105 L1728,102 L1764,98 L1800,94 L1836,91 L1872,87 L1908,83 L1944,80 L1980,78 L2016,75 L2052,73 L2088,72 L2124,71 L2160,71 L2196,71 L2232,72 L2268,74 L2304,76 L2340,79 L2376,81 L2412,85 L2448,88 L2484,92 L2520,96 L2556,99 L2592,103 L2628,107 L2664,110 L2700,112 L2736,115 L2772,117 L2808,118 L2844,119 L2880,119 L2880,160 L0,160 Z" fill="#ffc98f" opacity=".9"/>
-      <path class="hv hv-c" d="M0,132 L36,129 L72,127 L108,125 L144,122 L180,120 L216,117 L252,115 L288,113 L324,112 L360,111 L396,110 L432,109 L468,109 L504,109 L540,110 L576,111 L612,112 L648,114 L684,116 L720,118 L756,121 L792,123 L828,125 L864,128 L900,130 L936,133 L972,135 L1008,137 L1044,138 L1080,139 L1116,140 L1152,141 L1188,141 L1224,141 L1260,140 L1296,139 L1332,138 L1368,136 L1404,134 L1440,132 L1476,129 L1512,127 L1548,125 L1584,122 L1620,120 L1656,117 L1692,115 L1728,113 L1764,112 L1800,111 L1836,110 L1872,109 L1908,109 L1944,109 L1980,110 L2016,111 L2052,112 L2088,114 L2124,116 L2160,118 L2196,121 L2232,123 L2268,125 L2304,128 L2340,130 L2376,133 L2412,135 L2448,137 L2484,138 L2520,139 L2556,140 L2592,141 L2628,141 L2664,141 L2700,140 L2736,139 L2772,138 L2808,136 L2844,134 L2880,132 L2880,160 L0,160 Z" fill="#f6b48a"/>
-    </svg>
-  </section>
-
-  <section id="why">
-    <div class="container about">
-      <div>
-        <div class="sec-head"><h2>לא רק צומחים לגובה – מעמיקים שורשים</h2></div>
-        <p>בית הספר צמח בשנים האחרונות בקצב יוצא דופן, עם כיתות חדשות, התרחבות וצוות חינוכי שהולך וגדל. לצד הצמיחה אנחנו מקפידים להעמיק שורשים: שפה חינוכית משותפת, תרבות של אמון וזהות שש-שנתית ברורה.</p>
-        <div class="stats">
-          <div class="stat"><b>573</b><span>תלמידים</span></div>
-          <div class="stat"><b>10</b><span>מגמות</span></div>
-          <div class="stat"><b>62</b><span>אנשי חינוך</span></div>
-        </div>
-      </div>
-      <div>
-        <p class="quote">"בית ספר שמבקש לראות את התלמיד, חייב קודם כל לראות את האדם שמלמד אותו."</p>
-        <ul class="pillars">
-          <li>לראות כל תלמיד ותלמידה</li>
-          <li>ללוות – לאורך כל שש השנים</li>
-          <li>לפתח את החוזקות של כל אחד</li>
-          <li>להצמיח אנשים יוצרים, חושבים ומובילים</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="alt" id="journey">
-    <div class="container">
-      <div class="sec-head"><h2>המסע השש-שנתי</h2><p>רצף אחד של תרבות ופדגוגיה, מכיתה ז׳ ועד י״ב. כל שלב בונה על הקודם לו.</p></div>
-      <div class="cards journey">
-        <div class="card"><div class="step">1</div><h3>חשיפה</h3><span class="chip">ז׳–ח׳</span><p>פתיחת דלתות לעולמות ידע מגוונים, תוכניות גשרים וחיזוק אוריינות טכנולוגית.</p></div>
-        <div class="card"><div class="step">2</div><h3>התנסות</h3><span class="chip">ז׳–ט׳</span><p>רצועות בחירה בימי שני: למידה פעילה, סקרנות וקול התלמיד.</p></div>
-        <div class="card"><div class="step">3</div><h3>בחירה</h3><span class="chip">ט׳</span><p>גיבוש זהות אישית, מסוגלות ותחומי עניין לקראת המעבר לתיכון.</p></div>
-        <div class="card"><div class="step">4</div><h3>התמחות</h3><span class="chip">י׳–י״ב</span><p>כניסה למגמות ולמסלולים אקדמיים, והעמקה בתחום שבחרו עד הבגרות.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="majors">
-    <div class="container">
-      <div class="sec-head"><h2>זהות כפולה של מצוינות</h2><p>11 מגמות באמנויות, במדעים ובמנהיגות. לחצו על מגמה כדי לקרוא עליה באתר.</p></div>
-      <div class="mgroups">
-        <div class="mgroup">
-          <h3>אמנויות ויצירה</h3><p>במה לקול האישי, לדמיון וליצירה.</p>
-          <div class="mlist">
-            <a class="mitem" href="./#art-dance"><span class="ring"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true"><circle cx="114" cy="36" r="14"/><path d="M110,56 C102,84 100,104 106,126"/><path d="M48,58 C78,76 98,74 110,64 C126,52 150,40 172,28"/><path d="M106,126 C92,146 76,160 56,174"/><path d="M106,126 C126,140 144,148 172,146"/></svg></span>מחול</a>
-            <a class="mitem" href="./#art-music"><span class="ring"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true"><path d="M72,150 V52 L152,36 V134"/><path d="M72,76 L152,60"/><ellipse cx="56" cy="150" rx="18" ry="14"/><ellipse cx="136" cy="134" rx="18" ry="14"/></svg></span>מוזיקה</a>
-            <a class="mitem" href="./#art-theater"><span class="ring"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true"><path d="M46,46 C80,34 120,34 154,46 C160,108 138,160 100,166 C62,160 40,108 46,46 Z"/><path d="M70,82 C76,74 88,74 94,82"/><path d="M106,82 C112,74 124,74 130,82"/><path d="M70,118 C86,138 114,138 130,118"/></svg></span>תיאטרון</a>
-            <a class="mitem" href="./#art-film"><span class="ring"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true"><rect x="38" y="84" width="124" height="82" rx="8"/><path d="M38,84 L34,58 L156,42 L160,68"/><path d="M62,54 L74,78 M96,50 L108,74 M128,46 L140,70"/><path d="M88,108 L120,125 L88,142 Z"/></svg></span>קולנוע</a>
-            <a class="mitem" href="./#art-media"><span class="ring"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true"><rect x="78" y="28" width="44" height="78" rx="22"/><path d="M56,92 C56,144 144,144 144,92"/><path d="M100,136 V166 M74,168 H126"/></svg></span>תקשורת</a>
-            <a class="mitem" href="./#art-visual"><span class="ring"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true"><path d="M100,40 C50,40 30,80 35,110 C40,145 75,165 105,160 C120,158 118,140 110,132 C102,124 110,112 124,114 C150,118 168,100 165,80 C160,55 135,40 100,40 Z"/><circle cx="74" cy="78" r="9"/><circle cx="106" cy="64" r="9"/><circle cx="136" cy="80" r="9"/><circle cx="66" cy="114" r="9"/></svg></span>אמנות</a>
-          </div>
-        </div>
-        <div class="mgroup">
-          <h3>מדעים ולוגיקה</h3><p>חקר, ניסוי וחשיבה שבונים פתרונות.</p>
-          <div class="mlist">
-            <a class="mitem" href="./#sci-physics"><span class="ring"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="9"/><ellipse cx="100" cy="100" rx="72" ry="28"/><ellipse cx="100" cy="100" rx="72" ry="28" transform="rotate(60 100 100)"/><ellipse cx="100" cy="100" rx="72" ry="28" transform="rotate(-60 100 100)"/></svg></span>פיזיקה</a>
-            <a class="mitem" href="./#sci-cs"><span class="ring"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true"><path d="M74,58 L36,100 L74,142"/><path d="M126,58 L164,100 L126,142"/><path d="M114,46 L86,154"/></svg></span>מדעי המחשב</a>
-            <a class="mitem" href="./#sci-biology"><span class="ring"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true"><path d="M70,28 C70,68 130,68 130,100 C130,132 70,132 70,172"/><path d="M130,28 C130,68 70,68 70,100 C70,132 130,132 130,172"/><path d="M78,44 H122 M84,74 H116 M84,126 H116 M78,156 H122"/></svg></span>ביולוגיה</a>
-            <a class="mitem" href="./#sci-cybergeo"><span class="ring"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="108" r="58"/><path d="M42,108 H158"/><ellipse cx="100" cy="108" rx="24" ry="58"/><path d="M138,30 L170,62 M150,42 L136,56 M158,50 L144,64"/></svg></span>סייבר גאוגרפיה</a>
-          </div>
-        </div>
-        <div class="mgroup mg-lead">
-          <div><h3>מנהיגות</h3><p>לראות את האחר, להוביל ולהשפיע על הקהילה.</p></div>
-          <div class="mlist">
-            <a class="mitem" href="./#lead-rakefet"><span class="ring"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="62"/><path d="M100,38 V58 M100,142 V162 M38,100 H58 M142,100 H162"/><path d="M122,78 L108,108 L78,122 L92,92 Z"/></svg></span>מנהיגות חינוכית "רקפות"</a>
-          </div>
-        </div>
-      </div>
-      <div class="unite"><b>התוצר המאחד: מנהיגות</b>שני העולמות נפגשים בתלמידים שיודעים לחשוב, ליצור ולהוביל.</div>
-    </div>
-  </section>
-
   <section id="quiz">
     <div class="container">
-      <div class="sec-head"><h2>שאלון התאמת מגמה</h2><p>שמונה שאלות קצרות, דקה וחצי, ותגלו אילו מגמות הכי מתאימות לכם.</p></div>
+      <div class="sec-head center"><h2>שאלון התאמת מגמה</h2><p>שמונה שאלות קצרות, דקה וחצי, ותגלו אילו מגמות הכי מתאימות לכם.</p></div>
       <div class="qz"><div class="qz-card" id="qzCard"></div></div>
     </div>
   </section>
 
   <section class="reg-band" id="register">
     <div class="container">
-      <div class="sec-head center reg-head"><span class="reg-badge">ההרשמה פתוחה · מבחנים בפברואר 2027</span><h2>הרשמה למצטרפים חדשים</h2><p>בחרו את הכיתה שאליה נרשמים, ונציג לכם את המועדים הרלוונטיים.</p></div>
+      <div class="sec-head center reg-head"><span class="reg-badge">ההרשמה פתוחה · מבחנים בפברואר 2027</span><h2>הרשמה לשנה הבאה</h2><p>בחרו את הכיתה שאליה נרשמים, ונציג לכם את המועדים הרלוונטיים.</p></div>
       <div class="reg-frame"><form id="leadForm" class="regf" novalidate>
         <div class="fields">
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -539,21 +440,29 @@
     if(!phoneOk(v('phone'))){ f.elements.phone.focus(); return err('נראה שמספר הטלפון לא תקין.'); }
     if(!f.elements.consent.checked){ f.elements.consent.focus(); return err('נא לאשר את מדיניות הפרטיות.'); }
     btn.disabled=true; const lbl=btn.textContent; btn.textContent='שולח…';
+    const data={'כיתה':i.track,'תחום מבחן':i.field||'—','מועדים':i.when.replace(/[\u2066\u2069]/g,''),'שם ההורה':v('parent'),'שם התלמיד/ה':v('child'),'בית ספר נוכחי':v('school'),'טלפון':v('phone'),'מקור':SRC};
+    const subj='הרשמה – '+i.track+(i.field?' ('+i.field+')':'')+' – '+v('child');
+    const done=()=>{
+      document.getElementById('doneWhen').textContent=(i.field?'מבחן ב'+i.field+': '+i.when:i.when)+'. נשמח לראותכם!';
+      f.classList.add('sent'); f.scrollIntoView({behavior:'smooth',block:'center'});
+    };
+    const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),15000);
     try{
-      const r=await fetch('https://formsubmit.co/ajax/'+LEADS_TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({'כיתה':i.track,'תחום מבחן':i.field||'—','מועדים':i.when,'שם ההורה':v('parent'),'שם התלמיד/ה':v('child'),'בית ספר נוכחי':v('school'),'טלפון':v('phone'),'מקור':SRC,
-          _subject:'הרשמה – '+i.track+(i.field?' ('+i.field+')':'')+' – '+v('child'),_template:'table',_captcha:'false'})});
+      const r=await fetch('https://formsubmit.co/ajax/'+LEADS_TO,{method:'POST',signal:ctl.signal,headers:{'Accept':'application/json'},
+        body:new URLSearchParams(Object.assign({},data,{_subject:subj,_template:'table',_captcha:'false'}))});
       const d=await r.json().catch(()=>({}));
-      if(r.ok && String(d.success)==='true'){
-        document.getElementById('doneWhen').textContent=(i.field?'מבחן ב'+i.field+': '+i.when:i.when)+'. נשמח לראותכם!';
-        f.classList.add('sent'); f.scrollIntoView({behavior:'smooth',block:'center'});
-      }
+      if(r.ok && String(d.success)==='true') done();
       else throw new Error(d.message||r.status);
     }catch(x){
+      try{console.warn('reg send failed:',x&&x.message||x)}catch(e){}
+      // גיבוי: אם השליחה האוטומטית לא עברה – שליחה בלחיצה דרך אפליקציית המייל, עם כל הפרטים
+      const body=Object.entries(data).map(([k,val])=>k+': '+val).join('\n');
+      const mail='mailto:'+LEADS_TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
       msg.classList.add('err');
-      msg.innerHTML='לא הצלחנו לשלוח כרגע. אפשר להתקשר ל-<a href="tel:+97246928060">04-6928060</a> או לכתוב ל-<a href="mailto:'+LEADS_TO+'">'+LEADS_TO+'</a>.';
+      msg.innerHTML='השליחה האוטומטית לא הצליחה כרגע. אפשר להשלים את ההרשמה בלחיצה אחת דרך המייל – כל הפרטים כבר ימולאו:<br><a class="btn btn-primary mail-fb" href="'+mail+'">שליחת ההרשמה במייל</a><br>או להתקשר למזכירות: <a href="tel:+97246928060">04-6928060</a>';
       msg.style.display='block';
-    }
+      const mb=msg.querySelector('.mail-fb'); if(mb) mb.addEventListener('click',()=>setTimeout(done,600));
+    }finally{ clearTimeout(tm); }
     btn.disabled=false; btn.textContent=lbl;
   });
 
