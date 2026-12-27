@@ -1,3 +1,12 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "pmy66wfu9",
+      "title": "ערב חשיפה",
+      "start": "2026-12-27T18:36:37.809Z",
+      "end": "2027-01-12T18:00:00.000Z",
+      "freq": "always",
+      "img": "popup-my66x1al.jpg"
+    }
+  ]
 }
