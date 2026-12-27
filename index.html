@@ -187,28 +187,6 @@
   .pv-note{font-size:.85rem;color:#666;margin:6px 0 10px;text-align:center}
   .hs-pp{width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:.75rem;line-height:1;cursor:pointer;display:grid;place-items:center;margin-inline-start:4px;padding:0}
   .hs-pp:focus-visible{outline:2px solid #fff;outline-offset:2px}
-  .rg-promo{padding:34px 0 10px}
-  .rg-card{position:relative;overflow:hidden;border-radius:26px;padding:34px 34px 30px;color:#fff;background:linear-gradient(135deg,var(--wine) 0%,#c2185b 45%,var(--pink) 100%);box-shadow:0 22px 50px rgba(122,13,51,.22);display:grid;grid-template-columns:1fr 1.6fr;gap:26px;align-items:center}
-  .rg-card::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.08);left:-90px;top:-150px}
-  .rg-card::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.07);left:30%;bottom:-140px}
-  .rg-top,.rg-tracks,.rg-go{position:relative;z-index:1}
-  .rg-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:4px 13px;border-radius:99px;font-weight:700;font-size:.85rem}
-  .rg-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#ffe08a;box-shadow:0 0 0 0 rgba(255,224,138,.7);animation:rgPulse 1.8s infinite}
-  @keyframes rgPulse{70%{box-shadow:0 0 0 9px rgba(255,224,138,0)}100%{box-shadow:0 0 0 0 rgba(255,224,138,0)}}
-  .rg-top h2{color:#fff;font-size:clamp(1.7rem,3vw,2.3rem);margin:12px 0 8px;line-height:1.15}
-  .rg-top p{margin:0;color:#ffe9ee;font-size:1.02rem}
-  .rg-tracks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .rg-t{display:flex;flex-direction:column;gap:3px;background:#fff;color:var(--ink);border-radius:18px;padding:18px 18px 16px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.12);transition:transform .25s,box-shadow .25s}
-  .rg-t:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(0,0,0,.18)}
-  .rg-ic{font-size:1.7rem;line-height:1.1}
-  .rg-t b{color:var(--wine);font-size:1.2rem;margin-bottom:2px}
-  .rg-l{color:var(--gray);font-size:.88rem}
-  .rg-d{font-size:.92rem;font-weight:500;padding:5px 10px;border-radius:9px;background:var(--blush);margin-top:4px}
-  .rg-go{grid-column:1/-1;justify-self:center;background:#fff;color:var(--wine);font-weight:800;font-size:1.08rem;padding:13px 38px;border-radius:99px;box-shadow:0 10px 24px rgba(0,0,0,.15)}
-  .rg-go:hover{background:#fff7ee;color:var(--wine)}
-  @media (max-width:960px){.rg-card{grid-template-columns:1fr;padding:26px 20px 24px;text-align:center}.rg-tracks{grid-template-columns:1fr;text-align:right}.rg-go{width:100%;text-align:center}}
-  @media (prefers-reduced-motion:reduce){.rg-badge::before{animation:none}}
-  html.a11y-nomotion .rg-badge::before{animation:none}
   .hs-dots{align-items:center;position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:2}
   .hs-dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.55);cursor:pointer;transition:width .35s,background .35s;-webkit-tap-highlight-color:transparent}
   .hs-dots button.on{width:22px;background:#fff}
@@ -1390,29 +1368,6 @@
   </section>
 
   <!-- ===== אודות ===== -->
-  <!-- ===== הרשמה למצטרפים ===== -->
-  <section class="rg-promo" id="register-promo" aria-labelledby="rgT">
-    <div class="container"><div class="rg-card">
-      <div class="rg-top">
-        <span class="rg-badge">ההרשמה פתוחה</span>
-        <h2 id="rgT">הרשמה לשנה הבאה</h2>
-        <p>בוחרים כיתה, ונרשמים למבחן או לקורס ההכנה בפברואר 2027.</p>
-      </div>
-      <div class="rg-tracks">
-        <a class="rg-t" href="join.html"><span class="rg-ic" aria-hidden="true">🎨</span><b>כיתת אמנויות</b>
-          <span class="rg-l">מבחן קבלה בתחום אחד לבחירה:</span>
-          <span class="rg-d">אמנות · יום רביעי <span dir="ltr">3.2</span></span>
-          <span class="rg-d">מוזיקה · ימים שני–שלישי <span dir="ltr">8–9.2</span></span>
-          <span class="rg-d">מחול · יום שלישי <span dir="ltr">9.2</span></span></a>
-        <a class="rg-t" href="join.html"><span class="rg-ic" aria-hidden="true">🔬</span><b>כיתה מדעית</b>
-          <span class="rg-l">קורס הכנה, ואחריו מבחן:</span>
-          <span class="rg-d">קורס הכנה · ימים ראשון–שלישי <span dir="ltr">14–16.2</span></span>
-          <span class="rg-d">מבחן והצגת תוצר · יום רביעי <span dir="ltr">17.2</span></span></a>
-      </div>
-      <a class="btn rg-go" href="join.html">להרשמה ←</a>
-    </div></div>
-  </section>
-
   <section id="about">
     <div class="container about">
       <div>
