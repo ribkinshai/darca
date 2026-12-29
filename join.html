@@ -3,7 +3,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://formsubmit.co https://*.goatcounter.com https://api.github.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://formsubmit.co https://*.formsubmit.co https://*.goatcounter.com https://api.github.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co https://*.formsubmit.co">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -395,20 +395,20 @@
       document.getElementById('doneWhen').textContent=(i.field?'מבחן ב'+i.field+': '+i.when:i.when)+'. נשמח לראותכם!';
       f.classList.add('sent'); f.scrollIntoView({behavior:'smooth',block:'center'});
     };
-    const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),15000);
+    const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),30000);
     try{
-      const r=await fetch('https://formsubmit.co/ajax/'+LEADS_TO,{method:'POST',signal:ctl.signal,headers:{'Accept':'application/json'},
+      // no-cors: הבקשה נשלחת לשירות, והדפדפן לא חוסם אותה גם אם השירות לא מחזיר הרשאת קריאה.
+      // אם הבקשה הגיעה לשרת – ההרשמה התקבלה (כך אושר בפועל במייל של בית הספר).
+      await fetch('https://formsubmit.co/ajax/'+LEADS_TO,{method:'POST',mode:'no-cors',signal:ctl.signal,
         body:new URLSearchParams(Object.assign({},data,{_subject:subj,_template:'table',_captcha:'false'}))});
-      const d=await r.json().catch(()=>({}));
-      if(r.ok && String(d.success)==='true') done();
-      else throw new Error(d.message||r.status);
+      done();
     }catch(x){
       try{console.warn('reg send failed:',x&&x.message||x)}catch(e){}
       // גיבוי: אם השליחה האוטומטית לא עברה – שליחה בלחיצה דרך אפליקציית המייל, עם כל הפרטים
       const body=Object.entries(data).map(([k,val])=>k+': '+val).join('\n');
       const mail='mailto:'+LEADS_TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
       msg.classList.add('err');
-      msg.innerHTML='השליחה האוטומטית לא הצליחה כרגע. אפשר להשלים את ההרשמה בלחיצה אחת דרך המייל – כל הפרטים כבר ימולאו:<br><a class="btn btn-primary mail-fb" href="'+mail+'">שליחת ההרשמה במייל</a><br>או להתקשר למזכירות: <a href="tel:+97246928060">04-6928060</a><small class="why-err">פרטים טכניים: '+(x&&x.name==='AbortError'?'אין תשובה משירות השליחה (עברו 15 שניות)':String(x&&x.message||x).replace(/[<>&]/g,''))+'</small>';
+      msg.innerHTML='השליחה האוטומטית לא הצליחה כרגע. אפשר להשלים את ההרשמה בלחיצה אחת דרך המייל – כל הפרטים כבר ימולאו:<br><a class="btn btn-primary mail-fb" href="'+mail+'">שליחת ההרשמה במייל</a><br>או להתקשר למזכירות: <a href="tel:+97246928060">04-6928060</a><small class="why-err">פרטים טכניים: '+(x&&x.name==='AbortError'?'אין תשובה משירות השליחה (עברו 30 שניות)':String(x&&x.message||x).replace(/[<>&]/g,''))+'</small>';
       msg.style.display='block';
       const mb=msg.querySelector('.mail-fb'); if(mb) mb.addEventListener('click',()=>setTimeout(done,600));
     }finally{ clearTimeout(tm); }

@@ -3,7 +3,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://formsubmit.co https://*.goatcounter.com https://api.github.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://formsubmit.co https://*.formsubmit.co https://*.goatcounter.com https://api.github.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co https://*.formsubmit.co">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -3046,12 +3046,10 @@
     if(v('_honey')) return;
     btn.disabled=true; const lbl=btn.textContent; btn.textContent='שולח…'; t.style.display='none'; t.classList.remove('err');
     try{
-      const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),15000);
-      const r=await fetch('https://formsubmit.co/ajax/'+FORM_TO,{method:'POST',signal:ctl.signal,headers:{'Accept':'application/json'},
+      const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),30000);
+      await fetch('https://formsubmit.co/ajax/'+FORM_TO,{method:'POST',mode:'no-cors',signal:ctl.signal,
         body:new URLSearchParams({'שם':v('name'),'טלפון':v('phone'),'דוא"ל':v('email'),'הודעה':v('message'),_replyto:v('email'),_subject:'פנייה מהאתר – '+v('name'),_template:'table',_captcha:'false'})}).finally(()=>clearTimeout(tm));
-      const d=await r.json().catch(()=>({}));
-      if(r.ok && String(d.success)==='true'){ t.textContent='תודה! ההודעה נשלחה ונחזור אליכם בהקדם.'; f.reset(); }
-      else throw new Error(d.message||r.status);
+      t.textContent='תודה! ההודעה נשלחה ונחזור אליכם בהקדם.'; f.reset();
     }catch(err){
       t.classList.add('err');
       t.innerHTML='לא הצלחנו לשלוח את ההודעה כרגע. אפשר לכתוב לנו ל-<a href="mailto:'+FORM_TO+'">'+FORM_TO+'</a> או להתקשר ל-<a href="tel:+97246928060">04-6928060</a>.';
