@@ -211,6 +211,27 @@
   .reg-only b{color:var(--wine)}
   .reg-only .ro-link{color:var(--wine);font-weight:700;text-decoration:underline;text-underline-offset:3px}
   @media (max-width:560px){.reg-only{padding:12px 14px;gap:10px}.reg-only p{font-size:.97rem}}
+  .reg-city{align-items:flex-start}
+  .reg-city p{margin:0 0 12px}
+  .city-btn{display:inline-block;padding:11px 26px;font-size:1.02rem}
+  .reg-band .regf.exams{background:#fff;border-radius:20px;padding:30px;max-width:none}
+  .exams span[dir=ltr],.exams em{white-space:nowrap}
+  .exams .stp span{font-size:.9rem}
+  .ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .ex-card{border-radius:18px;padding:20px 18px;border:2px solid var(--line)}
+  .ex-card.art{background:linear-gradient(160deg,#fff 0%,#fff1e6 100%);border-color:#f5c9a8}
+  .ex-card.sci{background:linear-gradient(160deg,#fff 0%,#e9f3ff 100%);border-color:#b9d3f2}
+  .ex-top{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+  .ex-ic{flex:none;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.9rem;box-shadow:0 6px 14px rgba(0,0,0,.07)}
+  .ex-top h4{margin:0;color:var(--wine);font-size:1.3rem}
+  .ex-top p{margin:2px 0 0;color:var(--gray);font-size:.9rem;line-height:1.45}
+  .ex-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .ex-list li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .ex-list b{color:var(--wine);font-size:1.05rem;min-width:62px}
+  .ex-list em{font-style:normal;font-weight:700;color:var(--orange-dark);background:var(--peach);padding:2px 12px;border-radius:99px;font-size:.92rem}
+  .ex-card .tl li{background:#fff}
+  .ex-note{margin:18px 0 0;text-align:center;color:var(--gray);font-size:.93rem}
+  @media (max-width:760px){.ex-grid{grid-template-columns:1fr}.reg-band .regf.exams{padding:22px 14px}.ex-list li{grid-template-columns:1fr auto;}.ex-list li b{grid-column:1/-1}}
   .pv-ok{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:.9rem;line-height:1.5;margin:0 0 14px;cursor:pointer}
   .pv-ok input{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:var(--wine)}
   form.sent .fields{display:none} form.sent .done-box{display:block}
@@ -270,60 +291,37 @@
 <main>
   <section class="reg-band" id="register">
     <div class="container">
-      <div class="sec-head center reg-head"><span class="reg-badge">ההרשמה פתוחה · מבחנים בפברואר 2027</span><h2>הרשמה למבחני המיון</h2><p>בחרו את הכיתה שאליה נרשמים, ונציג לכם את המועדים הרלוונטיים.</p></div>
-      <div class="reg-only" role="note"><span class="ro-ic" aria-hidden="true">!</span><p><b>שימו לב:</b> ההרשמה לבית הספר מתבצעת דרך אתר העירייה, <a class="ro-link" href="https://edu.onecity.co.il/edu-registration-site/intro?customerId=521000" target="_blank" rel="noopener">בקישור הזה</a>.<br>הרישום בדף זה הוא <b>אך ורק</b> למבחנים <b>לכיתת האמנויות</b> ו<b>לכיתה המדעית</b>.</p></div>
-      <div class="reg-frame"><form id="leadForm" class="regf" novalidate>
-        <div class="fields">
-          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="sec-head center reg-head"><span class="reg-badge">ההרשמה פתוחה · מבחנים בפברואר 2027</span><h2>הרשמה למבחני המיון</h2><p>כל המידע על הרישום לבית הספר ועל מבחני המיון לכיתת האמנויות ולכיתה המדעית.</p></div>
 
-          <h3 class="stp"><span>1</span>לאיזו כיתה נרשמים?</h3>
-          <div class="trks" role="radiogroup" aria-label="בחירת כיתה">
-            <label class="trk art"><input type="radio" name="track" value="art"><span class="ti" aria-hidden="true">🎨</span><b>כיתת אמנויות</b><small>מבחן קבלה בתחום אחד לבחירה: אמנות, מוזיקה או מחול</small></label>
-            <label class="trk sci"><input type="radio" name="track" value="sci"><span class="ti" aria-hidden="true">🔬</span><b>כיתה מדעית</b><small>קורס הכנה בן שלושה ימים, ואחריו מבחן והצגת תוצר</small></label>
-          </div>
+      <div class="reg-only reg-city" role="note">
+        <span class="ro-ic" aria-hidden="true">!</span>
+        <div>
+          <p><b>שימו לב:</b> הרישום לבית הספר ולמבחני המיון מתבצע <b>אך ורק</b> דרך אתר הרישום של עיריית טירת כרמל.</p>
+          <a class="btn btn-primary city-btn" href="https://edu.onecity.co.il/edu-registration-site/intro?customerId=521000" target="_blank" rel="noopener">לרישום באתר העירייה ←</a>
+        </div>
+      </div>
 
-          <div class="pane" id="paneArt" hidden>
-            <h3 class="stp"><span>2</span>באיזה תחום תיבחנו?</h3>
-            <p class="note">כל תלמיד/ה נבחנים בתחום אחד בלבד, לפי הבחירה.</p>
-            <div class="flds" role="radiogroup" aria-label="בחירת תחום המבחן">
-              <label class="fld"><input type="radio" name="field" value="אמנות" data-when="יום רביעי, 3.2.2027, בשעה 14:00"><b>אמנות</b><span class="when">יום רביעי<br> <span dir="ltr">3.2.2027</span></span><span class="hr">14:00</span></label>
-              <label class="fld"><input type="radio" name="field" value="מוזיקה" data-when="ימים שני–שלישי, ⁦8–9.2.2027⁩, בשעה 15:00"><b>מוזיקה</b><span class="when">ימים שני–שלישי<br> <span dir="ltr">8–9.2.2027</span></span><span class="hr">15:00</span></label>
-              <label class="fld"><input type="radio" name="field" value="מחול" data-when="יום שלישי, 9.2.2027, בשעה 16:00"><b>מחול</b><span class="when">יום שלישי<br> <span dir="ltr">9.2.2027</span></span><span class="hr">16:00</span></label>
-            </div>
-          </div>
-
-          <div class="pane" id="paneSci" hidden>
-            <h3 class="stp"><span>2</span>מה מחכה לכם</h3>
+      <div class="reg-frame"><div class="regf exams">
+        <h3 class="stp"><span>✦</span>מועדי מבחני המיון</h3>
+        <div class="ex-grid">
+          <article class="ex-card art">
+            <div class="ex-top"><span class="ex-ic" aria-hidden="true">🎨</span><div><h4>כיתת אמנויות</h4><p>מבחן קבלה בתחום אחד, לפי בחירת התלמיד/ה</p></div></div>
+            <ul class="ex-list">
+              <li><b>אמנות</b><span>יום רביעי<br><span dir="ltr">3.2.2027</span></span><em dir="ltr">14:00</em></li>
+              <li><b>מוזיקה</b><span>ימים שני–שלישי<br><span dir="ltr">8–9.2.2027</span></span><em dir="ltr">15:00</em></li>
+              <li><b>מחול</b><span>יום שלישי<br><span dir="ltr">9.2.2027</span></span><em dir="ltr">16:00</em></li>
+            </ul>
+          </article>
+          <article class="ex-card sci">
+            <div class="ex-top"><span class="ex-ic" aria-hidden="true">🔬</span><div><h4>כיתה מדעית</h4><p>קורס הכנה בן שלושה ימים, ואחריו מבחן והצגת תוצר</p></div></div>
             <ol class="tl">
-              <li><b>קורס הכנה · שלושה ימים</b><span>ימים ראשון–שלישי, <span dir="ltr">14–16.2.2027</span></span><span class="hr">13:30–15:45</span></li>
-              <li><b>מבחן והצגת תוצר</b><span>יום רביעי, <span dir="ltr">17.2.2027</span></span></li>
+              <li><b>קורס הכנה · שלושה ימים</b><span>ימים ראשון–שלישי<br><span dir="ltr">14–16.2.2027</span></span><span class="hr">13:30–15:45</span></li>
+              <li><b>מבחן והצגת תוצר</b><span>יום רביעי<br><span dir="ltr">17.2.2027</span></span></li>
             </ol>
-          </div>
-
-          <div class="pane" id="paneDet" hidden>
-            <h3 class="stp"><span>3</span>פרטים ליצירת קשר</h3>
-            <label for="parent">שם מלא של ההורה</label>
-            <input id="parent" name="parent" autocomplete="name" required>
-            <label for="child">שם התלמיד/ה</label>
-            <input id="child" name="child" required>
-            <div class="row2">
-              <div><label for="school">בית הספר הנוכחי</label><input id="school" name="school" required></div>
-              <div><label for="phone">טלפון</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required></div>
-            </div>
-            <div class="sumr" id="regSum"></div>
-            <label class="pv-ok"><input type="checkbox" name="consent"><span>קראתי את <a href="./#privacy" target="_blank" rel="noopener">מדיניות הפרטיות</a> ואני מסכים/ה שהפרטים ישמשו לתהליך ההרשמה והקבלה.</span></label>
-            <button class="btn btn-primary send" type="submit">שליחת הרשמה</button>
-            <p class="fine">הפרטים יישלחו למזכירות בית הספר וישמשו רק לתהליך הרישום. אין חובה חוקית למסור אותם, אך בלעדיהם לא נוכל לטפל בהרשמה.</p>
-          </div>
-          <div class="thanks" id="formMsg" role="status"></div>
+          </article>
         </div>
-        <div class="done-box" role="status" aria-live="polite">
-          <div class="big">🌱</div>
-          <h3>תודה! ההרשמה התקבלה</h3>
-          <p id="doneWhen">נחזור אליכם בהקדם עם כל הפרטים.</p>
-          <a class="btn btn-ghost" href="./">בינתיים, לאתר בית הספר</a>
-        </div>
-      </form></div>
+        <p class="ex-note">ההרשמה למבחנים מתבצעת באתר העירייה. לשאלות: מזכירות בית הספר, <a href="tel:+97246928060" dir="ltr" style="white-space:nowrap">04-6928060</a>.</p>
+      </div></div>
     </div>
   </section>
 </main>
@@ -344,104 +342,6 @@
   </div>
 </footer>
 
-<a class="btn btn-primary float-cta" id="floatCta" href="#register">להרשמה</a>
 
-<script>
-  // ===== לאן נשלחים הרישומים – להחליף לכתובת המייל שתקבל את הפניות =====
-  const LEADS_TO='arts-sc-tc@darcaschools.co.il';
-
-  // מאיפה הגיעו (למשל ?src=a4 בברקוד) – נשמר ונשלח עם הטופס
-  const SRC=new URLSearchParams(location.search).get('src')||'אתר';
-
-  const f=document.getElementById('leadForm'), msg=document.getElementById('formMsg');
-  const pA=document.getElementById('paneArt'), pS=document.getElementById('paneSci'), pD=document.getElementById('paneDet'), sum=document.getElementById('regSum');
-  const SCI_WHEN='קורס הכנה: ימים ראשון–שלישי, ⁦14–16.2.2027⁩, בשעות ⁦13:30–15:45⁩. מבחן והצגת תוצר: יום רביעי, 17.2.2027';
-  const sel=n=>{const x=f.querySelector('input[name='+n+']:checked');return x||null;};
-  function regInfo(){
-    const t=sel('track'); if(!t) return null;
-    if(t.value==='sci') return {track:'כיתה מדעית',field:'',when:SCI_WHEN};
-    const fl=sel('field'); return {track:'כיתת אמנויות',field:fl?fl.value:'',when:fl?fl.dataset.when:''};
-  }
-  function upd(){
-    const t=sel('track');
-    pA.hidden=!(t&&t.value==='art'); pS.hidden=!(t&&t.value==='sci');
-    const ready=t&&(t.value==='sci'||sel('field'));
-    pD.hidden=!ready;
-    const i=regInfo();
-    sum.textContent=ready&&i?('נרשמים ל'+i.track+(i.field?' · מבחן ב'+i.field+': '+i.when:'')):'';
-    msg.style.display='none';
-  }
-  f.addEventListener('change',e=>{
-    if(e.target.name==='track'){ f.querySelectorAll('input[name=field]').forEach(x=>x.checked=false); upd(); (sel('track').value==='art'?pA:pS).scrollIntoView({behavior:'smooth',block:'nearest'}); }
-    else if(e.target.name==='field'){ upd(); pD.scrollIntoView({behavior:'smooth',block:'nearest'}); }
-  });
-  const phoneOk=p=>/^0\d{8,9}$/.test(p.replace(/[\s\-()]/g,'').replace(/^\+?972/,'0'));
-  const err=t=>{msg.textContent=t; msg.classList.add('err'); msg.style.display='block';};
-  f.addEventListener('submit',async e=>{
-    e.preventDefault();
-    const v=n=>f.elements[n].value.trim(), btn=f.querySelector('button[type=submit]');
-    if(v('_honey')) return;
-    msg.style.display='none'; msg.classList.remove('err');
-    const i=regInfo();
-    if(!i) return err('נא לבחור לאיזו כיתה נרשמים.');
-    if(i.track==='כיתת אמנויות'&&!i.field) return err('נא לבחור את תחום המבחן.');
-    const miss=['parent','child','school','phone'].find(n=>!v(n));
-    if(miss){ f.elements[miss].focus(); return err('נא למלא את כל השדות.'); }
-    if(!phoneOk(v('phone'))){ f.elements.phone.focus(); return err('נראה שמספר הטלפון לא תקין.'); }
-    if(!f.elements.consent.checked){ f.elements.consent.focus(); return err('נא לאשר את מדיניות הפרטיות.'); }
-    btn.disabled=true; const lbl=btn.textContent; btn.textContent='שולח…';
-    // תוכן המייל למזכירות (סקיצה א׳ – טבלה). תאריכים במילים כדי שתוכנות מייל לא יהפכו טווחים.
-    const MAILD={'אמנות':['🖌️','יום רביעי, 3 בפברואר 2027, בשעה 14:00','3 בפברואר'],
-                 'מוזיקה':['🎵','ימים שני–שלישי, 8 ו־9 בפברואר 2027, בשעה 15:00','8 ו־9 בפברואר'],
-                 'מחול':['💃','יום שלישי, 9 בפברואר 2027, בשעה 16:00','9 בפברואר']};
-    const now=new Date(), p2=n=>String(n).padStart(2,'0');
-    const sentAt=now.getDate()+'.'+(now.getMonth()+1)+'.'+now.getFullYear()+', '+p2(now.getHours())+':'+p2(now.getMinutes());
-    const data={}; let subj;
-    if(i.field){
-      const md=MAILD[i.field];
-      data['🎨 כיתה']='כיתת אמנויות';
-      data[md[0]+' תחום המבחן']=i.field;
-      data['📅 מועד המבחן']=md[1];
-      subj='🎨 הרשמה למבחן – '+i.field+' – '+v('child')+' ('+md[2]+')';
-    }else{
-      data['🔬 כיתה']='כיתה מדעית';
-      data['📅 קורס הכנה']='ימים ראשון–שלישי, 14 עד 16 בפברואר 2027, בשעות 13:30 עד 15:45';
-      data['📝 מבחן והצגת תוצר']='יום רביעי, 17 בפברואר 2027';
-      subj='🔬 הרשמה לכיתה המדעית – '+v('child')+' (קורס מ־14 בפברואר)';
-    }
-    data['🧒 שם התלמיד/ה']=v('child');
-    data['👤 שם ההורה']=v('parent');
-    data['📞 טלפון']=v('phone');
-    data['🏫 בית ספר נוכחי']=v('school');
-    data['🕒 נשלח']=sentAt;
-    if(SRC!=='אתר') data['📍 מקור']=SRC;
-    const done=()=>{
-      document.getElementById('doneWhen').textContent=(i.field?'מבחן ב'+i.field+': '+i.when:i.when)+'. נשמח לראותכם!';
-      f.classList.add('sent'); f.scrollIntoView({behavior:'smooth',block:'center'});
-    };
-    const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),30000);
-    try{
-      // no-cors: הבקשה נשלחת לשירות, והדפדפן לא חוסם אותה גם אם השירות לא מחזיר הרשאת קריאה.
-      // אם הבקשה הגיעה לשרת – ההרשמה התקבלה (כך אושר בפועל במייל של בית הספר).
-      await fetch('https://formsubmit.co/ajax/'+LEADS_TO,{method:'POST',mode:'no-cors',signal:ctl.signal,
-        body:new URLSearchParams(Object.assign({},data,{_subject:subj,_template:'table',_captcha:'false'}))});
-      done();
-    }catch(x){
-      try{console.warn('reg send failed:',x&&x.message||x)}catch(e){}
-      // גיבוי: אם השליחה האוטומטית לא עברה – שליחה בלחיצה דרך אפליקציית המייל, עם כל הפרטים
-      const body=Object.entries(data).map(([k,val])=>k+': '+val).join('\n');
-      const mail='mailto:'+LEADS_TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
-      msg.classList.add('err');
-      msg.innerHTML='השליחה האוטומטית לא הצליחה כרגע. אפשר להשלים את ההרשמה בלחיצה אחת דרך המייל – כל הפרטים כבר ימולאו:<br><a class="btn btn-primary mail-fb" href="'+mail+'">שליחת ההרשמה במייל</a><br>או להתקשר למזכירות: <a href="tel:+97246928060">04-6928060</a><small class="why-err">פרטים טכניים: '+(x&&x.name==='AbortError'?'אין תשובה משירות השליחה (עברו 30 שניות)':String(x&&x.message||x).replace(/[<>&]/g,''))+'</small>';
-      msg.style.display='block';
-      const mb=msg.querySelector('.mail-fb'); if(mb) mb.addEventListener('click',()=>setTimeout(done,600));
-    }finally{ clearTimeout(tm); }
-    btn.disabled=false; btn.textContent=lbl;
-  });
-
-  // הכפתור הצף בנייד נעלם כשהטופס על המסך
-  const cta=document.getElementById('floatCta');
-  new IntersectionObserver(es=>es.forEach(x=>cta.classList.toggle('hide',x.isIntersecting))).observe(document.getElementById('register'));
-</script>
 </body>
 </html>
