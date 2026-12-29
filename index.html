@@ -2643,7 +2643,6 @@
   function renderStaff(){
     sub.innerHTML=head('staff')+`<div class="container st-wrap">
       ${STAFF.map(([g,l])=>`<div class="st-group"><h2>${g}</h2><div class="st-grid">${l.map(([n,r])=>staffCard(n,r)).join('')}</div></div>`).join('')}
-      <p class="st-note">לפניות לאנשי הצוות – דרך מערכת המשו"ב. מענה יינתן תוך 24 שעות בימים א׳–ה׳.</p>
       ${backTo('staff')}</div>`+siblings('staff');
   }
   // ===== לוח צלצולים (ימים א׳–ו׳) =====
