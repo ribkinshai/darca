@@ -389,8 +389,31 @@
     if(!phoneOk(v('phone'))){ f.elements.phone.focus(); return err('נראה שמספר הטלפון לא תקין.'); }
     if(!f.elements.consent.checked){ f.elements.consent.focus(); return err('נא לאשר את מדיניות הפרטיות.'); }
     btn.disabled=true; const lbl=btn.textContent; btn.textContent='שולח…';
-    const data={'כיתה':i.track,'תחום מבחן':i.field||'—','מועדים':i.when.replace(/[\u2066\u2069]/g,''),'שם ההורה':v('parent'),'שם התלמיד/ה':v('child'),'בית ספר נוכחי':v('school'),'טלפון':v('phone'),'מקור':SRC};
-    const subj='הרשמה – '+i.track+(i.field?' ('+i.field+')':'')+' – '+v('child');
+    // תוכן המייל למזכירות (סקיצה א׳ – טבלה). תאריכים במילים כדי שתוכנות מייל לא יהפכו טווחים.
+    const MAILD={'אמנות':['🖌️','יום רביעי, 3 בפברואר 2027, בשעה 14:00','3 בפברואר'],
+                 'מוזיקה':['🎵','ימים שני–שלישי, 8 ו־9 בפברואר 2027, בשעה 15:00','8 ו־9 בפברואר'],
+                 'מחול':['💃','יום שלישי, 9 בפברואר 2027, בשעה 16:00','9 בפברואר']};
+    const now=new Date(), p2=n=>String(n).padStart(2,'0');
+    const sentAt=now.getDate()+'.'+(now.getMonth()+1)+'.'+now.getFullYear()+', '+p2(now.getHours())+':'+p2(now.getMinutes());
+    const data={}; let subj;
+    if(i.field){
+      const md=MAILD[i.field];
+      data['🎨 כיתה']='כיתת אמנויות';
+      data[md[0]+' תחום המבחן']=i.field;
+      data['📅 מועד המבחן']=md[1];
+      subj='🎨 הרשמה למבחן – '+i.field+' – '+v('child')+' ('+md[2]+')';
+    }else{
+      data['🔬 כיתה']='כיתה מדעית';
+      data['📅 קורס הכנה']='ימים ראשון–שלישי, 14 עד 16 בפברואר 2027, בשעות 13:30 עד 15:45';
+      data['📝 מבחן והצגת תוצר']='יום רביעי, 17 בפברואר 2027';
+      subj='🔬 הרשמה לכיתה המדעית – '+v('child')+' (קורס מ־14 בפברואר)';
+    }
+    data['🧒 שם התלמיד/ה']=v('child');
+    data['👤 שם ההורה']=v('parent');
+    data['📞 טלפון']=v('phone');
+    data['🏫 בית ספר נוכחי']=v('school');
+    data['🕒 נשלח']=sentAt;
+    if(SRC!=='אתר') data['📍 מקור']=SRC;
     const done=()=>{
       document.getElementById('doneWhen').textContent=(i.field?'מבחן ב'+i.field+': '+i.when:i.when)+'. נשמח לראותכם!';
       f.classList.add('sent'); f.scrollIntoView({behavior:'smooth',block:'center'});
