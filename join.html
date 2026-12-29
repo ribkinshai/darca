@@ -209,6 +209,7 @@
   .reg-only .ro-ic{flex:none;width:34px;height:34px;border-radius:50%;background:var(--wine);color:#fff;font-weight:800;font-size:1.15rem;display:grid;place-items:center}
   .reg-only p{margin:0;font-size:1.05rem;line-height:1.55;color:var(--ink)}
   .reg-only b{color:var(--wine)}
+  .reg-only .ro-link{color:var(--wine);font-weight:700;text-decoration:underline;text-underline-offset:3px}
   @media (max-width:560px){.reg-only{padding:12px 14px;gap:10px}.reg-only p{font-size:.97rem}}
   .pv-ok{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:.9rem;line-height:1.5;margin:0 0 14px;cursor:pointer}
   .pv-ok input{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:var(--wine)}
@@ -269,8 +270,8 @@
 <main>
   <section class="reg-band" id="register">
     <div class="container">
-      <div class="sec-head center reg-head"><span class="reg-badge">ההרשמה פתוחה · מבחנים בפברואר 2027</span><h2>הרשמה לשנה הבאה</h2><p>בחרו את הכיתה שאליה נרשמים, ונציג לכם את המועדים הרלוונטיים.</p></div>
-      <div class="reg-only" role="note"><span class="ro-ic" aria-hidden="true">!</span><p><b>שימו לב:</b> ההרשמה בדף זה מיועדת <b>אך ורק</b> למועמדים <b>לכיתת האמנויות</b> או <b>לכיתה המדעית</b>.</p></div>
+      <div class="sec-head center reg-head"><span class="reg-badge">ההרשמה פתוחה · מבחנים בפברואר 2027</span><h2>הרשמה למבחני המיון</h2><p>בחרו את הכיתה שאליה נרשמים, ונציג לכם את המועדים הרלוונטיים.</p></div>
+      <div class="reg-only" role="note"><span class="ro-ic" aria-hidden="true">!</span><p><b>שימו לב:</b> ההרשמה לבית הספר מתבצעת דרך אתר העירייה, <a class="ro-link" href="https://edu.onecity.co.il/edu-registration-site/intro?customerId=521000" target="_blank" rel="noopener">בקישור הזה</a>.<br>הרישום בדף זה הוא <b>אך ורק</b> למבחנים <b>לכיתת האמנויות</b> ו<b>לכיתה המדעית</b>.</p></div>
       <div class="reg-frame"><form id="leadForm" class="regf" novalidate>
         <div class="fields">
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
