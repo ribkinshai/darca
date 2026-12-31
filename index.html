@@ -3,7 +3,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="20261231122907">
+<meta name="build" content="20261231123304">
 <script>
 /* מניעת תצוגה ישנה מהמטמון: אם יצאה גרסה חדשה – טוענים אותה */
 (function(){try{
@@ -3187,7 +3187,7 @@
   /* ===== סרגל תחתון בטלפון ===== */
   .mbar{display:none}
   @media (max-width:700px){
-    .mbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:66;display:flex;justify-content:space-around;align-items:flex-end;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:22px;box-shadow:0 10px 30px rgba(60,10,30,.22);padding:8px 4px}
+    .mbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:66;display:flex;justify-content:space-around;align-items:flex-end;background:#fff;border-radius:22px;transform:translateZ(0);-webkit-transform:translateZ(0);will-change:transform;box-shadow:0 10px 30px rgba(60,10,30,.22);padding:8px 4px}
     .mbar a,.mbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;font-size:.72rem;font-weight:700;color:#6b5a62;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
     .mbar i{font-style:normal;font-size:1.2rem;line-height:1.1}
     .mbar .on{color:var(--wine)}
@@ -3201,7 +3201,7 @@
   }
   /* ===== אנימציות כניסה ===== */
   @media (prefers-reduced-motion:no-preference){
-    .rv{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+    .rv{opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
     .rv.in{opacity:1;transform:none}
   }
 </style>
@@ -3297,11 +3297,11 @@
   /* ----- אנימציות כניסה ----- */
   if(!reduce&&'IntersectionObserver' in window){
     const SEL='.sec-head, .cards > .card, .stat, .st-card, .gp-card, .lab, .ex-cal, .tr-card, .motto';
-    const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ const el=x.target; el.classList.add('in'); io.unobserve(el); setTimeout(()=>{ el.classList.remove('rv','in'); el.style.transitionDelay=''; },1100); } }),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ const el=x.target; el.classList.add('in'); io.unobserve(el); setTimeout(()=>{ el.classList.remove('rv','in'); el.style.transitionDelay=''; },1100); } }),{threshold:0,rootMargin:'0px 0px 120px 0px'});
     const scan=root=>{ (root||document).querySelectorAll(SEL).forEach(el=>{ if(el.dataset.rv||el.closest('.srch,.pp,.ex-tip')) return; el.dataset.rv=1;
       const r=el.getBoundingClientRect(); if(r.top<innerHeight&&r.bottom>0){ return; } // מה שכבר על המסך – בלי הסתרה
       const sib=el.parentElement?[...el.parentElement.children].filter(c=>c.matches(SEL)):[]; const i=Math.max(0,sib.indexOf(el));
-      el.style.transitionDelay=Math.min(i%4,3)*90+'ms'; el.classList.add('rv'); io.observe(el); }); };
+      el.style.transitionDelay=Math.min(i%4,3)*70+'ms'; el.classList.add('rv'); io.observe(el); }); };
     scan();
     let tm; new MutationObserver(()=>{ clearTimeout(tm); tm=setTimeout(()=>scan(document.getElementById('subpage')||document),60); }).observe(document.body,{childList:true,subtree:true});
   }
