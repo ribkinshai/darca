@@ -3,7 +3,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="20261231115614">
+<meta name="build" content="20261231122037">
 <script>
 /* מניעת תצוגה ישנה מהמטמון: אם יצאה גרסה חדשה – טוענים אותה */
 (function(){try{
@@ -3167,5 +3167,155 @@
 </script>
 <script>/* גובה הפתיח נקבע פעם אחת (ומחדש רק כשרוחב המסך משתנה), כדי שלא יקפוץ כשסרגל הכתובת בטלפון נעלם בגלילה */
 (function(){var w=0,de=document.documentElement;function f(force){var h=document.querySelector('header');if(!h)return;if(!force&&innerWidth===w)return;if(scrollY>5&&w)return;w=innerWidth;de.style.setProperty('--hh',h.offsetHeight+'px');de.style.setProperty('--heroh',(innerHeight-h.offsetHeight)+'px')}f(true);addEventListener('resize',function(){f(false)});addEventListener('load',function(){if(scrollY<5)f(true)})})();</script>
+<style>
+  /* ===== חיפוש באתר ===== */
+  .s-ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--wine);border:1.5px solid var(--coral);cursor:pointer;padding:0;transition:transform .15s,background .15s}
+  .s-ic:hover,.s-ic:focus-visible{transform:scale(1.08);background:var(--blush)}
+  .s-ic svg{width:16px;height:16px}
+  @media (max-width:560px){.s-ic{width:28px;height:28px}.s-ic svg{width:14px;height:14px}}
+  .srch{position:fixed;inset:0;z-index:250;background:rgba(40,10,25,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:flex-start;padding:min(80px,10vh) 14px 14px}
+  .srch[hidden]{display:none}
+  .srch .box{width:min(640px,100%);max-height:calc(100dvh - 100px);display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.3);overflow:hidden}
+  .srch .in{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line)}
+  .srch .in svg{width:20px;height:20px;color:var(--wine);flex:none}
+  .srch input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:1.12rem;background:transparent;color:var(--ink);padding:6px 0}
+  .srch input,.srch input:focus{border:0!important;box-shadow:none!important;outline:0!important;-webkit-appearance:none;appearance:none;border-radius:0}
+  .srch input::-webkit-search-cancel-button{display:none}
+  @media (hover:none){.srch .x{font-size:0}.srch .x::after{content:'✕';font-size:1rem}}
+  .srch .x{font:inherit;border:1px solid #ddd;background:#fff;border-radius:6px;padding:2px 8px;color:#999;font-size:.8rem;cursor:pointer}
+  .srch .res{overflow-y:auto;padding-bottom:8px}
+  .srch .grp{padding:10px 18px 4px;font-size:.78rem;font-weight:800;color:#a08f97}
+  .srch .r{display:flex;align-items:center;gap:12px;padding:10px 18px;color:var(--ink);text-decoration:none;cursor:pointer}
+  .srch .r.on,.srch .r:hover{background:var(--blush)}
+  .srch .r i{font-style:normal;width:36px;height:36px;border-radius:10px;background:var(--peach);display:grid;place-items:center;flex:none;overflow:hidden}
+  .srch .r i img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+  .srch .r div{flex:1;min-width:0}.srch .r small{display:block;color:#8a7a82;font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .srch .r em{font-style:normal;color:#bbb}
+  .srch mark{background:#ffe1c9;color:inherit;border-radius:3px;padding:0 1px}
+  .srch .none{padding:22px 18px;color:#8a7a82}
+  .st-card.flash{animation:stFlash 2.2s ease}
+  @keyframes stFlash{0%,60%{box-shadow:0 0 0 4px var(--coral),0 12px 26px rgba(122,13,51,.15)}100%{box-shadow:0 6px 18px rgba(122,13,51,.06)}}
+  /* ===== סרגל תחתון בטלפון ===== */
+  .mbar{display:none}
+  @media (max-width:700px){
+    .mbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:66;display:flex;justify-content:space-around;align-items:flex-end;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:22px;box-shadow:0 10px 30px rgba(60,10,30,.22);padding:8px 4px}
+    .mbar a,.mbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;font-size:.72rem;font-weight:700;color:#6b5a62;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
+    .mbar i{font-style:normal;font-size:1.2rem;line-height:1.1}
+    .mbar .on{color:var(--wine)}
+    .mbar .reg{color:var(--wine)}
+    .mbar .reg i{width:50px;height:50px;margin-top:-26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,var(--wine),#d8452e);color:#fff;box-shadow:0 6px 16px rgba(158,18,67,.4);border:4px solid #fff;font-size:1.1rem}
+    body{padding-bottom:84px}
+    #home .hero{min-height:calc(var(--heroh,calc(100svh - 85px)) - 84px)}
+    .a11y-btn{bottom:96px}.a11y-panel{bottom:160px;max-height:calc(100vh - 190px)}
+    .bot:not(.open){bottom:96px}.to-top{bottom:160px}
+  }
+  /* ===== אנימציות כניסה ===== */
+  @media (prefers-reduced-motion:no-preference){
+    .rv{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+    .rv.in{opacity:1;transform:none}
+  }
+</style>
+<script>
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
+  /* ----- חיפוש ----- */
+  const hs=document.querySelector('.head-social');
+  if(hs){ hs.insertAdjacentHTML('afterbegin',`<button type="button" class="s-ic" aria-label="חיפוש באתר" title="חיפוש באתר (/)">${SV}</button>`); }
+  document.body.insertAdjacentHTML('beforeend',`<div class="srch" hidden role="dialog" aria-modal="true" aria-label="חיפוש באתר"><div class="box"><div class="in">${SV}<input type="search" placeholder="מה תרצו למצוא? מורה, מגמה, מבחן…" aria-label="חיפוש באתר" autocomplete="off"><button type="button" class="x" aria-label="סגירת החיפוש">Esc</button></div><div class="res" role="listbox"></div></div></div>`);
+  const ov=document.querySelector('.srch'), inp=ov.querySelector('input'), res=ov.querySelector('.res');
+  const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const norm=t=>String(t||'').replace(/[\u0591-\u05C7]/g,'').replace(/[״"׳']/g,'').toLowerCase();
+  const strip=h=>String(h||'').replace(/<[^>]+>/g,' ');
+  let last=null, sel=0, items=[];
+  const hl=(t,q)=>{ t=String(t||''); const n=norm(t), i=n.indexOf(q); if(i<0||!q) return esc(t);
+    // מיפוי מיקום בטקסט המנורמל לטקסט המקורי
+    let a=-1,b=-1,k=0; for(let j=0;j<t.length;j++){ if(norm(t[j])==='') continue; if(k===i) a=j; k++; if(k===i+q.length){ b=j+1; break; } }
+    return a<0||b<0?esc(t):esc(t.slice(0,a))+'<mark>'+esc(t.slice(a,b))+'</mark>'+esc(t.slice(b)); };
+  function search(raw){
+    const q=norm(raw.trim()); sel=0; items=[];
+    if(q.length<2){ res.innerHTML=q?'':'<div class="none">אפשר לחפש מורה, מגמה, מקצוע, שכבה או מבחן.</div>'; return; }
+    const E=Object.entries(NODES).filter(([k,n])=>n.title&&!n.href);
+    const t1=E.filter(([k,n])=>norm(n.title).includes(q));
+    const t2=E.filter(([k,n])=>!norm(n.title).includes(q)&&(norm(n.desc).includes(q)||norm(n.tag).includes(q)||(typeof GRADE_PAGES!=='undefined'&&GRADE_PAGES[k]&&norm(strip(JSON.stringify(GRADE_PAGES[k]))).includes(q))));
+    const ws=t=>norm(t).split(/[\s\-–·,()]+/).some(w=>w.startsWith(q));
+    t1.sort((a,b)=>ws(b[1].title)-ws(a[1].title));
+    const pages=[...t1,...t2].slice(0,5);
+    const ppl=[]; (typeof STAFF!=='undefined'?STAFF:[]).forEach(g=>g[1].forEach(([n,r])=>{ if((norm(n).includes(q)||norm(r).includes(q))&&!ppl.some(p=>p[0]===n)) ppl.push([n,r]); }));
+    ppl.sort((a,b)=>(norm(b[0]).includes(q))-(norm(a[0]).includes(q)));
+    const today=new Date().toISOString().slice(0,10);
+    const ex=((typeof EXAMS!=='undefined'&&EXAMS&&EXAMS.exams)||[]).filter(e=>norm(e.subject).includes(q)).sort((a,b)=>((a.date<today)-(b.date<today))||a.date.localeCompare(b.date)).slice(0,4);
+    let h='';
+    const peopleFirst=ppl.some(p=>ws(p[0]))&&!pages.some(([k,n])=>ws(n.title));
+    if(pages.length){ h+='<div class="grp">דפים</div>'+pages.map(([k,n])=>{items.push({t:'p',id:k});return `<a class="r" href="#${esc(k)}" role="option"><i>📄</i><div>${hl(n.title,q)}<small>${esc(strip(n.desc||n.tag||''))}</small></div><em>←</em></a>`}).join(''); }
+    if(ppl.length){ const pp='<div class="grp">אנשי צוות</div>'+ppl.slice(0,5).map(([n,r])=>{items.push({t:'s',n});const ph=typeof PHOTOS!=='undefined'&&PHOTOS[n];return `<a class="r" href="#staff" data-person="${esc(n)}" role="option"><i>${ph?`<img src="${esc(ph)}" alt="">`:'👤'}</i><div>${hl(n,q)}<small>${hl(r,q)}</small></div><em>←</em></a>`}).join(''); if(peopleFirst){ h=pp+h; const pi=items.filter(x=>x.t==='s'); items=[...pi,...items.filter(x=>x.t!=='s')]; } else h+=pp; }
+    if(ex.length){ h+='<div class="grp">לוח מבחנים ואירועים</div>'+ex.map(e=>{items.push({t:'e'});return `<a class="r" href="#exams" role="option"><i>📅</i><div>${hl(e.subject,q)}<small>${e.date.split('-').reverse().join('.')}</small></div><em>←</em></a>`}).join(''); }
+    res.innerHTML=h||`<div class="none">לא נמצאו תוצאות עבור "${esc(raw.trim())}".</div>`;
+    mark();
+  }
+  const rows=()=>[...res.querySelectorAll('.r')];
+  const mark=()=>rows().forEach((r,i)=>{r.classList.toggle('on',i===sel); r.setAttribute('aria-selected',i===sel); if(i===sel) r.scrollIntoView({block:'nearest'});});
+  function open(){ last=document.activeElement; ov.hidden=false; document.body.style.overflow='hidden'; inp.value=''; search(''); inp.focus(); setTimeout(()=>{ if(document.activeElement!==inp) inp.focus(); },60); }
+  function close(){ ov.hidden=true; document.body.style.overflow=''; if(last&&last.focus) last.focus(); }
+  window.openSiteSearch=open;
+  document.addEventListener('click',e=>{ if(e.target.closest('.s-ic')){ e.preventDefault(); e.stopPropagation(); open(); } });
+  ov.addEventListener('click',e=>{
+    if(e.target===ov||e.target.closest('.x')) return close();
+    const r=e.target.closest('.r'); if(!r) return;
+    const person=r.dataset.person; close();
+    if(person){ setTimeout(()=>{ const c=[...document.querySelectorAll('.st-card')].find(x=>{const b=x.querySelector('b');return b&&b.textContent.trim()===person}); if(c){ c.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'}); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); } }, location.hash==='#staff'?50:500); }
+  });
+  inp.addEventListener('input',()=>search(inp.value));
+  ov.addEventListener('keydown',e=>{
+    const R=rows();
+    if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); }
+    else if(e.key==='ArrowDown'&&R.length){ e.preventDefault(); sel=(sel+1)%R.length; mark(); }
+    else if(e.key==='ArrowUp'&&R.length){ e.preventDefault(); sel=(sel-1+R.length)%R.length; mark(); }
+    else if(e.key==='Enter'&&R[sel]&&e.target===inp){ e.preventDefault(); R[sel].click(); }
+    else if(e.key==='Tab'){ const f=[inp,ov.querySelector('.x'),...R]; const i=f.indexOf(document.activeElement); if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()} else if(!e.shiftKey&&i===f.length-1){e.preventDefault();inp.focus()} }
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!ov.hidden){ e.preventDefault(); close(); return; }
+    if(e.key==='/'&&ov.hidden&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!document.activeElement.isContentEditable){ e.preventDefault(); open(); }
+  });
+
+  /* ----- סרגל תחתון בטלפון ----- */
+  document.body.insertAdjacentHTML('beforeend',`<nav class="mbar" aria-label="ניווט מהיר">
+    <a href="#top" data-k="home"><i aria-hidden="true">🏠</i>בית</a>
+    <a href="#exams" data-k="exams"><i aria-hidden="true">📅</i>לוח מבחנים</a>
+    <a href="join.html" class="reg" data-k="reg"><i aria-hidden="true">✏️</i>הרשמה</a>
+    <a href="#contact" data-k="contact"><i aria-hidden="true">📞</i>צור קשר</a>
+    <button type="button" data-k="menu" aria-label="פתיחת התפריט"><i aria-hidden="true">☰</i>תפריט</button></nav>`);
+  const bar=document.querySelector('.mbar');
+  bar.querySelector('[data-k="menu"]').addEventListener('click',e=>{ e.stopPropagation(); const b=document.querySelector('.burger'); if(b){ scrollTo(0,0); b.click(); } });
+  const setOn=()=>{ const h=location.hash.slice(1); const k=h==='exams'||/^exams/.test(h)?'exams':h==='contact'?'contact':(!h||h==='top'||!NODES[h])?'home':'';
+    bar.querySelectorAll('[data-k]').forEach(a=>{ const on=a.dataset.k===k; a.classList.toggle('on',on); if(a.tagName==='A'){ on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'); } }); };
+  addEventListener('hashchange',setOn); setOn();
+
+  /* ----- מספרים שרצים ----- */
+  const stats=[...document.querySelectorAll('.stats .stat b')];
+  if(stats.length&&!reduce&&'IntersectionObserver' in window){
+    stats.forEach(b=>{ b.dataset.to=b.textContent.trim(); b.style.fontVariantNumeric='tabular-nums'; });
+    const io=new IntersectionObserver(es=>es.forEach(x=>{ if(!x.isIntersecting) return; io.unobserve(x.target);
+      const b=x.target, to=parseInt(b.dataset.to,10); if(!to) return; const t0=performance.now(), D=1400;
+      const f=t=>{ const k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,3); b.textContent=Math.round(to*e); if(k<1) requestAnimationFrame(f); else b.textContent=b.dataset.to; };
+      b.textContent='0'; requestAnimationFrame(f); }),{threshold:.6});
+    stats.forEach(b=>io.observe(b));
+  }
+
+  /* ----- אנימציות כניסה ----- */
+  if(!reduce&&'IntersectionObserver' in window){
+    const SEL='.sec-head, .cards > .card, .stat, .st-card, .gp-card, .lab, .ex-cal, .tr-card, .motto';
+    const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ const el=x.target; el.classList.add('in'); io.unobserve(el); setTimeout(()=>{ el.classList.remove('rv','in'); el.style.transitionDelay=''; },1100); } }),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    const scan=root=>{ (root||document).querySelectorAll(SEL).forEach(el=>{ if(el.dataset.rv||el.closest('.srch,.pp,.ex-tip')) return; el.dataset.rv=1;
+      const r=el.getBoundingClientRect(); if(r.top<innerHeight&&r.bottom>0){ return; } // מה שכבר על המסך – בלי הסתרה
+      const sib=el.parentElement?[...el.parentElement.children].filter(c=>c.matches(SEL)):[]; const i=Math.max(0,sib.indexOf(el));
+      el.style.transitionDelay=Math.min(i%4,3)*90+'ms'; el.classList.add('rv'); io.observe(el); }); };
+    scan();
+    let tm; new MutationObserver(()=>{ clearTimeout(tm); tm=setTimeout(()=>scan(document.getElementById('subpage')||document),60); }).observe(document.body,{childList:true,subtree:true});
+  }
+})();
+</script>
+
 </body>
 </html>
