@@ -3,7 +3,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="20261231135949">
+<meta name="build" content="20261231140438">
 <script>
 /* מניעת תצוגה ישנה מהמטמון: אם יצאה גרסה חדשה – טוענים אותה */
 (function(){try{
@@ -1626,6 +1626,9 @@
     dr.querySelectorAll('a.ql-int').forEach(a=>a.addEventListener('click',()=>{dr.classList.remove('open');ov.classList.remove('open');trig.forEach(t=>t.setAttribute('aria-expanded',false));dr.setAttribute('aria-hidden',true);}));
   })();
 
+  (function(){ const t=document.querySelector('.to-top'), al=()=>{ const f=document.querySelector('.bot-fab'); if(!f||!t) return; const r=f.getBoundingClientRect(); if(!r.width) return;
+    t.style.right=Math.round(document.documentElement.clientWidth-r.right+(r.width-t.offsetWidth)/2)+'px'; };
+    addEventListener('load',al); addEventListener('resize',al); if(document.fonts) document.fonts.ready.then(al); setTimeout(al,600); })();
   document.querySelector('.to-top').addEventListener('click',()=>{ window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('a11y-nomotion')?'auto':'smooth'}); document.querySelector('.brand').focus({preventScroll:true}); });
 
   // ===== תפריט נגישות =====
@@ -3177,7 +3180,9 @@
   .srch input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:1.12rem;background:transparent;color:var(--ink);padding:6px 0}
   .srch input,.srch input:focus{border:0!important;box-shadow:none!important;outline:0!important;-webkit-appearance:none;appearance:none;border-radius:0}
   .srch input::-webkit-search-cancel-button{display:none}
-  @media (hover:none){.srch .x{font-size:0}.srch .x::after{content:'✕';font-size:1rem}}
+  .srch .x .xt{display:none}
+  @media (max-width:700px),(hover:none){.srch .x .xk{display:none}.srch .x .xt{display:inline;font-size:1rem}
+    .srch input{font-size:.95rem}.srch input::placeholder{font-size:.9rem}.srch .in{padding:10px 14px;gap:8px}}
   .srch .x{font:inherit;border:1px solid #ddd;background:#fff;border-radius:6px;padding:2px 8px;color:#999;font-size:.8rem;cursor:pointer}
   .srch .res{overflow-y:auto;padding-bottom:8px}
   .srch .grp{padding:10px 18px 4px;font-size:.78rem;font-weight:800;color:#a08f97}
@@ -3199,7 +3204,7 @@
   /* ----- חיפוש ----- */
   const hs=document.querySelector('.head-social');
   if(hs){ hs.insertAdjacentHTML('afterbegin',`<button type="button" class="s-ic" aria-label="חיפוש באתר" title="חיפוש באתר (/)">${SV}</button>`); }
-  document.body.insertAdjacentHTML('beforeend',`<div class="srch" hidden role="dialog" aria-modal="true" aria-label="חיפוש באתר"><div class="box"><div class="in">${SV}<input type="search" placeholder="מה תרצו למצוא? מורה, מגמה, מבחן…" aria-label="חיפוש באתר" autocomplete="off"><button type="button" class="x" aria-label="סגירת החיפוש">Esc</button></div><div class="res" role="listbox"></div></div></div>`);
+  document.body.insertAdjacentHTML('beforeend',`<div class="srch" hidden role="dialog" aria-modal="true" aria-label="חיפוש באתר"><div class="box"><div class="in">${SV}<input type="search" placeholder="מה תרצו למצוא? מורה, מגמה, מבחן…" aria-label="חיפוש באתר" autocomplete="off"><button type="button" class="x" aria-label="סגירת החיפוש"><span class="xk">Esc</span><span class="xt">✕</span></button></div><div class="res" role="listbox"></div></div></div>`);
   const ov=document.querySelector('.srch'), inp=ov.querySelector('input'), res=ov.querySelector('.res');
   const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const norm=t=>String(t||'').replace(/[\u0591-\u05C7]/g,'').replace(/[״"׳']/g,'').toLowerCase();
