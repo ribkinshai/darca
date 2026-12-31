@@ -3,7 +3,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="20261231142011">
+<meta name="build" content="20261231195443">
 <script>
 /* מניעת תצוגה ישנה מהמטמון: אם יצאה גרסה חדשה – טוענים אותה */
 (function(){try{
@@ -237,7 +237,17 @@
   .nc-tip .tip-head b{display:block;line-height:1.35}
   .nc-tip .tip-head span{display:block;margin-top:2px}
   .nc-tip-img{background:var(--blush);padding:12px;display:flex;justify-content:center}
-  .nc-tip-img img{display:block;max-width:100%;max-height:160px;width:auto;height:auto;object-fit:contain;border-radius:10px}
+  .nc-thumb{margin:-18px -20px 14px;border-start-start-radius:12px;border-start-end-radius:16px;overflow:hidden;background:var(--blush);display:flex;justify-content:center;padding:12px}
+  @media (min-width:760px){
+    .news>.nc-wimg:only-child{display:grid;grid-template-columns:minmax(260px,42%) 1fr;column-gap:28px;align-content:start;padding:0;overflow:hidden}
+    .news>.nc-wimg:only-child .nc-thumb{grid-row:1 / span 5;margin:0;border-radius:0;padding:18px;align-items:center}
+    .news>.nc-wimg:only-child>*:not(.nc-thumb){margin-inline-end:24px}
+    .news>.nc-wimg:only-child .nc-meta{margin-top:26px}
+    .news>.nc-wimg:only-child .nc-ex{-webkit-line-clamp:7;white-space:pre-line}
+    .news>.nc-wimg:only-child .nc-more{margin-bottom:24px}
+  }
+  .nc-thumb img{display:block;width:auto;max-width:100%;height:auto;max-height:440px;object-fit:contain;border-radius:10px;box-shadow:0 4px 14px rgba(122,13,51,.12)}
+  .nc-tip-img img{display:block;max-width:100%;max-height:min(60vh,520px);width:auto;height:auto;object-fit:contain;border-radius:10px}
   .nc-tip-body{max-height:220px;overflow:auto;padding:12px 16px 14px;color:var(--gray);font-size:.95rem}
   .nc-tip-body p{margin:0}
   .nc-link{display:inline-block;margin-top:10px;color:var(--wine);font-weight:700}
@@ -2255,10 +2265,11 @@
     const txt=(n.text||'').trim();
     const has=!!(n.img||n.link||txt.length>90||txt.includes('\n'));
     NBY[n.id||n.title]=n;
-    return `<article class="nc${has?' has':''}"${has?` tabindex="0" data-n="${nEsc(n.id||n.title)}"`:''}>
+    return `<article class="nc${has?' has':''}${n.img?' nc-wimg':''}"${has?` tabindex="0" data-n="${nEsc(n.id||n.title)}"`:''}>
+      ${n.img?`<div class="nc-thumb"><img src="${nEsc(safeU(n.img))}" alt="${nEsc(n.title)}" loading="lazy"></div>`:''}
       <div class="nc-meta">${nDate(n.start)}${n.tag?` · <b>${nEsc(n.tag)}</b>`:''}</div>
       <h3>${nEsc(n.title)}</h3>${txt?`<p class="nc-ex">${nEsc(txt)}</p>`:''}
-      ${has?`<span class="nc-more">${n.img?'📷 ':''}לפרטים נוספים</span>`:''}</article>`;
+      ${has?`<span class="nc-more">לפרטים נוספים</span>`:''}</article>`;
   }
   (function(){
     const tip=document.createElement('div'); tip.className='nc-tip'; tip.setAttribute('role','tooltip');
