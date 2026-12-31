@@ -3,7 +3,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="20261231140741">
+<meta name="build" content="20261231141632">
 <script>
 /* מניעת תצוגה ישנה מהמטמון: אם יצאה גרסה חדשה – טוענים אותה */
 (function(){try{
@@ -645,6 +645,12 @@
   /* רשתות חברתיות בפס העליון – בצבעי האתר */
   .nav .head-social .social{background:var(--coral);color:#fff;border:1px solid var(--coral)}
   .nav .head-social .social:hover{background:linear-gradient(135deg,var(--wine),var(--pink));color:#fff;border-color:transparent;transform:translateY(-2px)}
+  /* בטלפון (אין ריחוף): בלי מצב "לחוץ" שנתקע אחרי מעבר לפייסבוק/אינסטגרם */
+  @media (hover:none){
+    .nav .head-social .social:hover{background:var(--coral);border-color:var(--coral);transform:none}
+    .head-social .lang-en:hover{background:#fff;color:var(--wine);border-color:var(--coral)}
+    .s-ic:hover{transform:none;background:#fff}
+  }
   .waze{display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:3px 12px;border-radius:99px;background:var(--peach);color:var(--orange-dark);font-weight:500;text-decoration:none;font-size:.92rem}
   .waze::before{content:"🚗"}
   .waze:hover{background:var(--pink);color:#fff}
@@ -1205,7 +1211,7 @@
   .to-top{position:fixed;right:14px;bottom:78px;z-index:69;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;display:none;place-items:center;
     background:linear-gradient(135deg,var(--wine),var(--pink));box-shadow:0 8px 20px rgba(158,18,67,.3);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
   .to-top svg{width:26px;height:26px;fill:#fff}
-  @media (max-width:960px){ .to-top{display:grid} body.show-top .to-top{opacity:1;transform:none;pointer-events:auto} }
+  @media (max-width:960px){ .to-top{display:grid} body.show-top .to-top{opacity:1;transform:none;pointer-events:auto} body.show-top .to-top:active{transform:scale(.88);transition:transform .08s} }
   /* בטלפון/טאבלט: כפתור התפריט הראשי בצד ימין */
   @media (max-width:1300px){ .nav .burger{order:-1;margin-inline-end:4px} .nav .brand-wrap{margin-inline-end:auto} .nav .head-social{margin-inline-start:0;margin-inline-end:0} }
   /* ===== דבר ההנהלה ===== */
@@ -3207,7 +3213,10 @@
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
   /* ----- חיפוש ----- */
+  document.addEventListener('touchstart',()=>{},{passive:true}); // מפעיל את מצב הלחיצה (:active) גם באייפון
   const hs=document.querySelector('.head-social');
+  addEventListener('pageshow',()=>{ const a=document.activeElement; if(a&&a.closest&&a.closest('.head-social')) a.blur(); });
+  document.addEventListener('visibilitychange',()=>{ const a=document.activeElement; if(document.visibilityState==='visible'&&a&&a.closest&&a.closest('.head-social')) a.blur(); });
   if(hs){ hs.insertAdjacentHTML('afterbegin',`<button type="button" class="s-ic" aria-label="חיפוש באתר" title="חיפוש באתר (/)">${SV}</button>`); }
   document.body.insertAdjacentHTML('beforeend',`<div class="srch" hidden role="dialog" aria-modal="true" aria-label="חיפוש באתר"><div class="box"><div class="in">${SV}<input type="search" placeholder="מה תרצו למצוא? מורה, מגמה, מבחן…" aria-label="חיפוש באתר" autocomplete="off"><button type="button" class="x" aria-label="סגירת החיפוש"><span class="xk">Esc</span><span class="xt">✕</span></button></div><div class="res" role="listbox"></div></div></div>`);
   const ov=document.querySelector('.srch'), inp=ov.querySelector('input'), res=ov.querySelector('.res');
