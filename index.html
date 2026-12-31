@@ -3,7 +3,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="20261231122037">
+<meta name="build" content="20261231122907">
 <script>
 /* מניעת תצוגה ישנה מהמטמון: אם יצאה גרסה חדשה – טוענים אותה */
 (function(){try{
@@ -525,7 +525,8 @@
   .f-brand b{color:var(--wine)!important}
   .quick a{background:#fff;border:1px solid var(--line)}
   .quick a:hover{background:var(--peach)}
-  .copy{border-top-color:var(--line)}
+  .copy{border-top:0;margin-top:0;padding-top:0}
+  footer{padding-top:26px!important}
   .sp-head{background:linear-gradient(135deg,#fff3e3 0%,#ffe2c7 55%,#ffd3c2 100%);color:var(--ink)}
   .sp-head h1{color:var(--wine)}
   .crumbs a{color:var(--wine)}
@@ -1196,11 +1197,6 @@
   .bot-in button{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--wine);color:#fff;cursor:pointer;font-size:1rem;transform:scaleX(-1)}
   @media (max-width:640px){.bot-chips{gap:5px;padding:8px 6px}.bot-chips button{font-size:.78rem;padding:6px 9px}.bot{right:12px;bottom:12px}.bot-fab-t{display:none}.bot-fab{padding:14px}
     .bot.open{left:8px;right:8px;bottom:8px}.bot-panel{width:100%;height:min(560px,calc(100vh - 90px))}}
-  .to-top{bottom:84px!important}
-  .to-top{position:fixed;right:14px;bottom:14px;z-index:69;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;display:none;place-items:center;
-    background:linear-gradient(135deg,var(--wine),var(--pink));box-shadow:0 8px 20px rgba(158,18,67,.3);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
-  .to-top svg{width:26px;height:26px;fill:#fff}
-  @media (max-width:960px){ .to-top{display:grid} body.show-top .to-top{opacity:1;transform:none;pointer-events:auto} }
   /* בטלפון/טאבלט: כפתור התפריט הראשי בצד ימין */
   @media (max-width:1300px){ .nav .burger{order:-1;margin-inline-end:4px} .nav .brand-wrap{margin-inline-end:auto} .nav .head-social{margin-inline-start:0;margin-inline-end:0} }
   /* ===== דבר ההנהלה ===== */
@@ -1516,12 +1512,6 @@
 </main>
 
 <footer>
-  <div class="container f-grid">
-    <div>
-      <div class="f-brand"><img src="logo.png" alt=""><div><b style="color:#fff;font-size:1.1rem">דרכא לאמנויות ולמדעים</b><br>טירת כרמל</div></div>
-      <p>חטיבת ביניים ותיכון בטירת כרמל · בית ספר שש-שנתי ברשת דרכא. רואים את האדם, מעצבים דרך, יוצרים משמעות.</p>
-    </div>
-  </div>
   <div class="container copy">
     <span class="credit" dir="ltr">© m.s.r</span>
     <a href="#accessibility">הצהרת נגישות</a>
@@ -1551,7 +1541,7 @@
   </ul>
 </aside>
 
-<button class="to-top" type="button" aria-label="חזרה לראש הדף"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.5l-6.5 6.5 1.6 1.6L12 10.7l4.9 4.9 1.6-1.6z"/></svg></button>
+
 <!-- ===== תפריט נגישות ===== -->
 <button class="a11y-btn" type="button" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11yPanel">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.1"/><path d="M20 8.6l-5.2.9v4.1l1.7 7.5-1.9.4L13 14.2h-2l-1.6 7.3-1.9-.4 1.7-7.5V9.5L4 8.6l.3-1.9 7.7 1.3 7.7-1.3z"/></svg>
@@ -1631,7 +1621,6 @@
     dr.querySelectorAll('a.ql-int').forEach(a=>a.addEventListener('click',()=>{dr.classList.remove('open');ov.classList.remove('open');trig.forEach(t=>t.setAttribute('aria-expanded',false));dr.setAttribute('aria-hidden',true);}));
   })();
 
-  document.querySelector('.to-top').addEventListener('click',()=>{ window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('a11y-nomotion')?'auto':'smooth'}); document.querySelector('.brand').focus({preventScroll:true}); });
   // ===== תפריט נגישות =====
   (function(){
     const root=document.documentElement, btn=document.querySelector('.a11y-btn'), panel=document.getElementById('a11yPanel');
@@ -3205,9 +3194,10 @@
     .mbar .reg{color:var(--wine)}
     .mbar .reg i{width:50px;height:50px;margin-top:-26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,var(--wine),#d8452e);color:#fff;box-shadow:0 6px 16px rgba(158,18,67,.4);border:4px solid #fff;font-size:1.1rem}
     body{padding-bottom:84px}
+    footer{padding-bottom:70px!important}
     #home .hero{min-height:calc(var(--heroh,calc(100svh - 85px)) - 84px)}
     .a11y-btn{bottom:96px}.a11y-panel{bottom:160px;max-height:calc(100vh - 190px)}
-    .bot:not(.open){bottom:96px}.to-top{bottom:160px}
+    .bot:not(.open){bottom:96px}
   }
   /* ===== אנימציות כניסה ===== */
   @media (prefers-reduced-motion:no-preference){
@@ -3287,6 +3277,7 @@
     <a href="#contact" data-k="contact"><i aria-hidden="true">📞</i>צור קשר</a>
     <button type="button" data-k="menu" aria-label="פתיחת התפריט"><i aria-hidden="true">☰</i>תפריט</button></nav>`);
   const bar=document.querySelector('.mbar');
+  bar.querySelector('[data-k="home"]').addEventListener('click',()=>{ setTimeout(()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}),0); });
   bar.querySelector('[data-k="menu"]').addEventListener('click',e=>{ e.stopPropagation(); const b=document.querySelector('.burger'); if(b){ scrollTo(0,0); b.click(); } });
   const setOn=()=>{ const h=location.hash.slice(1); const k=h==='exams'||/^exams/.test(h)?'exams':h==='contact'?'contact':(!h||h==='top'||!NODES[h])?'home':'';
     bar.querySelectorAll('[data-k]').forEach(a=>{ const on=a.dataset.k===k; a.classList.toggle('on',on); if(a.tagName==='A'){ on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'); } }); };
