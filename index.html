@@ -3,7 +3,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="20261231195443">
+<meta name="build" content="20261231200610">
 <script>
 /* מניעת תצוגה ישנה מהמטמון: אם יצאה גרסה חדשה – טוענים אותה */
 (function(){try{
@@ -2267,7 +2267,7 @@
     NBY[n.id||n.title]=n;
     return `<article class="nc${has?' has':''}${n.img?' nc-wimg':''}"${has?` tabindex="0" data-n="${nEsc(n.id||n.title)}"`:''}>
       ${n.img?`<div class="nc-thumb"><img src="${nEsc(safeU(n.img))}" alt="${nEsc(n.title)}" loading="lazy"></div>`:''}
-      <div class="nc-meta">${nDate(n.start)}${n.tag?` · <b>${nEsc(n.tag)}</b>`:''}</div>
+      <div class="nc-meta">${n.when?nEsc(n.when):nDate(n.start)}${n.tag?` · <b>${nEsc(n.tag)}</b>`:''}</div>
       <h3>${nEsc(n.title)}</h3>${txt?`<p class="nc-ex">${nEsc(txt)}</p>`:''}
       ${has?`<span class="nc-more">לפרטים נוספים</span>`:''}</article>`;
   }
@@ -2278,7 +2278,7 @@
     let cur=null, t=null, watch=0, mx=null, my=null;
     document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY},{passive:true,capture:true});
     const fill=n=>{const full=nEsc((n.text||'').trim()).replace(/\n/g,'<br>');
-      tip.innerHTML=`<button class="nc-x" type="button" aria-label="סגירה">✕</button><div class="tip-head"><b>${nEsc(n.title)}</b><span>📅 ${nDate(n.start)}${n.tag?' · '+nEsc(n.tag):''}</span></div>
+      tip.innerHTML=`<button class="nc-x" type="button" aria-label="סגירה">✕</button><div class="tip-head"><b>${nEsc(n.title)}</b><span>📅 ${n.when?nEsc(n.when):nDate(n.start)}${n.tag?' · '+nEsc(n.tag):''}</span></div>
         ${n.img?`<div class="nc-tip-img"><img src="${nEsc(safeU(n.img))}" alt=""></div>`:''}<div class="nc-tip-body">${full?`<p>${full}</p>`:''}${n.link?`<a class="nc-link" href="${nEsc(safeU(n.link))}" target="_blank" rel="noopener">${nEsc(n.linkText||'לפרטים נוספים')} ←</a>`:''}</div>`;};
     const place=()=>{ if(!cur) return; const r=cur.getBoundingClientRect();
       if(innerWidth<600) return false;
