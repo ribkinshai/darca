@@ -3,7 +3,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="20261231141632">
+<meta name="build" content="20261231142011">
 <script>
 /* מניעת תצוגה ישנה מהמטמון: אם יצאה גרסה חדשה – טוענים אותה */
 (function(){try{
@@ -74,6 +74,10 @@
   :focus:not(:focus-visible){outline:none}
   /* תחושת לחיצה עדינה */
   button:active,.btn:active,[role="button"]:active{transform:scale(.96);transition:transform .08s}
+  .pressed{transform:scale(.92)!important;transition:transform .08s,background .08s,color .08s!important}
+  body.show-top .to-top.pressed{transform:scale(.86)!important}
+  .nav .head-social .social.pressed{background:linear-gradient(135deg,var(--wine),var(--pink))!important;border-color:transparent!important;color:#fff!important}
+  .head-social .lang-en.pressed,.s-ic.pressed{background:var(--wine)!important;color:#fff!important;border-color:var(--wine)!important}
 
   /* ===== Header ===== */
   header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -3213,7 +3217,11 @@
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
   /* ----- חיפוש ----- */
-  document.addEventListener('touchstart',()=>{},{passive:true}); // מפעיל את מצב הלחיצה (:active) גם באייפון
+  // אפקט לחיצה אמין בטלפון: מסמן את הכפתור לפחות 170ms גם בנגיעה מהירה
+  document.addEventListener('pointerdown',e=>{ const el=e.target.closest&&e.target.closest('button,.btn,.head-social a,.to-top,[role="button"]'); if(!el) return;
+    el.classList.add('pressed'); const t0=Date.now();
+    const up=()=>{ removeEventListener('pointerup',up,true); removeEventListener('pointercancel',up,true); setTimeout(()=>el.classList.remove('pressed'),Math.max(0,170-(Date.now()-t0))); };
+    addEventListener('pointerup',up,true); addEventListener('pointercancel',up,true); },{passive:true});
   const hs=document.querySelector('.head-social');
   addEventListener('pageshow',()=>{ const a=document.activeElement; if(a&&a.closest&&a.closest('.head-social')) a.blur(); });
   document.addEventListener('visibilitychange',()=>{ const a=document.activeElement; if(document.visibilityState==='visible'&&a&&a.closest&&a.closest('.head-social')) a.blur(); });
