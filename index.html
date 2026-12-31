@@ -3,7 +3,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="20261231123304">
+<meta name="build" content="20261231123913">
 <script>
 /* מניעת תצוגה ישנה מהמטמון: אם יצאה גרסה חדשה – טוענים אותה */
 (function(){try{
@@ -3199,11 +3199,6 @@
     .a11y-btn{bottom:96px}.a11y-panel{bottom:160px;max-height:calc(100vh - 190px)}
     .bot:not(.open){bottom:96px}
   }
-  /* ===== אנימציות כניסה ===== */
-  @media (prefers-reduced-motion:no-preference){
-    .rv{opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
-    .rv.in{opacity:1;transform:none}
-  }
 </style>
 <script>
 (function(){
@@ -3294,17 +3289,6 @@
     stats.forEach(b=>io.observe(b));
   }
 
-  /* ----- אנימציות כניסה ----- */
-  if(!reduce&&'IntersectionObserver' in window){
-    const SEL='.sec-head, .cards > .card, .stat, .st-card, .gp-card, .lab, .ex-cal, .tr-card, .motto';
-    const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ const el=x.target; el.classList.add('in'); io.unobserve(el); setTimeout(()=>{ el.classList.remove('rv','in'); el.style.transitionDelay=''; },1100); } }),{threshold:0,rootMargin:'0px 0px 120px 0px'});
-    const scan=root=>{ (root||document).querySelectorAll(SEL).forEach(el=>{ if(el.dataset.rv||el.closest('.srch,.pp,.ex-tip')) return; el.dataset.rv=1;
-      const r=el.getBoundingClientRect(); if(r.top<innerHeight&&r.bottom>0){ return; } // מה שכבר על המסך – בלי הסתרה
-      const sib=el.parentElement?[...el.parentElement.children].filter(c=>c.matches(SEL)):[]; const i=Math.max(0,sib.indexOf(el));
-      el.style.transitionDelay=Math.min(i%4,3)*70+'ms'; el.classList.add('rv'); io.observe(el); }); };
-    scan();
-    let tm; new MutationObserver(()=>{ clearTimeout(tm); tm=setTimeout(()=>scan(document.getElementById('subpage')||document),60); }).observe(document.body,{childList:true,subtree:true});
-  }
 })();
 </script>
 
