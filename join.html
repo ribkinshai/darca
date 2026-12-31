@@ -3,6 +3,19 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta name="build" content="20261231090459">
+<script>
+/* מניעת תצוגה ישנה מהמטמון: אם יצאה גרסה חדשה – טוענים אותה */
+(function(){try{
+  var my=document.querySelector('meta[name=build]').content, k='bchk:'+location.pathname;
+  fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+    var m=t.match(/<meta name="build" content="(\d+)">/); if(!m||m[1]===my) return;
+    if(sessionStorage.getItem(k)===m[1]) return; sessionStorage.setItem(k,m[1]);
+    location.replace(location.pathname+'?v='+m[1]+location.hash);
+  }).catch(function(){});
+}catch(e){}})();
+</script>
+
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://formsubmit.co https://*.formsubmit.co https://*.goatcounter.com https://api.github.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co https://*.formsubmit.co">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
