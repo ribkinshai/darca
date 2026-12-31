@@ -812,14 +812,6 @@
    "date": "2026-12-23"
   },
   {
-   "id": "g885444b61e",
-   "src": "gantt",
-   "type": "event",
-   "grade": "י",
-   "subject": "יציאה גליה עם מגמת אומנות",
-   "date": "2026-12-23"
-  },
-  {
    "id": "g90",
    "src": "gantt",
    "type": "event",
@@ -852,137 +844,6 @@
    "date": "2026-12-30"
   },
   {
-   "id": "g09cb3e9685",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ז",
-   "subject": "היסטוריה",
-   "date": "2026-12-31"
-  },
-  {
-   "id": "g9b68dfbb37",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ז",
-   "subject": "מועד ב",
-   "date": "2026-12-31",
-   "endDate": "2027-01-21"
-  },
-  {
-   "id": "g5fad4faf50",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ח",
-   "subject": "היסטוריה",
-   "date": "2026-12-31"
-  },
-  {
-   "id": "g723cef42cf",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ח",
-   "subject": "מועד ב",
-   "date": "2026-12-31",
-   "endDate": "2027-01-14"
-  },
-  {
-   "id": "gea574dbac8",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ט",
-   "subject": "היסטוריה",
-   "date": "2026-12-31"
-  },
-  {
-   "id": "g8bdcc7f214",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ט",
-   "subject": "מועד ב",
-   "date": "2026-12-31",
-   "endDate": "2027-01-14"
-  },
-  {
-   "id": "gc6f3a8ce38",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ז",
-   "subject": "לשון",
-   "date": "2027-01-03"
-  },
-  {
-   "id": "g66a2c7a49f",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ח",
-   "subject": "חיסונים ח1",
-   "date": "2027-01-03"
-  },
-  {
-   "id": "g4253751995",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ח",
-   "subject": "לשון",
-   "date": "2027-01-03"
-  },
-  {
-   "id": "gb03031b78c",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ט",
-   "subject": "לשון",
-   "date": "2027-01-03"
-  },
-  {
-   "id": "g245baf4136",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ח",
-   "subject": "חיסונים ח2",
-   "date": "2027-01-04"
-  },
-  {
-   "id": "gbcc8d43572",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ז",
-   "subject": "ספרות",
-   "date": "2027-01-05"
-  },
-  {
-   "id": "gbeaa092284",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ח",
-   "subject": "חיסונים ח3",
-   "date": "2027-01-05"
-  },
-  {
-   "id": "g3ffff2a6b8",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ח",
-   "subject": "ספרות",
-   "date": "2027-01-05"
-  },
-  {
-   "id": "gc4593cd61e",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ט",
-   "subject": "ספרות",
-   "date": "2027-01-05"
-  },
-  {
-   "id": "gcd5fd45e15",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ח",
-   "subject": "חיסונים ח4",
-   "date": "2027-01-06"
-  },
-  {
    "id": "gee152d109b",
    "src": "gantt",
    "type": "trip",
@@ -991,172 +852,12 @@
    "date": "2027-01-06"
   },
   {
-   "id": "gb04c0b1bf3",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ז",
-   "subject": "מדעים",
-   "date": "2027-01-07"
-  },
-  {
-   "id": "g7c8b847853",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ח",
-   "subject": "חיסונים ח5",
-   "date": "2027-01-07"
-  },
-  {
-   "id": "gcfcdcbc016",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ח",
-   "subject": "מדעים",
-   "date": "2027-01-07"
-  },
-  {
-   "id": "g82473f86a9",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ט",
-   "subject": "מדעים",
-   "date": "2027-01-07"
-  },
-  {
-   "id": "g16f1fce529",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "י",
-   "subject": "מועד ב מתמטיקה",
-   "date": "2027-01-07"
-  },
-  {
-   "id": "g6e94d55df3",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ז",
-   "subject": "אנגלית",
-   "date": "2027-01-10"
-  },
-  {
-   "id": "g4118d48114",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ח",
-   "subject": "אנגלית",
-   "date": "2027-01-10"
-  },
-  {
-   "id": "g32363ede61",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ט",
-   "subject": "אנגלית",
-   "date": "2027-01-10"
-  },
-  {
-   "id": "ged54def19c",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "י",
-   "subject": "מועד ב אנגלית",
-   "date": "2027-01-10"
-  },
-  {
-   "id": "g395a417be9",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ט",
-   "subject": "אזרחות",
-   "date": "2027-01-11"
-  },
-  {
    "id": "g92",
    "src": "gantt",
    "type": "event",
    "grade": "all",
    "subject": "ערב חשיפה לבוגרי ו",
    "date": "2027-01-12"
-  },
-  {
-   "id": "gaf24a0d5be",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ז",
-   "subject": "תנ\"ך",
-   "date": "2027-01-13"
-  },
-  {
-   "id": "gafe6fe8ce9",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ח",
-   "subject": "תנ\"ך",
-   "date": "2027-01-13"
-  },
-  {
-   "id": "g8f06b4c424",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ט",
-   "subject": "תנ\"ך",
-   "date": "2027-01-13"
-  },
-  {
-   "id": "g7c982fe741",
-   "src": "gantt",
-   "type": "event",
-   "grade": "י",
-   "subject": "מועד ב מוגברים גוש ב",
-   "date": "2027-01-13"
-  },
-  {
-   "id": "g99cf69840f",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ז",
-   "subject": "מתמטיקה",
-   "date": "2027-01-14"
-  },
-  {
-   "id": "g7aa1e13fc7",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ח",
-   "subject": "מתמטיקה",
-   "date": "2027-01-14"
-  },
-  {
-   "id": "gd52d872866",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ט",
-   "subject": "מתמטיקה",
-   "date": "2027-01-14"
-  },
-  {
-   "id": "g6417ed5e98",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "י",
-   "subject": "לשון",
-   "date": "2027-01-14"
-  },
-  {
-   "id": "g5873941448",
-   "src": "gantt",
-   "type": "event",
-   "grade": "י",
-   "subject": "מועד ב",
-   "date": "2027-01-14"
-  },
-  {
-   "id": "g8287e3700b",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ז",
-   "subject": "פיזיקה",
-   "date": "2027-01-17"
   },
   {
    "id": "g93",
@@ -1168,47 +869,6 @@
    "endDate": "2027-01-19"
   },
   {
-   "id": "g628ff59ef6",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "י",
-   "subject": "מועד ב ספרות",
-   "date": "2027-01-18"
-  },
-  {
-   "id": "ga5bb3f1f96",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ז",
-   "subject": "ערבית",
-   "date": "2027-01-19"
-  },
-  {
-   "id": "g05280b2a3c",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ח",
-   "subject": "מועד ב",
-   "date": "2027-01-19",
-   "endDate": "2027-01-21"
-  },
-  {
-   "id": "g7e152706aa",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ח",
-   "subject": "ערבית",
-   "date": "2027-01-19"
-  },
-  {
-   "id": "gf0c0e35bb0",
-   "src": "gantt",
-   "type": "event",
-   "grade": "י",
-   "subject": "מועד ב מוגברים גוש א",
-   "date": "2027-01-19"
-  },
-  {
    "id": "g94",
    "src": "gantt",
    "type": "event",
@@ -1218,86 +878,6 @@
    "topics": [
     "שעות 4-1"
    ]
-  },
-  {
-   "id": "g105308806c",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ז",
-   "subject": "היסטוריה",
-   "date": "2027-01-21"
-  },
-  {
-   "id": "gb3d06e0b47",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ז",
-   "subject": "מבצע דוגו",
-   "date": "2027-01-21"
-  },
-  {
-   "id": "gb9877e2181",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ח",
-   "subject": "היסטוריה",
-   "date": "2027-01-21"
-  },
-  {
-   "id": "g56c01c00f6",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ח",
-   "subject": "מבצע דוגו",
-   "date": "2027-01-21"
-  },
-  {
-   "id": "gd202cc0412",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "ט",
-   "subject": "היסטוריה",
-   "date": "2027-01-21"
-  },
-  {
-   "id": "g53f8f0b6db",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ט",
-   "subject": "מבצע דוגו",
-   "date": "2027-01-21"
-  },
-  {
-   "id": "g419a9adc1a",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ט",
-   "subject": "מועד ב",
-   "date": "2027-01-21"
-  },
-  {
-   "id": "ga3b3956e7b",
-   "src": "gantt",
-   "type": "exam",
-   "grade": "י",
-   "subject": "היסטוריה",
-   "date": "2027-01-21"
-  },
-  {
-   "id": "g0f5bd26a65",
-   "src": "gantt",
-   "type": "event",
-   "grade": "י",
-   "subject": "מבצע דוגו",
-   "date": "2027-01-21"
-  },
-  {
-   "id": "gb303ea66d1",
-   "src": "gantt",
-   "type": "event",
-   "grade": "י",
-   "subject": "מועד ב",
-   "date": "2027-01-21"
   },
   {
    "id": "g95",
@@ -1364,54 +944,6 @@
    "date": "2027-02-10"
   },
   {
-   "id": "gb9b20cc308",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ז",
-   "subject": "הרצאה ופעילות מדעי המחשב",
-   "date": "2027-02-11"
-  },
-  {
-   "id": "g502d4c1dde",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ז",
-   "subject": "ז1+ תלמידי העשרה מדמ\"ח",
-   "date": "2027-02-11"
-  },
-  {
-   "id": "g850cc8c0d5",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ח",
-   "subject": "הרצאה ופעילות מדעי המחשב",
-   "date": "2027-02-11"
-  },
-  {
-   "id": "g0eebe64381",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ח",
-   "subject": "תלמידי העשרה מדמ\"ח",
-   "date": "2027-02-11"
-  },
-  {
-   "id": "gbf35d1bdca",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ט",
-   "subject": "הרצאה ופעילות מדעי המחשב",
-   "date": "2027-02-11"
-  },
-  {
-   "id": "gb95f94ea51",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ט",
-   "subject": "תלמידי העשרה מדמ\"ח",
-   "date": "2027-02-11"
-  },
-  {
    "id": "g99",
    "src": "gantt",
    "type": "event",
@@ -1439,15 +971,6 @@
    "date": "2027-03-02"
   },
   {
-   "id": "gb5db99ad2c",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ט",
-   "subject": "שבוע הנערה- הרצאות לפי כיתות",
-   "date": "2027-03-07",
-   "endDate": "2027-03-10"
-  },
-  {
    "id": "g43c03e05c3",
    "src": "gantt",
    "type": "event",
@@ -1462,30 +985,6 @@
    "grade": "ט",
    "subject": "סדנת מיניות ט- ביחד",
    "date": "2027-03-09"
-  },
-  {
-   "id": "g3587c4aae7",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ז",
-   "subject": "שבוע הנערה- הרצאה ז1",
-   "date": "2027-03-10"
-  },
-  {
-   "id": "gb921c88d5d",
-   "src": "gantt",
-   "type": "event",
-   "grade": "ח",
-   "subject": "שבוע הנערה- הרצאות לפי כיתות",
-   "date": "2027-03-10"
-  },
-  {
-   "id": "gb7e0b8955d",
-   "src": "gantt",
-   "type": "event",
-   "grade": "י",
-   "subject": "שבוע הנערה- הרצאות לפי כיתות",
-   "date": "2027-03-10"
   },
   {
    "id": "g8a287d2954",
@@ -1542,6 +1041,30 @@
    "grade": "all",
    "subject": "חלוקת תעודות",
    "date": "2027-06-20"
+  },
+  {
+   "id": "hebweek27-1",
+   "type": "event",
+   "grade": "all",
+   "subject": "שבוע השפה העברית: פותחים בחגיגה",
+   "date": "2027-01-03",
+   "notes": "קבלת פנים מפתיעה בשער והפסקה פעילה"
+  },
+  {
+   "id": "hebweek27-2",
+   "type": "event",
+   "grade": "all",
+   "subject": "שבוע השפה העברית: יום פיג׳מות",
+   "date": "2027-01-04",
+   "notes": "מגיעים בפיג׳מה ונהנים יחד מסרט על השפה העברית"
+  },
+  {
+   "id": "hebweek27-3",
+   "type": "event",
+   "grade": "all",
+   "subject": "שבוע השפה העברית: מסע בתחנות",
+   "date": "2027-01-07",
+   "notes": "תחנות חווייתיות שיגלו לכם צדדים חדשים בעברית"
   }
  ]
 }
