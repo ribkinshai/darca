@@ -3,7 +3,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="20261231140438">
+<meta name="build" content="20261231140741">
 <script>
 /* מניעת תצוגה ישנה מהמטמון: אם יצאה גרסה חדשה – טוענים אותה */
 (function(){try{
@@ -69,6 +69,11 @@
   .skip{position:absolute;right:-999px;top:0;background:var(--wine);color:#fff;padding:10px 16px;z-index:100}
   .skip:focus{right:10px}
   :focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+  /* לחיצה בלי צבע כחול: בלי הדגשת מגע של הטלפון, ובלי מסגרת פוקוס בלחיצת אצבע/עכבר (נשארת במקלדת) */
+  html{-webkit-tap-highlight-color:transparent}
+  :focus:not(:focus-visible){outline:none}
+  /* תחושת לחיצה עדינה */
+  button:active,.btn:active,[role="button"]:active{transform:scale(.96);transition:transform .08s}
 
   /* ===== Header ===== */
   header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
